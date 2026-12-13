@@ -6,8 +6,10 @@
   --line-strong: #3a352c;
   --ink: #e9e3d5;
   --dim: #948d80;
-  --faint: #5f594e;
+  --faint: #837c6f; /* smallest readable text: 4.8:1 on --bg */
+  --off: #5f594e; /* disabled controls only, never text that must be read */
   --dot-off: #3d3830;
+  --dot-hover: #4a443a;
   --amber: #f2a516;
   --amber-ink: #0b0a08;
   --hard: #ea7043;
@@ -30,6 +32,8 @@ html {
   /* Keep the scrollbar's space even on short pages, so the layout doesn't shift sideways when a
      view or filter makes the page shorter than the window. */
   scrollbar-gutter: stable;
+  /* anchors (#p-123, skip link) land below the sticky top bar, not under it */
+  scroll-padding-top: 88px;
 }
 body {
   margin: 0;
@@ -42,6 +46,14 @@ body {
 ::selection {
   background: var(--amber);
   color: var(--amber-ink);
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p {
+  text-wrap: pretty;
 }
 h1,
 h2,
@@ -65,6 +77,10 @@ a {
 }
 a:hover {
   text-decoration-color: var(--amber);
+}
+button {
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 button,
 input {
@@ -160,6 +176,7 @@ kbd {
   gap: 4px;
 }
 .topnav-link {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 8px;
@@ -175,8 +192,10 @@ kbd {
   color: var(--amber);
 }
 .topnav-link[aria-current="page"]::before {
+  /* sits in the link's left padding, so marking a view active doesn't nudge the others */
   content: ">";
-  margin-right: -2px;
+  position: absolute;
+  left: 1px;
 }
 .topnav-count {
   font: 11px/1 var(--font-pixel);
@@ -544,7 +563,7 @@ main {
   flex: none;
 }
 .map-row:hover .dot:not([data-s]) {
-  background: #4a443a;
+  background: var(--dot-hover);
 }
 .dot[data-s="solved"] {
   background: var(--amber);
@@ -620,6 +639,9 @@ main {
   background: var(--tint);
   color: var(--amber);
 }
+.seg button:focus-visible {
+  outline-offset: -2px;
+}
 
 /* ── problem table ───────────────────────────────────── */
 .ptable {
@@ -653,7 +675,14 @@ main {
   margin-left: 12px;
   font-variant-numeric: tabular-nums;
 }
-.ptable tr[data-hl] td {
+.ptable tbody tr:not(.group-row) td {
+  transition: background-color 150ms var(--ease);
+}
+.ptable tbody tr:not(.group-row):hover td {
+  background: var(--panel);
+}
+.ptable tr[data-hl] td,
+.ptable tr[data-hl]:hover td {
   background: var(--tint);
 }
 .ptable tr[data-done] .pname {
@@ -692,6 +721,7 @@ a.pname:hover {
   color: var(--dim);
 }
 .tick {
+  position: relative;
   width: 18px;
   height: 18px;
   display: grid;
@@ -705,6 +735,9 @@ a.pname:hover {
 }
 .tick:hover {
   border-color: var(--amber);
+}
+.tick:active {
+  transform: scale(0.88);
 }
 .tick[aria-pressed="true"] {
   background: var(--amber);
@@ -727,8 +760,7 @@ a.pname:hover {
 }
 .ilink-off,
 .ilink-off:hover {
-  color: var(--faint);
-  opacity: 0.7;
+  color: var(--off);
   cursor: not-allowed;
 }
 .ilink-icon {
@@ -762,6 +794,22 @@ a.pname:hover {
 .chip-quiet {
   border-color: transparent;
   padding-left: 0;
+}
+/* the "revisit" offer repeats on every solved row; its border shows only on the row you're on */
+@media (hover: hover) {
+  .chip-offer {
+    border-color: transparent;
+    color: var(--faint);
+  }
+  tr:hover .chip-offer,
+  .chip-offer:focus-visible {
+    border-color: var(--line-strong);
+    color: var(--dim);
+  }
+  tr:hover .chip-offer:hover {
+    border-color: var(--dim);
+    color: var(--ink);
+  }
 }
 .chip-meta {
   color: var(--faint);
@@ -839,6 +887,13 @@ a.pname:hover {
   border-color: var(--amber);
   color: var(--amber);
 }
+.btn:active:not(:disabled),
+.chip:active:not(:disabled),
+.seg button:active,
+.picker-button:active,
+.finder-solve:active {
+  background-color: var(--tint);
+}
 .head-actions {
   margin-left: auto;
   display: flex;
@@ -887,7 +942,16 @@ a.pname:hover {
 .log-row[data-kind="revised"] .log-verb {
   color: var(--amber);
 }
+.log-what a {
+  text-decoration: none;
+}
+.log-what a:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+}
 .extras {
+  position: sticky;
+  top: 89px;
   border: 1px solid var(--line);
   padding: 16px 18px;
   background: var(--panel);
@@ -895,6 +959,9 @@ a.pname:hover {
 .extras .section-h {
   font-size: 22px;
   margin: 0 0 8px;
+}
+.extras-list a {
+  overflow-wrap: anywhere;
 }
 .extras-list li {
   display: grid;
@@ -941,14 +1008,31 @@ a.pname:hover {
   .log-grid {
     grid-template-columns: 1fr;
   }
+  .extras {
+    position: static;
+  }
+}
+/* one-row top bar: the table header stays in view below it while a long list scrolls */
+@media (min-width: 1101px) {
+  .ptable thead th {
+    position: sticky;
+    top: 67px;
+    z-index: 2;
+    background: var(--bg);
+  }
 }
 @media (max-width: 760px) {
   :root {
     --gutter: 16px;
   }
   .topbar {
+    /* three rows tall here: pinning it would cost a fifth of the screen */
+    position: relative;
     padding-top: 12px;
     padding-bottom: 12px;
+  }
+  html {
+    scroll-padding-top: 16px;
   }
   .brand {
     font-size: 18px;
@@ -1291,7 +1375,7 @@ html[data-booting] .topnav-count {
 }
 .btn:disabled,
 .btn:disabled:hover {
-  color: var(--faint);
+  color: var(--off);
   border-color: var(--line);
   cursor: not-allowed;
 }
@@ -1319,7 +1403,7 @@ html[data-booting] .topnav-count {
   color: var(--err);
 }
 .reset-sheet:disabled {
-  color: var(--faint);
+  color: var(--off);
   cursor: not-allowed;
 }
 @media (max-width: 760px) {
@@ -1338,7 +1422,7 @@ html[data-booting] .topnav-count {
 /* first visit: views stay off until a sheet is picked */
 .topnav-link[aria-disabled="true"],
 .topnav-link[aria-disabled="true"]:hover {
-  color: var(--faint);
+  color: var(--off);
   cursor: not-allowed;
 }
 .finder-box:has(input:disabled) {
@@ -1351,7 +1435,7 @@ html[data-booting] .topnav-count {
 .finder-box input:disabled::placeholder,
 .finder-box:has(input:disabled) .finder-icon,
 .finder-box:has(input:disabled) .finder-kbd {
-  color: var(--faint);
+  color: var(--off);
 }
 
 /* ── loader ──────────────────────────────────────────── */
@@ -1411,5 +1495,31 @@ html[data-booting] .boot-loader {
   }
   .loader-grid span:not(:last-child) {
     background: var(--amber);
+  }
+}
+
+/* ── touch ───────────────────────────────────────────── */
+/* fingers need ~40px targets; grow the hit area, not the drawing */
+@media (pointer: coarse) {
+  .tick::before {
+    content: "";
+    position: absolute;
+    inset: -11px;
+  }
+  .seg button {
+    min-height: 36px;
+  }
+  .chip {
+    min-height: 32px;
+  }
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+  }
+  .extras-list li {
+    grid-template-columns: 1fr auto 36px;
+  }
+  .finder-kbd {
+    display: none;
   }
 }

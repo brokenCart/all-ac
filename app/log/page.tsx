@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useRef, useState } from "react";
 import { Download, RotateCcw, Upload, X } from "lucide-react";
 import { ENTRIES_BY_KEY, PROBLEMS_BY_KEY, getSheet, levelLabel, levelTone } from "@/lib/sheet";
@@ -158,10 +159,14 @@ export default function LogPage() {
                             <span className="dim">
                               {getSheet(p.sheetId).short} #{p.n}
                             </span>{" "}
-                            {p.name}
+                            <Link href={`/?sheet=${p.sheetId}&step=${p.step}#p-${p.n}`}>{p.name}</Link>
                           </>
+                        ) : x ? (
+                          <a href={x.url} target="_blank" rel="noreferrer">
+                            {x.title}
+                          </a>
                         ) : (
-                          (x?.title ?? ev.key)
+                          ev.key
                         )}
                       </span>
                       <span className={p && levelLabel(p) ? `d-${levelTone(p)}` : "dim"}>

@@ -14,7 +14,7 @@ function RevisitCell({ p, s, now }: { p: Problem; s: State; now: number }) {
   if (!e) return <span className="faint" aria-label="not solved yet">—</span>;
   if (!e.revisit) {
     return (
-      <button type="button" className="chip" onClick={() => toggleRevisit(p.key)} title="Shaky? Bring it back in 3, 7 and 21 days.">
+      <button type="button" className="chip chip-offer" onClick={() => toggleRevisit(p.key)} title="Shaky? Bring it back in 3, 7 and 21 days.">
         <RotateCcw size={12} strokeWidth={1.75} aria-hidden />
         revisit
       </button>
