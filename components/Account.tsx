@@ -137,8 +137,7 @@ export function Account() {
             <div className="account-body">
               <p className="label">save progress to an account</p>
               <p className="account-fine">
-                Your ticks are saved in this browser. Sign in and they follow you to any device; what you have here is
-                kept and added to the account.
+                Sign in to sync across devices. What&apos;s saved in this browser is kept.
               </p>
               <div className="account-providers">
                 {PROVIDERS.filter((p) => p !== "email").map((p) => (
@@ -160,7 +159,7 @@ export function Account() {
                   onSubmit={(e) => {
                     e.preventDefault();
                     const to = email.trim();
-                    if (to) run(() => emailSignInLink(to), `Check ${to} for a sign-in link. It opens this page signed in.`);
+                    if (to) run(() => emailSignInLink(to), `Check ${to} for a sign-in link.`);
                   }}
                 >
                   <label className="finder-box">

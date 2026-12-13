@@ -288,7 +288,7 @@ export function importState(json: string): { ok: true } | { ok: false; error: st
     set(normalizeState(parsed));
     return { ok: true };
   } catch {
-    return { ok: false, error: "Couldn't read that file as JSON. Export again from the log page and retry." };
+    return { ok: false, error: "Couldn't read that file as JSON." };
   }
 }
 

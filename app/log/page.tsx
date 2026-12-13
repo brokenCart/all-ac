@@ -59,7 +59,7 @@ export default function LogPage() {
     a.download = `all-ac-${new Date().toISOString().slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
-    setMsg({ ok: true, text: "Progress exported. Keep the file to restore on another browser." });
+    setMsg({ ok: true, text: "Progress exported." });
   }
 
   async function upload(file: File) {
@@ -72,7 +72,7 @@ export default function LogPage() {
       <header className="page-head">
         <h1 className="page-title">log</h1>
         <p className="detail-meta">
-          Every tick, revisit and off-sheet solve, newest first.{" "}
+          Newest first.{" "}
           {synced ? "Saved in your account and this browser." : "Saved in this browser."}
         </p>
         <div className="head-actions">
@@ -123,16 +123,7 @@ export default function LogPage() {
           </h2>
           {hydrated && s.log.length === 0 && (
             <p className="empty">
-              {firstRun ? (
-                <>
-                  No activity yet. Import a backup above, or pick a sheet from the top bar to start ticking problems.
-                </>
-              ) : (
-                <>
-                  No activity yet. Solves you tick on the map, in problems, or with <kbd>/</kbd> show up here with the
-                  time you logged them.
-                </>
-              )}
+              {firstRun ? "No activity yet. Pick a sheet to start, or import a backup." : "No activity yet."}
             </p>
           )}
           {[...days.entries()].map(([k, evs]) => (
@@ -187,11 +178,10 @@ export default function LogPage() {
           {s.extras.length === 0 ? (
             <p className="empty">
               {firstRun
-                ? "Solved something that isn't on any sheet? Pick a sheet first, then paste its Codeforces, LeetCode, GFG, AtCoder, CodeChef or CSES link into the search box."
+                ? "Pick a sheet first, then paste a problem link into search to log a solve that isn't on any sheet."
                 : (
                     <>
-                      Solved something that isn&apos;t on any sheet? Paste its Codeforces, LeetCode, GFG, AtCoder,
-                      CodeChef or CSES link into the search box (<kbd>/</kbd>) to log it here.
+                      Paste a problem link into search (<kbd>/</kbd>) to log a solve that isn&apos;t on any sheet.
                     </>
                   )}
             </p>

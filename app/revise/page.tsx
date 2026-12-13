@@ -21,8 +21,7 @@ export default function RevisePage() {
       <header className="page-head">
         <h1 className="page-title">revise</h1>
         <p className="detail-meta">
-          Shaky solves come back after {REVISIT_DAYS.join(", ")} days. Mark one revised and it moves to the next
-          interval; after the third it leaves the queue.
+          Problems you mark for revisit come back after {REVISIT_DAYS.join(", ")} days.
         </p>
       </header>
       <section className="revise-block" aria-labelledby="due-h">
@@ -35,7 +34,7 @@ export default function RevisePage() {
           showStep
           emptyText={
             scheduled.length === 0
-              ? "Nothing queued. On any solved problem, press “revisit” to bring it back in 3 days."
+              ? "Nothing queued. Press “revisit” on a solved problem to add it."
               : `Nothing due today. Next revisit is in ${nextDue} day${nextDue === 1 ? "" : "s"}.`
           }
         />

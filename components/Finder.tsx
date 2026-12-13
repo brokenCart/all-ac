@@ -171,8 +171,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
           <ul id={listId} role="listbox" aria-label="Matching problems" className="finder-list">
             {results.length === 0 && (
               <li className="finder-empty">
-                No problem matches “{q.trim()}”. Try a sheet number like #117, part of a name, or paste a LeetCode,
-                Codeforces, GFG, AtCoder, CodeChef or CSES link.
+                No match for “{q.trim()}”. Search by name or #number, or paste a problem link.
               </li>
             )}
             {results.map((r, i) => {
@@ -193,7 +192,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
                     <span className="finder-num">{r.link.platform}</span>
                     <span className="finder-name">
                       {r.link.title}
-                      <span className="finder-sub">not on any sheet · logs as an off-sheet solve</span>
+                      <span className="finder-sub">not on any sheet</span>
                     </span>
                     <span className="finder-act">
                       {logged ? (

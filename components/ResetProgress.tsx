@@ -47,8 +47,8 @@ export function ResetConfirm({
       </p>
       <p id="reset-d" className="reset-d">
         {shared > 0 && <>{shared} of them are also in other sheets and will be unticked there too. </>}
-        Revisits go with them. This can&apos;t be undone{synced ? ", and your account is reset too" : ""}; export
-        progress from the log page first if you might want it back.
+        This can&apos;t be undone{synced ? ", in this browser or your account" : ""}. Export from the log page first to
+        keep a copy.
       </p>
       <div className="reset-actions">
         <button type="button" className="btn" autoFocus onClick={onClose}>

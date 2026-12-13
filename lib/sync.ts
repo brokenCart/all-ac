@@ -254,7 +254,7 @@ function start() {
       } else if (returned.code && !data.session) {
         // Supabase sends the user back to its Site URL when this address isn't an allowed redirect,
         // and the half-finished sign-in can only be completed where it started.
-        signInError = `Sign-in came back to ${window.location.origin}, which isn't where it started, so it couldn't finish. Start again from the page you want to use; if this keeps happening, add ${window.location.origin}/** to the Redirect URLs in Supabase (Authentication → URL Configuration).`;
+        signInError = `Sign-in returned to a different address and couldn't finish. Try again from this page. If it keeps happening, add ${window.location.origin}/** to the redirect URLs in Supabase.`;
       }
       if (signInError) update({ ready: true, signInError });
       cleanUrl();
@@ -295,7 +295,7 @@ export async function emailSignInLink(email: string) {
 export async function signOut() {
   if (pushTimer) clearTimeout(pushTimer);
   const saved = await push();
-  if (!saved) throw new Error("Your latest changes aren't saved to your account yet, so you're still signed in. Try again.");
+  if (!saved) throw new Error("Couldn't sign out: your latest changes aren't saved to your account yet. Try again.");
   const { error } = await sb().auth.signOut();
   if (error) throw error;
   localStorage.removeItem(LINK_KEY);

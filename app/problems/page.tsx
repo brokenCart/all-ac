@@ -96,7 +96,7 @@ export default function ProblemsPage() {
         groups={groups}
         s={s}
         showStep={false}
-        emptyText="No problems match these filters. Clear the search or set status back to “any status”."
+        emptyText="No problems match these filters."
       />
     </div>
   );

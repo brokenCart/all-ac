@@ -143,8 +143,7 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
       )}
       {hydrated && !anySolved && !said && (
         <p className="onboard">
-          Nothing solved yet. Each dot below is one problem in the sheet. Tick problems in the table as you solve them,
-          or press <kbd>/</kbd> to find one by name, number or link.
+          Each dot is one problem. Tick it in the table below when you solve it, or press <kbd>/</kbd> to search.
         </p>
       )}
       <DotMap sheet={sheet} s={s} hydrated={hydrated} selected={selected} onSelect={select} />
@@ -190,10 +189,10 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
           highlight={highlight}
           emptyText={
             filter === "due"
-              ? "No revisions due in this step. Mark a shaky solve with “revisit” and it comes back in 3, 7 and 21 days."
+              ? "No revisions due in this step."
               : filter === "solved"
-                ? "Nothing solved in this step yet. Tick a problem in “all” or “to do” once you've solved it."
-                : "Every problem in this step is solved. Pick the next unlit gap in the map above."
+                ? "Nothing solved in this step yet."
+                : "Every problem in this step is solved."
           }
         />
       </section>

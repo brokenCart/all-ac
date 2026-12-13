@@ -55,8 +55,7 @@ function FirstSheet() {
           which sheet are you working through?
         </h1>
         <p className="detail-meta">
-          It opens every time you come back. Switch from the sheet menu at the top whenever you like; a problem that
-          appears in two sheets is ticked once and counts in both.
+          You can switch any time from the sheet menu. A problem in two sheets counts in both.
         </p>
       </header>
       <ul className="first-list">
