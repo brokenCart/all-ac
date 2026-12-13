@@ -4,16 +4,27 @@
  * Optional accounts: sign in (Supabase Auth) and progress follows you across devices.
  *
  * Progress always lives in this browser first (lib/store.ts); the account holds a copy in the
- * `progress` table (supabase/schema.sql), one row per user. The first sign-in on a device merges the
- * device's progress into the account's. After that, local changes are pushed a moment after they
- * happen, and the account copy is pulled on sign-in and whenever the tab regains focus. If only one
- * side changed since the two last matched, that side wins; if both did (a push failed, then another
- * device saved), the two are merged so no solve is lost. With no Supabase env vars set, accounts are
- * off and the app is browser-only.
+ * `progress` table (supabase/schema.sql), one row per user. Local changes are pushed a moment after
+ * they happen (held while an "undo" is on offer, so an undone removal never leaves the device), and
+ * the account copy is pulled on sign-in, whenever the tab regains focus and when the connection comes
+ * back. Every pull merges the two copies problem by problem (store.mergeStates): for each problem the
+ * later change wins, tick or untick. With no Supabase env vars set, accounts are off and the app is
+ * browser-only.
  */
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
-import { clearState, getState, mergeStates, needsFirstSheet, onStateChange, replaceState, type State } from "./store";
+import {
+  clearState,
+  dismissUndo,
+  fingerprint,
+  getState,
+  mergeStates,
+  needsFirstSheet,
+  onStateChange,
+  replaceState,
+  undoHeldUntil,
+  type State,
+} from "./store";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -28,8 +39,8 @@ export const PROVIDERS: Provider[] = (process.env.NEXT_PUBLIC_AUTH_PROVIDERS ?? 
 
 /** Which account this device's progress is already merged into. */
 const LINK_KEY = "all-ac:account";
-/** updatedAt of the last copy this device and the account both had: the base for telling who changed. */
-const BASE_KEY = "all-ac:synced-base";
+/** Left by an earlier version of sync; cleared on sign-out. */
+const OLD_BASE_KEY = "all-ac:synced-base";
 const PUSH_DELAY = 1200;
 
 export type SyncStatus = "syncing" | "synced" | "error";
@@ -73,7 +84,7 @@ function sb(): SupabaseClient {
 
 let userId: string | null = null;
 let pushTimer: ReturnType<typeof setTimeout> | null = null;
-let pushedAt = 0; // updatedAt of the last copy the account has (persisted per account as BASE_KEY)
+let pushedAt = 0; // updatedAt of the last copy the account has
 let stopWatching: (() => void) | null = null;
 
 function message(e: unknown) {
@@ -97,44 +108,35 @@ function failed(e: unknown, saving: boolean): Partial<Account> {
 
 const ok = (): Partial<Account> => ({ status: "synced", syncedAt: Date.now(), error: null, errorDetail: null });
 
-function setBase(at: number) {
-  pushedAt = at;
-  if (userId) {
-    try {
-      localStorage.setItem(BASE_KEY, `${userId}:${at}`);
-    } catch {
-      /* storage blocked: the base lives for this tab only */
-    }
-  }
-}
-
-function readBase(id: string): number | null {
-  try {
-    const [who, at] = (localStorage.getItem(BASE_KEY) ?? "").split(":");
-    return who === id && at ? Number(at) : null;
-  } catch {
-    return null;
-  }
-}
-
 async function fetchRemote(id: string): Promise<State | null> {
   const { data, error } = await sb().from("progress").select("state").eq("user_id", id).maybeSingle();
   if (error) throw error;
   return (data?.state as State | undefined) ?? null;
 }
 
-async function push(): Promise<boolean> {
+/** Push after a short pause, or once the "undo" offer closes if one is open. */
+function schedulePush() {
+  if (pushTimer) clearTimeout(pushTimer);
+  const wait = Math.max(PUSH_DELAY, undoHeldUntil() - Date.now() + 50);
+  pushTimer = setTimeout(push, wait);
+}
+
+async function push(force = false): Promise<boolean> {
   if (!userId) return true;
   const s = getState();
   const at = s.updatedAt ?? 0;
-  if (at <= pushedAt) return true;
+  if (!force && at <= pushedAt) return true;
+  if (undoHeldUntil() > Date.now()) {
+    schedulePush();
+    return true;
+  }
   update({ status: "syncing" });
   try {
     const { error } = await sb()
       .from("progress")
       .upsert({ user_id: userId, state: s, updated_at: new Date(at).toISOString() });
     if (error) throw error;
-    setBase(Math.max(pushedAt, at));
+    pushedAt = Math.max(pushedAt, at);
     update(ok());
     return true;
   } catch (e) {
@@ -144,8 +146,8 @@ async function push(): Promise<boolean> {
 }
 
 /**
- * Bring this device and the account level. The first link merges. After that, compare both copies
- * with the base (the last copy both had): whichever side moved wins, and if both moved they merge.
+ * Bring this device and the account level: merge the two copies problem by problem, keep the result
+ * here, and send it up if the account's copy was missing anything.
  */
 async function reconcile() {
   if (!userId) return;
@@ -155,37 +157,30 @@ async function reconcile() {
     const remote = await fetchRemote(id);
     if (id !== userId) return;
     const local = getState();
-    if (localStorage.getItem(LINK_KEY) !== id) {
-      if (!remote && needsFirstSheet(local)) {
-        localStorage.setItem(LINK_KEY, id);
-        update(ok());
-        return;
-      }
-      replaceState(remote ? mergeStates(local, remote) : { ...local, updatedAt: Date.now() });
+    if (localStorage.getItem(LINK_KEY) !== id && !remote && needsFirstSheet(local)) {
       localStorage.setItem(LINK_KEY, id);
-      await push();
+      update(ok());
       return;
     }
-    const localAt = local.updatedAt ?? 0;
-    const remoteAt = remote?.updatedAt ?? 0;
-    // Devices synced before the base was stored have none: treat the older copy as the base.
-    const base = readBase(id) ?? Math.max(pushedAt, Math.min(localAt, remoteAt));
-    const localMoved = localAt > base;
-    const remoteMoved = remoteAt > base;
-    if (remote && remoteMoved && localMoved) {
-      replaceState(mergeStates(local, remote));
-      setBase(remoteAt);
-      await push();
-    } else if (remote && remoteMoved) {
-      setBase(remoteAt); // before replacing, so the pulled copy isn't pushed straight back
-      replaceState(remote);
+    localStorage.setItem(LINK_KEY, id);
+    if (!remote) {
+      await push(true);
+      return;
+    }
+    const merged = mergeStates(local, remote);
+    const mine = fingerprint(merged) === fingerprint(local);
+    const theirs = fingerprint(merged) === fingerprint(remote);
+    if (theirs) {
+      // The account already has all of it: take its copy here if ours differed, and send nothing.
+      pushedAt = Math.max(pushedAt, local.updatedAt ?? 0, remote.updatedAt ?? 0);
+      if (!mine) replaceState({ ...merged, updatedAt: pushedAt });
       update(ok());
-    } else if (localMoved) {
-      setBase(Math.max(base, remoteAt));
-      await push();
     } else {
-      setBase(Math.max(base, remoteAt));
-      update(ok());
+      if (!mine) replaceState({ ...merged, updatedAt: Date.now() });
+      if (undoHeldUntil() > Date.now()) {
+        schedulePush();
+        update(ok());
+      } else await push(true);
     }
   } catch (e) {
     update(failed(e, false));
@@ -201,8 +196,7 @@ function watch() {
   stopWatching?.();
   const offState = onStateChange(() => {
     if ((getState().updatedAt ?? 0) <= pushedAt) return; // a pulled copy, nothing new to send
-    if (pushTimer) clearTimeout(pushTimer);
-    pushTimer = setTimeout(push, PUSH_DELAY);
+    schedulePush();
   });
   const onFocus = () => document.visibilityState === "visible" && reconcile();
   const onOnline = () => account.status === "error" && reconcile();
@@ -231,7 +225,7 @@ function setUser(user: User | null) {
   });
   if (nextId === userId) return;
   userId = nextId;
-  pushedAt = (nextId && readBase(nextId)) || 0;
+  pushedAt = 0;
   if (userId) {
     watch();
     reconcile();
@@ -326,11 +320,12 @@ export async function emailSignInLink(email: string) {
 /** Save anything pending, sign out, and clear this device (the account keeps the progress). */
 export async function signOut() {
   if (pushTimer) clearTimeout(pushTimer);
+  dismissUndo(); // signing out commits whatever was on offer to undo
   const saved = await push();
   if (!saved) throw new Error("Couldn't sign out: your latest changes aren't saved to your account yet. Try again.");
   const { error } = await sb().auth.signOut();
   if (error) throw error;
   localStorage.removeItem(LINK_KEY);
-  localStorage.removeItem(BASE_KEY);
+  localStorage.removeItem(OLD_BASE_KEY);
   clearState();
 }

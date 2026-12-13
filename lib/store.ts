@@ -17,6 +17,8 @@ export interface Entry {
   solvedAt: number;
   revisit?: Revisit;
   revisedCount?: number;
+  /** Epoch ms of the last change to this entry (tick, revisit); older copies predate it and use solvedAt. */
+  changedAt?: number;
 }
 
 export interface Extra {
@@ -25,6 +27,7 @@ export interface Extra {
   title: string;
   platform: string;
   solvedAt: number;
+  changedAt?: number;
 }
 
 export type LogKind = "solved" | "unsolved" | "revised" | "forgot" | "revisit-on" | "revisit-off" | "extra";
@@ -41,7 +44,15 @@ export interface State {
   solved: Record<string, Entry>;
   extras: Extra[];
   log: LogEvent[];
-  /** Epoch ms of the last local change; account sync keeps whichever copy is newer. */
+  /**
+   * Removal markers, so a merge can tell "unticked here later" from "never ticked here". Each maps a
+   * problem or off-sheet key to when it went. `removed`: unticked (its log stays). `cut`: reset or
+   * removed with its log. `clearedAt`: everything before it was erased.
+   */
+  removed?: Record<string, number>;
+  cut?: Record<string, number>;
+  clearedAt?: number;
+  /** Epoch ms of the last local change. */
   updatedAt?: number;
 }
 
@@ -64,7 +75,11 @@ export interface Undo {
   label: string;
   prev: State;
   after: State;
+  /** When the offer lapses; account sync holds its push until then, so an undone removal never leaves. */
+  until: number;
 }
+/** How long the page offers to undo a removal. */
+export const UNDO_MS = 8000;
 let undo: Undo | null = null;
 let undoSeq = 0;
 /** False once a write to localStorage has failed: progress then lives only in this tab. */
@@ -106,7 +121,26 @@ function normalizeState(raw: State): State {
     const canonical = LEGACY_KEYS.get(e.key);
     return canonical ? { ...e, key: canonical } : e;
   });
-  return { ...EMPTY, ...raw, solved, extras, log };
+  const marks = (m: unknown): Record<string, number> | undefined => {
+    if (!m || typeof m !== "object" || Array.isArray(m)) return undefined;
+    const out: Record<string, number> = {};
+    for (const [k, t] of Object.entries(m)) {
+      if (typeof t !== "number") continue;
+      const canonical = LEGACY_KEYS.get(k) ?? k;
+      out[canonical] = Math.max(out[canonical] ?? 0, t);
+    }
+    return out;
+  };
+  return {
+    ...EMPTY,
+    ...raw,
+    solved,
+    extras,
+    log,
+    removed: marks(raw.removed),
+    cut: marks(raw.cut),
+    clearedAt: typeof raw.clearedAt === "number" ? raw.clearedAt : undefined,
+  };
 }
 
 function persist() {
@@ -132,8 +166,14 @@ function commit(next: State) {
 /** Apply a change and keep what it replaced, so the page can offer to take it back. */
 function setUndoable(label: string, next: State) {
   const after = { ...next, updatedAt: Date.now() };
-  undo = { id: ++undoSeq, label, prev: state, after };
+  undo = { id: ++undoSeq, label, prev: state, after, until: Date.now() + UNDO_MS };
   commit(after);
+}
+
+/** Epoch ms until which an undo is on offer (0 when none): sync waits for it before pushing. */
+export function undoHeldUntil(): number {
+  load();
+  return undo && undo.after === state ? undo.until : 0;
 }
 
 const undoSnapshot = () => {
@@ -150,9 +190,10 @@ export function useUndo(): Undo | null {
 export function undoLast() {
   load();
   if (!undo || undo.after !== state) return;
-  const { prev } = undo;
+  const { prev, after } = undo;
   undo = null;
-  set(prev);
+  // Stamp what comes back as a new change, so a copy that already saw the removal can't win over it.
+  set(restamp(prev, after, Date.now()));
 }
 
 export function dismissUndo() {
@@ -243,15 +284,31 @@ export function useHydrated(): boolean {
 const withLog = (s: State, kind: LogKind, key: string): LogEvent[] =>
   [{ t: Date.now(), kind, key }, ...s.log].slice(0, 2000);
 
+function without(m: Record<string, number> | undefined, key: string) {
+  if (!m || !(key in m)) return m;
+  const { [key]: _gone, ...rest } = m;
+  return rest;
+}
+
+/** Put an entry in place, stamped as changed now, and drop any untick marker it outlives. */
+function withEntry(s: State, key: string, entry: Entry, t = Date.now()): Pick<State, "solved" | "removed"> {
+  return { solved: { ...s.solved, [key]: { ...entry, changedAt: t } }, removed: without(s.removed, key) };
+}
+
+/** Take an entry out and remember when, so a merge with an older copy keeps it out. */
+function withoutEntry(s: State, key: string, t = Date.now()): Pick<State, "solved" | "removed"> {
+  const { [key]: _gone, ...rest } = s.solved;
+  return { solved: rest, removed: { ...s.removed, [key]: t } };
+}
+
 /** Tick or untick one problem. Unticking drops its solve date and revisit, so it can be undone. */
 export function toggleSolved(key: string) {
   load();
   const s = state;
   if (s.solved[key]) {
-    const { [key]: _gone, ...rest } = s.solved;
-    setUndoable(`unticked ${nameOf(key)}`, { ...s, solved: rest, log: withLog(s, "unsolved", key) });
+    setUndoable(`unticked ${nameOf(key)}`, { ...s, ...withoutEntry(s, key), log: withLog(s, "unsolved", key) });
   } else {
-    set({ ...s, solved: { ...s.solved, [key]: { solvedAt: Date.now() } }, log: withLog(s, "solved", key) });
+    set({ ...s, ...withEntry(s, key, { solvedAt: Date.now() }), log: withLog(s, "solved", key) });
   }
 }
 
@@ -261,15 +318,17 @@ export function markManySolved(keys: Iterable<string>): number {
   const s = state;
   const t = Date.now();
   const solved = { ...s.solved };
+  const removed = { ...s.removed };
   let log = s.log;
   let n = 0;
   for (const key of new Set(keys)) {
     if (solved[key]) continue;
-    solved[key] = { solvedAt: t };
+    solved[key] = { solvedAt: t, changedAt: t };
+    delete removed[key];
     log = [{ t, kind: "solved" as const, key }, ...log];
     n += 1;
   }
-  if (n) setUndoable(`ticked ${n} problems`, { ...s, solved, log: log.slice(0, 2000) });
+  if (n) setUndoable(`ticked ${n} problems`, { ...s, solved, removed, log: log.slice(0, 2000) });
   return n;
 }
 
@@ -285,7 +344,7 @@ export function startRevisit(key: string) {
   const entry = s.solved[key] ?? { solvedAt: Date.now() };
   if (entry.revisit) return;
   const revisit = { stage: 0, due: Date.now() + REVISIT_DAYS[0] * DAY };
-  set({ ...s, solved: { ...s.solved, [key]: { ...entry, revisit } }, log: withLog(s, "revisit-on", key) });
+  set({ ...s, ...withEntry(s, key, { ...entry, revisit }), log: withLog(s, "revisit-on", key) });
 }
 
 /** Take a problem out of the revisit queue. */
@@ -297,7 +356,7 @@ export function cancelRevisit(key: string) {
   const { revisit: _r, ...rest } = entry;
   setUndoable(`cancelled the revisit of ${nameOf(key)}`, {
     ...s,
-    solved: { ...s.solved, [key]: rest },
+    ...withEntry(s, key, rest),
     log: withLog(s, "revisit-off", key),
   });
 }
@@ -308,7 +367,7 @@ export function reviseNow(key: string) {
   const s = state;
   const entry = s.solved[key];
   if (!entry?.revisit) return;
-  set({ ...s, solved: { ...s.solved, [key]: { ...entry, revisit: { ...entry.revisit, due: Date.now() } } } });
+  set({ ...s, ...withEntry(s, key, { ...entry, revisit: { ...entry.revisit, due: Date.now() } }) });
 }
 
 /** Record a revisit that stuck: advance to the next interval, or retire the problem after the last one. */
@@ -327,7 +386,7 @@ export function markRevised(key: string) {
     nextStage < REVISIT_DAYS.length
       ? `revised ${nameOf(key)} · next in ${REVISIT_DAYS[nextStage]} days`
       : `revised ${nameOf(key)} · done with it`,
-    { ...s, solved: { ...s.solved, [key]: next }, log: withLog(s, "revised", key) },
+    { ...s, ...withEntry(s, key, next), log: withLog(s, "revised", key) },
   );
 }
 
@@ -340,7 +399,7 @@ export function markForgot(key: string) {
   const revisit = { stage: 0, due: Date.now() + REVISIT_DAYS[0] * DAY };
   setUndoable(`${nameOf(key)} back in ${REVISIT_DAYS[0]} days`, {
     ...s,
-    solved: { ...s.solved, [key]: { ...entry, revisedCount: (entry.revisedCount ?? 0) + 1, revisit } },
+    ...withEntry(s, key, { ...entry, revisedCount: (entry.revisedCount ?? 0) + 1, revisit }),
     log: withLog(s, "forgot", key),
   });
 }
@@ -359,7 +418,13 @@ export function addExtra(extra: Omit<Extra, "solvedAt">) {
   load();
   const s = state;
   if (s.extras.some((e) => e.key === extra.key)) return;
-  set({ ...s, extras: [{ ...extra, solvedAt: Date.now() }, ...s.extras], log: withLog(s, "extra", extra.key) });
+  const t = Date.now();
+  set({
+    ...s,
+    extras: [{ ...extra, solvedAt: t, changedAt: t }, ...s.extras],
+    cut: without(s.cut, extra.key),
+    log: withLog(s, "extra", extra.key),
+  });
 }
 
 export function removeExtra(key: string) {
@@ -368,6 +433,7 @@ export function removeExtra(key: string) {
   setUndoable(`removed ${x?.title ?? key}`, {
     ...state,
     extras: state.extras.filter((e) => e.key !== key),
+    cut: { ...state.cut, [key]: Date.now() },
     log: state.log.filter((e) => e.key !== key),
   });
 }
@@ -378,14 +444,19 @@ export function resetProblems(keys: Iterable<string>, label = "reset"): number {
   const drop = new Set(keys);
   const solved = Object.fromEntries(Object.entries(state.solved).filter(([k]) => !drop.has(k)));
   const count = Object.keys(state.solved).length - Object.keys(solved).length;
-  setUndoable(label, { ...state, solved, log: state.log.filter((e) => !drop.has(e.key)) });
+  // Mark every problem in the reset, not only those solved here: a tick another device made before
+  // the reset goes too.
+  const t = Date.now();
+  const cut = { ...state.cut };
+  for (const k of drop) cut[k] = t;
+  setUndoable(label, { ...state, solved, cut, log: state.log.filter((e) => !drop.has(e.key)) });
   return count;
 }
 
 /** Wipe all progress: solves, revisits, off-sheet solves and the log. Keeps the open sheet. */
 export function resetAll() {
   load();
-  setUndoable("erased all progress", { ...EMPTY, activeSheet: state.activeSheet });
+  setUndoable("erased all progress", { ...EMPTY, activeSheet: state.activeSheet, clearedAt: Date.now() });
 }
 
 export function exportState(): string {
@@ -398,32 +469,60 @@ export const isEmpty = (s: State) => Object.keys(s.solved).length === 0 && s.ext
 
 // ── merge ─────────────────────────────────────────────
 
-function mergeEntry(a: Entry, b: Entry): Entry {
+const PRUNE_AFTER = 90 * DAY;
+const stampOf = (e: { changedAt?: number; solvedAt: number }) => e.changedAt ?? e.solvedAt;
+
+/** Two copies of one entry changed at the same moment: combine them, favouring progress. */
+function tieEntry(a: Entry, b: Entry): Entry {
   const ac = a.revisedCount ?? 0;
   const bc = b.revisedCount ?? 0;
   const keep = bc !== ac ? (bc > ac ? b : a) : !a.revisit && b.revisit ? b : a;
-  const revisit =
-    a.revisit && b.revisit
-      ? b.revisit.stage !== a.revisit.stage
-        ? b.revisit.stage > a.revisit.stage
-          ? b.revisit
-          : a.revisit
-        : b.revisit.due < a.revisit.due
-          ? b.revisit
-          : a.revisit
-      : keep.revisit;
-  const { revisit: _r, ...base } = keep;
-  return { ...base, ...(revisit ? { revisit } : {}), solvedAt: Math.min(a.solvedAt, b.solvedAt) };
+  return { ...keep, solvedAt: Math.min(a.solvedAt, b.solvedAt) };
 }
 
-/** Union of two progress copies: every solve, revisit, off-sheet solve and log event from either. */
-export function mergeStates(local: State, remote: State): State {
-  const solved = { ...remote.solved };
-  for (const [k, e] of Object.entries(local.solved)) solved[k] = solved[k] ? mergeEntry(e, solved[k]) : e;
-  const extras = [...local.extras, ...remote.extras.filter((x) => !local.extras.some((y) => y.key === x.key))];
+function maxMarks(a: Record<string, number> | undefined, b: Record<string, number> | undefined, floor: number) {
+  const out: Record<string, number> = {};
+  for (const m of [a, b]) for (const [k, t] of Object.entries(m ?? {})) if (t > floor) out[k] = Math.max(out[k] ?? 0, t);
+  return out;
+}
+
+/**
+ * Combine two progress copies problem by problem: for each problem (and off-sheet solve) the later
+ * change wins, whether that's a tick, a revisit change, an untick, a reset or "erase all". With
+ * `keepAll` (merging a backup), removal markers are ignored and everything from both is kept.
+ * Removal markers older than 90 days are dropped.
+ */
+export function mergeStates(a: State, b: State, { keepAll = false } = {}): State {
+  const now = Date.now();
+  const cleared = keepAll ? 0 : Math.max(a.clearedAt ?? 0, b.clearedAt ?? 0);
+  const floor = Math.max(cleared, now - PRUNE_AFTER);
+  const removed = keepAll ? {} : maxMarks(a.removed, b.removed, floor);
+  const cut = keepAll ? {} : maxMarks(a.cut, b.cut, floor);
+  const gone = (k: string) => Math.max(cleared, removed[k] ?? 0, cut[k] ?? 0);
+
+  const solved: Record<string, Entry> = {};
+  for (const k of new Set([...Object.keys(a.solved), ...Object.keys(b.solved)])) {
+    const ea = a.solved[k];
+    const eb = b.solved[k];
+    const e = !ea ? eb : !eb ? ea : stampOf(ea) === stampOf(eb) ? tieEntry(ea, eb) : stampOf(ea) > stampOf(eb) ? ea : eb;
+    if (stampOf(e) > gone(k)) solved[k] = e;
+  }
+  const extrasByKey = new Map<string, Extra>();
+  for (const x of [...a.extras, ...b.extras]) {
+    const have = extrasByKey.get(x.key);
+    if (!have || stampOf(x) > stampOf(have)) extrasByKey.set(x.key, x);
+  }
+  const extras = [...extrasByKey.values()]
+    .filter((x) => stampOf(x) > gone(x.key))
+    .sort((x, y) => y.solvedAt - x.solvedAt);
+
+  // An untick marker the surviving entry has outlived says nothing any more.
+  for (const k of Object.keys(removed)) if (solved[k]) delete removed[k];
+
   const seen = new Set<string>();
-  const log = [...local.log, ...remote.log]
+  const log = [...a.log, ...b.log]
     .filter((e) => {
+      if (e.t <= Math.max(cleared, cut[e.key] ?? 0)) return false;
       const id = `${e.t}|${e.kind}|${e.key}`;
       if (seen.has(id)) return false;
       seen.add(id);
@@ -431,7 +530,68 @@ export function mergeStates(local: State, remote: State): State {
     })
     .sort((x, y) => y.t - x.t)
     .slice(0, 2000);
-  return { v: 1, activeSheet: local.activeSheet ?? remote.activeSheet, solved, extras, log, updatedAt: Date.now() };
+
+  return {
+    v: 1,
+    activeSheet: a.activeSheet ?? b.activeSheet,
+    solved,
+    extras,
+    log,
+    ...(Object.keys(removed).length ? { removed } : {}),
+    ...(Object.keys(cut).length ? { cut } : {}),
+    ...(cleared ? { clearedAt: cleared } : {}),
+    updatedAt: Math.max(a.updatedAt ?? 0, b.updatedAt ?? 0),
+  };
+}
+
+/**
+ * Make `next` win over `base` in later merges: every entry that differs is stamped `t`, and anything
+ * `base` has that `next` lacks gets a removal marker at `t`. Used when progress is set back to an
+ * earlier copy (undo, restoring a backup).
+ */
+function restamp(next: State, base: State, t: number): State {
+  const solved = { ...next.solved };
+  const removed = { ...next.removed };
+  for (const k of new Set([...Object.keys(next.solved), ...Object.keys(base.solved)])) {
+    if (next.solved[k] === base.solved[k]) continue;
+    if (next.solved[k]) {
+      solved[k] = { ...next.solved[k], changedAt: t };
+      delete removed[k];
+    } else removed[k] = t;
+  }
+  const baseExtras = new Map(base.extras.map((x) => [x.key, x]));
+  const nextKeys = new Set(next.extras.map((x) => x.key));
+  const extras = next.extras.map((x) => (baseExtras.get(x.key) === x ? x : { ...x, changedAt: t }));
+  const cut = { ...next.cut };
+  for (const x of extras) delete cut[x.key];
+  for (const k of baseExtras.keys()) if (!nextKeys.has(k)) cut[k] = t;
+  return { ...next, solved, extras, removed, cut };
+}
+
+/** JSON with object keys sorted at every level, so equal content always gives the same string. */
+function canonical(v: unknown): string {
+  if (Array.isArray(v)) return `[${v.map(canonical).join(",")}]`;
+  if (v && typeof v === "object") {
+    const o = v as Record<string, unknown>;
+    return `{${Object.keys(o)
+      .filter((k) => o[k] !== undefined)
+      .sort()
+      .map((k) => `${JSON.stringify(k)}:${canonical(o[k])}`)
+      .join(",")}}`;
+  }
+  return JSON.stringify(v);
+}
+
+/** A copy's content (not when it was saved or which sheet is open), for telling whether two copies agree. */
+export function fingerprint(s: State): string {
+  return canonical({
+    solved: s.solved,
+    extras: [...s.extras].sort((a, b) => a.key.localeCompare(b.key)),
+    removed: s.removed ?? {},
+    cut: s.cut ?? {},
+    clearedAt: s.clearedAt ?? 0,
+    log: s.log,
+  });
 }
 
 // ── backups ───────────────────────────────────────────
@@ -452,8 +612,13 @@ export function parseBackup(json: string): { ok: true; state: State } | { ok: fa
 /** Apply a parsed backup: merge it into this browser's progress, or replace that progress with it. */
 export function applyBackup(backup: State, mode: "merge" | "replace") {
   load();
-  if (mode === "merge") setUndoable("merged a backup", mergeStates(state, backup));
-  else setUndoable("restored a backup", { ...backup, activeSheet: backup.activeSheet ?? state.activeSheet });
+  const t = Date.now();
+  if (mode === "merge") {
+    setUndoable("merged a backup", restamp(mergeStates(state, backup, { keepAll: true }), state, t));
+  } else {
+    const next = { ...backup, activeSheet: backup.activeSheet ?? state.activeSheet, clearedAt: undefined };
+    setUndoable("restored a backup", restamp(next, state, t));
+  }
 }
 
 export const isDue = (e: Entry | undefined, now = Date.now()) => !!e?.revisit && e.revisit.due <= now;

@@ -17,8 +17,10 @@ below unset, the app runs browser-only and shows no sign-in.
 
 ## Accounts (Supabase, free plan)
 
-Signing in keeps progress in an account so it follows you across devices. The first sign-in on a
-device adds that device's progress to the account; after that the newer copy wins.
+Signing in keeps progress in an account so it follows you across devices. Changes are pushed a
+moment after they happen, and the account is checked on sign-in and whenever the tab regains focus.
+The two copies are merged problem by problem: for each problem the later change wins, so a tick on
+your phone and an untick on your laptop both land, whichever device syncs first.
 
 1. Create a project at [supabase.com](https://supabase.com).
 2. **SQL Editor → New query**: paste [`supabase/schema.sql`](supabase/schema.sql) and run it.

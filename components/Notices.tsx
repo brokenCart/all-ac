@@ -5,8 +5,6 @@ import { Undo2, X } from "lucide-react";
 import { dismissUndo, undoLast, useStorageOk, useUndo } from "@/lib/store";
 import { accountsEnabled, retrySync, useAccount } from "@/lib/sync";
 
-const UNDO_FOR = 8000;
-
 /**
  * Page-wide notices under the top bar: a warning when this browser stops saving or the account stops
  * syncing, and a short-lived "undo" for the last change that removed something (an untick, a reset,
@@ -19,7 +17,7 @@ export function Notices() {
   // The undo offer goes after a few seconds, or as soon as anything else changes (useUndo returns null).
   useEffect(() => {
     if (!undo) return;
-    const t = setTimeout(dismissUndo, UNDO_FOR);
+    const t = setTimeout(dismissUndo, Math.max(0, undo.until - Date.now()));
     return () => clearTimeout(t);
   }, [undo]);
 
