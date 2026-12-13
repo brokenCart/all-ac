@@ -13,6 +13,8 @@ colors:
   ash-off: "#5f594e"
   dot-off: "#3d3830"
   dot-hover: "#4a443a"
+  control-edge: "#6b6458"
+  flash: "#fff4d6"
   verdict-amber: "#f2a516"
   hard-rust: "#ea7043"
   error-flare: "#ff7a59"
@@ -52,6 +54,26 @@ typography:
   small:
     fontFamily: "Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
     fontSize: "11px"
+    fontWeight: 400
+    lineHeight: 1.55
+  display-narrow:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "55px"
+    fontWeight: 400
+    lineHeight: 0.9
+  headline-narrow:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "28px"
+    fontWeight: 400
+    lineHeight: 1.15
+  brand-narrow:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.2
+  ui:
+    fontFamily: "Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "12px"
     fontWeight: 400
     lineHeight: 1.55
   label:
@@ -176,7 +198,9 @@ A warm near-black ground with bone ink and one amber lamp; rust appears only for
 - **Bone Dim** (#948d80): secondary text, labels, inactive nav and "easy" (6.0:1 on Night Ground).
 - **Bone Faint** (#837c6f): the smallest readable text: problem numbers, step indices, subtitles and revisit stages (4.8:1 on Night Ground; never go darker for text).
 - **Ash Off** (#5f594e): disabled controls only (dead links, disabled buttons and nav before a sheet is picked). Never for text the user must read.
-- **Dot Off / Dot Hover** (#3d3830 / #4a443a): unlit dots, and unlit dots inside a hovered map row.
+- **Dot Off / Dot Hover** (#3d3830 / #4a443a): unlit dots, and unlit dots inside a hovered or selected map row. Dot Off also draws the zero padding of counts ("022"), so the column keeps its width while the real number leads.
+- **Control Edge** (#6b6458): the border of controls you act on, the unticked tick and text inputs, at 3.4:1 on Night Ground. Hairlines stay for structure only.
+- **Flash** (#fff4d6): the first frame of a dot lighting up (700ms), nothing else.
 
 ### Named Rules
 **The One Lamp Rule.** Amber means solved, selected or "act here". If something is amber, it must be one of those three; decorative amber is forbidden, so that a glance at the field reads true. The brand marks (the logo's lit dots and the footer's pixel heart) are the only exception.
@@ -194,6 +218,8 @@ A warm near-black ground with bone ink and one amber lamp; rust appears only for
 - **Headline** (400, 22px, line-height 1.2): page titles, the selected step's title and section headings.
 - **Title** (400, 14px, line-height 1.3): names in lists, such as sheet names in the picker and the signed-in user.
 - **Body** (400, 13px, line-height 1.55): everything else; problem names step up to 500.
+- Under 760px the display count drops to 55px, stats to 22px, the brand to 18px and the tutorial title to 28px.
+- **UI** (400, 12px): map rows, segmented filters, chips, footers, group rows and other compact controls.
 - **Small** (400, 11px): sub-lines under a name ("also in neetcode 150"), finder hints and footers.
 - **Label** (Departure Mono 400, 11px, tracking 0.14em, uppercase): table headers, standing labels and log day headers. This is the only uppercase in the product.
 
@@ -239,10 +265,10 @@ Smaller outlined buttons (3px 9px, 12px text) for per-row actions. The "revisit"
 Joined, square buttons in a Hairline frame with Hairline dividers. The on segment is Ember Tint with amber text, and the focus ring sits inside the segment.
 
 ### Tick
-An 18px square with a Hairline Strong border. When solved it fills amber with a Night Ground check. Its border goes amber on hover, it scales to 0.88 when pressed, and its hit area grows to 40px on touch.
+An 18px square with a Control Edge border. When solved it fills amber with a Night Ground check. Its border goes amber on hover, it scales to 0.88 when pressed, and its hit area grows to 40px on touch.
 
 ### Inputs
-Transparent, square fields with a Hairline Strong border, Bone Dim placeholder and an amber caret. The border turns amber while focused. The finder input sits inside a bordered box with a search icon and a `/` key hint, which is hidden on touch.
+Transparent, square fields with a Control Edge border, Bone Dim placeholder and an amber caret. The border turns amber while focused. The finder input sits inside a bordered box with a search icon and a `/` key hint, which is hidden on touch.
 
 ### Navigation
 Lowercase text links in Bone Dim that turn Bone on hover. The active view is amber with a `>` prompt drawn in the link's padding, so the other links never shift. The revise link carries an amber count badge (pixel type, zero-padded). Under 760px the links become a bottom tab bar of four equal tabs; the active tab is amber with a 2px amber line on the bar's top edge instead of the `>`. Before a sheet is picked, sheet views show Ash Off and are inert.

@@ -213,6 +213,18 @@
           "#ffb19c",
           "#ffdecf"
         ]
+      },
+      "control-edge": {
+        "role": "neutral",
+        "displayName": "Control Edge",
+        "canonical": "#6b6458",
+        "purpose": "Borders of controls you act on (tick, inputs), 3.4:1 on Night Ground."
+      },
+      "flash": {
+        "role": "neutral",
+        "displayName": "Flash",
+        "canonical": "#fff4d6",
+        "purpose": "First frame of a dot lighting up."
       }
     },
     "typographyMeta": {
@@ -239,6 +251,22 @@
       "body-strong": {
         "displayName": "Body Strong",
         "purpose": "Problem names."
+      },
+      "display-narrow": {
+        "displayName": "Display Narrow",
+        "purpose": "The big solved count under 760px."
+      },
+      "headline-narrow": {
+        "displayName": "Headline Narrow",
+        "purpose": "The tutorial title under 760px."
+      },
+      "brand-narrow": {
+        "displayName": "Brand Narrow",
+        "purpose": "The all-AC wordmark under 760px."
+      },
+      "ui": {
+        "displayName": "UI",
+        "purpose": "12px compact controls: map rows, filters, chips, footers, group rows."
       },
       "small": {
         "displayName": "Small",
@@ -381,7 +409,7 @@
       },
       {
         "name": "The Rust Is Difficulty Rule",
-        "body": "Hard Rust marks hard problems only. Errors use Error Flare; easy and medium are Bone Dim and Bone, never amber, so a glance at amber reads as solved or "act here".",
+        "body": "Hard Rust marks hard problems only. Errors use Error Flare; easy and medium are Bone Dim and Bone, never amber, so a glance at amber reads as solved or \"act here\".",
         "section": "colors"
       },
       {

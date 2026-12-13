@@ -11,6 +11,7 @@
   --dot-off: #3d3830;
   --dot-hover: #4a443a;
   --control: #6b6458; /* edges of controls you act on (tick, inputs): 3.4:1 on --bg */
+  --flash: #fff4d6; /* the first frame of a dot lighting up */
   --amber: #f2a516;
   --amber-ink: #0b0a08;
   --hard: #ea7043;
@@ -705,7 +706,7 @@ main {
 @keyframes light {
   0% {
     transform: scale(2.6);
-    background: #fff4d6;
+    background: var(--flash);
   }
   100% {
     transform: scale(1);

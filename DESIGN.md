@@ -13,6 +13,8 @@ colors:
   ash-off: "#5f594e"
   dot-off: "#3d3830"
   dot-hover: "#4a443a"
+  control-edge: "#6b6458"
+  flash: "#fff4d6"
   verdict-amber: "#f2a516"
   hard-rust: "#ea7043"
   error-flare: "#ff7a59"
@@ -52,6 +54,26 @@ typography:
   small:
     fontFamily: "Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
     fontSize: "11px"
+    fontWeight: 400
+    lineHeight: 1.55
+  display-narrow:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "55px"
+    fontWeight: 400
+    lineHeight: 0.9
+  headline-narrow:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "28px"
+    fontWeight: 400
+    lineHeight: 1.15
+  brand-narrow:
+    fontFamily: "Departure Mono, ui-monospace, monospace"
+    fontSize: "18px"
+    fontWeight: 400
+    lineHeight: 1.2
+  ui:
+    fontFamily: "Geist Mono, ui-monospace, SFMono-Regular, Menlo, monospace"
+    fontSize: "12px"
     fontWeight: 400
     lineHeight: 1.55
   label:
@@ -140,9 +162,9 @@ components:
 
 <!-- impeccable:design-map -->
 Name: all-AC
-Colors: primary: verdict-amber #f2a516; secondary: hard-rust #ea7043; neutral: night-ground #0b0a08; secondary: error-flare #ff7a59; neutral: ember-panel #12100c; neutral: ember-tint #1b170f (+8 more in the sidecar)
+Colors: primary: verdict-amber #f2a516; secondary: hard-rust #ea7043; neutral: night-ground #0b0a08; secondary: error-flare #ff7a59; neutral: ember-panel #12100c; neutral: ember-tint #1b170f (+10 more in the sidecar)
 Fonts: Departure Mono (display, stat, headline, title, label); Geist Mono (body, body-strong, small)
-Type sizes: display 77px, stat 33px, headline 22px, title 14px, body 13px, body-strong 13px, small 11px, label 11px
+Type sizes: display 77px (55px under 760px), stat 33px (22px under 760px), headline 22px, title 14px, body 13px, body-strong 13px, ui 12px, small 11px, label 11px
 Spacing: hair 3px, xs 6px, sm 8px, md 12px, lg 18px, xl 22px, 2xl 40px, gutter 40px, gutter-mobile 16px
 Radius: none 0px
 North Star: "The Lit Field"
@@ -163,7 +185,7 @@ Don't:
 - Don't animate for decoration; motion happens only when the user changes something (a dot lighting up, a chevron turning, a loader filling).
 Do:
 - Do keep Verdict Amber (#f2a516) for solved, selected and "act here" only.
-- Do use square corners everywhere (0 radius) and 1px hairlines (#26221c, #3a352c) for structure.
+- Do use square corners everywhere (0 radius) and 1px hairlines (#26221c, #3a352c) for structure; edges of controls you act on (tick, inputs) use Control Edge (#6b6458, 3:1).
 - Do set counts and headings in Departure Mono and data rows in Geist Mono 13px, with tabular figures on every number in a column.
 - Do write labels lowercase and terse; the only uppercase is the 11px tracked Label style.
 - Do keep readable text at Bone Faint (#837c6f) or brighter, and use Ash Off (#5f594e) only for disabled controls.
