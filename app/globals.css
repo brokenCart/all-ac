@@ -36,6 +36,11 @@ html {
   scroll-padding-top: 88px;
 }
 body {
+  /* main grows to fill short pages, so the footer stays at the bottom of the window */
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  min-height: 100dvh;
   margin: 0;
   background: var(--bg);
   color: var(--ink);
@@ -444,6 +449,7 @@ kbd {
 }
 
 main {
+  flex: 1 0 auto;
   padding-bottom: 80px;
 }
 
