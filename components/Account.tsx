@@ -2,7 +2,15 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ChevronDown } from "lucide-react";
-import { PROVIDERS, accountsEnabled, emailSignInLink, signInWith, signOut, useAccount } from "@/lib/sync";
+import {
+  PROVIDERS,
+  accountsEnabled,
+  dismissSignInError,
+  emailSignInLink,
+  signInWith,
+  signOut,
+  useAccount,
+} from "@/lib/sync";
 
 const PROVIDER_LABEL = { github: "GitHub", google: "Google" } as const;
 
@@ -24,6 +32,11 @@ export function Account() {
   const [note, setNote] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+
+  // A sign-in that came back unfinished opens the panel so the reason is seen.
+  useEffect(() => {
+    if (acc.signInError) setOpen(true);
+  }, [acc.signInError]);
 
   useEffect(() => {
     if (!open) return;
@@ -79,6 +92,7 @@ export function Account() {
         aria-expanded={open}
         onClick={() => {
           setNote(null);
+          if (open) dismissSignInError();
           setOpen((o) => !o);
         }}
       >
@@ -95,6 +109,11 @@ export function Account() {
       </button>
       {open && (
         <div className="picker-pop account-pop" role="dialog" aria-label={user ? "Your account" : "Sign in"}>
+          {acc.signInError && !user && (
+            <p className="account-note err account-alert" role="alert">
+              {acc.signInError}
+            </p>
+          )}
           {user ? (
             <div className="account-body">
               <p className="label">signed in</p>

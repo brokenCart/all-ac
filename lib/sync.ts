@@ -35,9 +35,18 @@ export interface Account {
   status: SyncStatus;
   syncedAt: number | null;
   error: string | null;
+  /** A sign-in that came back but didn't complete, in words the user can act on. */
+  signInError: string | null;
 }
 
-let account: Account = { ready: !accountsEnabled, user: null, status: "synced", syncedAt: null, error: null };
+let account: Account = {
+  ready: !accountsEnabled,
+  user: null,
+  status: "synced",
+  syncedAt: null,
+  error: null,
+  signInError: null,
+};
 const listeners = new Set<() => void>();
 const update = (patch: Partial<Account>) => {
   account = { ...account, ...patch };
@@ -180,14 +189,60 @@ function setUser(user: User | null) {
   }
 }
 
+const CALLBACK_PARAMS = ["code", "error", "error_code", "error_description"];
+
+/** Read what a sign-in redirect left in the address bar, before Supabase consumes it. */
+function callbackParams() {
+  const url = new URL(window.location.href);
+  const hash = new URLSearchParams(url.hash.slice(1));
+  const get = (k: string) => url.searchParams.get(k) ?? hash.get(k);
+  return { code: get("code"), error: get("error_description") ?? get("error") };
+}
+
+/** Drop sign-in leftovers from the address bar so a reload doesn't retry them. */
+function cleanUrl() {
+  const url = new URL(window.location.href);
+  let changed = false;
+  for (const k of CALLBACK_PARAMS)
+    if (url.searchParams.has(k)) {
+      url.searchParams.delete(k);
+      changed = true;
+    }
+  if (/(^#|&)(access_token|error)=/.test(url.hash)) {
+    url.hash = "";
+    changed = true;
+  }
+  if (changed) window.history.replaceState(window.history.state, "", url.toString());
+}
+
 let started = false;
 function start() {
   if (started || !accountsEnabled || typeof window === "undefined") return;
   started = true;
+  const returned = callbackParams();
   sb().auth.onAuthStateChange((_event, session) => {
     // Supabase warns against awaiting its calls inside this callback; defer.
     setTimeout(() => setUser(session?.user ?? null), 0);
   });
+  sb()
+    .auth.initialize()
+    .then(async ({ error }) => {
+      const { data } = await sb().auth.getSession();
+      let signInError: string | null = null;
+      if (error || returned.error) {
+        signInError = `Sign-in didn't complete: ${returned.error ?? error?.message}. Try again.`;
+      } else if (returned.code && !data.session) {
+        // Supabase sends the user back to its Site URL when this address isn't an allowed redirect,
+        // and the half-finished sign-in can only be completed where it started.
+        signInError = `Sign-in came back to ${window.location.origin}, which isn't where it started, so it couldn't finish. Start again from the page you want to use; if this keeps happening, add ${window.location.origin}/** to the Redirect URLs in Supabase (Authentication → URL Configuration).`;
+      }
+      if (signInError) update({ ready: true, signInError });
+      cleanUrl();
+    });
+}
+
+export function dismissSignInError() {
+  update({ signInError: null });
 }
 
 // ── public API ────────────────────────────────────────

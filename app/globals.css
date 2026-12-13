@@ -1303,3 +1303,7 @@ html[data-first-run] #main {
     max-width: none;
   }
 }
+.account-alert {
+  border-top: 0;
+  border-bottom: 1px solid var(--line);
+}
