@@ -1204,6 +1204,7 @@ html[data-booting] .topnav-count {
 .account-providers .chip,
 .account-body > .chip {
   justify-content: center;
+  gap: 10px;
   padding: 7px 12px;
   color: var(--ink);
 }

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, Mail } from "lucide-react";
+import { GithubMark, GoogleMark } from "./BrandIcons";
 import {
   PROVIDERS,
   accountsEnabled,
@@ -148,6 +149,7 @@ export function Account() {
                     disabled={busy}
                     onClick={() => run(() => signInWith(p as "github" | "google"))}
                   >
+                    {p === "github" ? <GithubMark /> : <GoogleMark />}
                     continue with {PROVIDER_LABEL[p as "github" | "google"]}
                   </button>
                 ))}
@@ -162,6 +164,7 @@ export function Account() {
                   }}
                 >
                   <label className="finder-box">
+                    <Mail size={14} strokeWidth={1.75} aria-hidden className="finder-icon" />
                     <span className="sr-only">Email address</span>
                     <input
                       type="email"
