@@ -22,9 +22,9 @@ export function ResetConfirm({
   const acc = useAccount();
   const synced = accountsEnabled && !!acc.user;
 
-  const sheetSolved = sheet ? sheet.problems.filter((p) => s.solved[p.key]) : [];
+  const sheetSolvedKeys = sheet ? [...new Set(sheet.problems.filter((p) => s.solved[p.key]).map((p) => p.key))] : [];
   const shared = sheet
-    ? sheetSolved.filter((p) => (SHEETS_BY_KEY.get(p.key) ?? []).some((id) => id !== sheet.id)).length
+    ? sheetSolvedKeys.filter((k) => (SHEETS_BY_KEY.get(k) ?? []).some((id) => id !== sheet.id)).length
     : 0;
 
   function confirm() {
@@ -42,7 +42,7 @@ export function ResetConfirm({
     <div className="reset" role="alertdialog" aria-labelledby="reset-q" aria-describedby="reset-d">
       <p id="reset-q" className="reset-q">
         {sheet
-          ? `Untick all ${sheetSolved.length} solved ${sheetSolved.length === 1 ? "problem" : "problems"} in ${sheet.short}?`
+          ? `Untick all ${sheetSolvedKeys.length} solved ${sheetSolvedKeys.length === 1 ? "problem" : "problems"} in ${sheet.short}?`
           : `Erase all progress: ${Object.keys(s.solved).length} solved, ${s.extras.length} off-sheet, and the whole log?`}
       </p>
       <p id="reset-d" className="reset-d">

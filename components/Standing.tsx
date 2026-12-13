@@ -7,7 +7,7 @@ import { isDue, type State } from "@/lib/store";
 export function Standing({ s, sheet, onReset }: { s: State; sheet: Sheet; onReset?: () => void }) {
   const now = Date.now();
   const solved: Record<string, number> = {};
-  let due = 0;
+  const dueKeys = new Set<string>();
   let total = 0;
   for (const p of sheet.problems) {
     const e = s.solved[p.key];
@@ -15,8 +15,9 @@ export function Standing({ s, sheet, onReset }: { s: State; sheet: Sheet; onRese
       solved[p.band] = (solved[p.band] ?? 0) + 1;
       total += 1;
     }
-    if (isDue(e, now)) due += 1;
+    if (isDue(e, now)) dueKeys.add(p.key);
   }
+  const due = dueKeys.size;
 
   return (
     <section className="standing" aria-label="Where you stand">

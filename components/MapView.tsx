@@ -45,11 +45,21 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
   // Default to the first step with work left: that's where the user is in the sheet.
   // A ?sheet= link (from search) switches the active sheet.
   const urlSheet = params.get("sheet");
+  const validUrlSheet = urlSheet && getSheet(urlSheet).id === urlSheet ? urlSheet : null;
   useEffect(() => {
-    if (urlSheet && getSheet(urlSheet).id === urlSheet) setActiveSheet(urlSheet);
-  }, [urlSheet]);
+    if (validUrlSheet) setActiveSheet(validUrlSheet);
+  }, [validUrlSheet]);
   const active = useActiveSheet();
-  const sheet = urlSheet ? getSheet(urlSheet) : active;
+  const sheet = validUrlSheet ? getSheet(validUrlSheet) : active;
+
+  const [prevSheetId, setPrevSheetId] = useState(sheet.id);
+  if (prevSheetId !== sheet.id) {
+    setPrevSheetId(sheet.id);
+    setFilter("all");
+    setHighlight(null);
+    setResetting(false);
+    setSaid("");
+  }
 
   const nextStep = sheet.steps.find((st) => st.problems.some((p) => !s.solved[p.key]))?.n ?? 1;
   const fromUrl = Number(params.get("step"));
@@ -76,28 +86,30 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
   }
 
   const now = Date.now();
-  const groups = useMemo(
-    () =>
-      step.sections.map((sec) => ({
-        title: sec.title,
-        problems: sec.problems.filter((p) => {
-          const e = s.solved[p.key];
-          if (filter === "todo") return !e;
-          if (filter === "solved") return !!e;
-          if (filter === "due") return isDue(e, now);
-          return true;
-        }),
-      })),
+  const groups = useMemo(() => {
+    const singleRedundant =
+      step.sections.length === 1 &&
+      (step.sections[0].title.toLowerCase() === step.short ||
+        step.sections[0].title.toLowerCase() === step.title.toLowerCase());
+    return step.sections.map((sec) => ({
+      title: singleRedundant ? "" : sec.title,
+      problems: sec.problems.filter((p) => {
+        const e = s.solved[p.key];
+        if (filter === "todo") return !e;
+        if (filter === "solved") return !!e;
+        if (filter === "due") return isDue(e, now);
+        return true;
+      }),
+    }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [step, s, filter],
-  );
+  }, [step, s, filter]);
 
   const solvedHere = step.problems.filter((p) => s.solved[p.key]).length;
   const next = step.problems.find((p) => !s.solved[p.key]);
   const anySolved = Object.keys(s.solved).length > 0;
 
   return (
-    <div className="mapview" data-ready={hydrated || undefined}>
+    <div className="mapview">
       <Standing
         s={s}
         sheet={sheet}
@@ -168,7 +180,7 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
               ? "No revisions due in this step. Mark a shaky solve with “revisit” and it comes back in 3, 7 and 21 days."
               : filter === "solved"
                 ? "Nothing solved in this step yet. Tick a problem in “all” or “to do” once you've solved it."
-                : "Every problem in this step is solved. Pick the next lit-up gap in the map above."
+                : "Every problem in this step is solved. Pick the next unlit gap in the map above."
           }
         />
       </section>

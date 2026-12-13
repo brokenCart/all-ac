@@ -8,7 +8,7 @@ web
 
 ## Stack
 
-Next.js (user's choice). Data persists in the browser (localStorage) for the first version; no accounts or backend yet.
+Next.js (user's choice). Data persists in the browser (localStorage) first, with optional Supabase accounts for cross-device sync (off when env vars are unset).
 
 ## Users
 
@@ -40,7 +40,7 @@ Problems are the unit, sheets are views. One problem that appears in several she
 - Dedupe across sheets by canonical problem (platform + slug).
 - Per-problem state: unsolved / solved / needs revision; optional note; solved date.
 - Filter by sheet, platform, topic, difficulty, status; search by name.
-- v1 ships one sheet, Striver A2Z: all 472 problems parsed from the user's own xlsx (steps, sections, difficulty, article/video/LeetCode links).
+- Ships five curated sheets: Striver A2Z (472 problems), NeetCode 150 (150 problems), CP-31 (372 problems), CSES Problem Set (400 problems), and AtCoder Educational DP Contest (26 tasks).
 - Built to grow (user-confirmed direction, 2026-12-13): more sheets and more trackers will be added over time. Sheets register in `lib/sheet.ts` from JSON files in `data/sheets/`; progress is keyed by canonical problem so new sheets inherit existing solves. What "trackers" covers beyond sheets (e.g. platform profiles, contest ratings, custom lists) is undecided.
 
 ## Brand Commitments
@@ -52,7 +52,7 @@ Problems are the unit, sheets are views. One problem that appears in several she
 ## Evidence on Hand
 
 - No real user data, testimonials, or usage numbers. Do not invent them.
-- Problem lists are public knowledge; v1 ships a labeled sample subset.
+- Problem lists are built from public sources via `scripts/` and stored as JSON in `data/sheets/`.
 
 ## Product Principles
 

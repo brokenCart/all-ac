@@ -49,7 +49,7 @@ export function DotMap({
                 const fresh = !!e && initial.current !== null && !initial.current.has(p.key);
                 return (
                   <span
-                    key={p.key}
+                    key={`${p.sheetId}:${p.n}`}
                     className="dot"
                     data-s={state}
                     data-new={fresh || undefined}

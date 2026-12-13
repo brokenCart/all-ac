@@ -11,7 +11,7 @@
  */
 import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
-import { clearState, getState, onStateChange, replaceState, type Entry, type State } from "./store";
+import { clearState, getState, needsFirstSheet, onStateChange, replaceState, type Entry, type State } from "./store";
 
 const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
@@ -64,8 +64,21 @@ function sb(): SupabaseClient {
 // ── merge ─────────────────────────────────────────────
 
 function mergeEntry(a: Entry, b: Entry): Entry {
-  const keep = (b.revisedCount ?? 0) > (a.revisedCount ?? 0) ? b : a;
-  return { ...keep, solvedAt: Math.min(a.solvedAt, b.solvedAt) };
+  const ac = a.revisedCount ?? 0;
+  const bc = b.revisedCount ?? 0;
+  const keep = bc !== ac ? (bc > ac ? b : a) : !a.revisit && b.revisit ? b : a;
+  const revisit =
+    a.revisit && b.revisit
+      ? b.revisit.stage !== a.revisit.stage
+        ? b.revisit.stage > a.revisit.stage
+          ? b.revisit
+          : a.revisit
+        : b.revisit.due < a.revisit.due
+          ? b.revisit
+          : a.revisit
+      : keep.revisit;
+  const { revisit: _r, ...base } = keep;
+  return { ...base, ...(revisit ? { revisit } : {}), solvedAt: Math.min(a.solvedAt, b.solvedAt) };
 }
 
 /** Union of two progress copies: used once, when a device's progress first joins an account. */
@@ -103,11 +116,11 @@ async function fetchRemote(id: string): Promise<State | null> {
   return (data?.state as State | undefined) ?? null;
 }
 
-async function push() {
-  if (!userId) return;
+async function push(): Promise<boolean> {
+  if (!userId) return true;
   const s = getState();
-  const at = s.updatedAt ?? Date.now();
-  if (at <= pushedAt) return;
+  const at = s.updatedAt ?? 0;
+  if (at <= pushedAt) return true;
   update({ status: "syncing" });
   try {
     const { error } = await sb()
@@ -116,8 +129,10 @@ async function push() {
     if (error) throw error;
     pushedAt = Math.max(pushedAt, at);
     update({ status: "synced", syncedAt: Date.now(), error: null });
+    return true;
   } catch (e) {
     update({ status: "error", error: `Couldn't save to your account: ${message(e)}` });
+    return false;
   }
 }
 
@@ -131,6 +146,11 @@ async function reconcile() {
     if (id !== userId) return;
     const local = getState();
     if (localStorage.getItem(LINK_KEY) !== id) {
+      if (!remote && needsFirstSheet(local)) {
+        localStorage.setItem(LINK_KEY, id);
+        update({ status: "synced", syncedAt: Date.now(), error: null });
+        return;
+      }
       replaceState(remote ? mergeStates(local, remote) : { ...local, updatedAt: Date.now() });
       localStorage.setItem(LINK_KEY, id);
       await push();
@@ -274,9 +294,10 @@ export async function emailSignInLink(email: string) {
 /** Save anything pending, sign out, and clear this device (the account keeps the progress). */
 export async function signOut() {
   if (pushTimer) clearTimeout(pushTimer);
-  await push();
-  if (account.status === "error") throw new Error("Your latest changes aren't saved to your account yet, so you're still signed in. Try again.");
-  await sb().auth.signOut();
+  const saved = await push();
+  if (!saved) throw new Error("Your latest changes aren't saved to your account yet, so you're still signed in. Try again.");
+  const { error } = await sb().auth.signOut();
+  if (error) throw error;
   localStorage.removeItem(LINK_KEY);
   clearState();
 }

@@ -29,15 +29,16 @@ function RevisitCell({ p, s, now }: { p: Problem; s: State; now: number }) {
       </button>
     );
   }
+  const days = daysUntil(e.revisit.due, now);
   return (
     <button
       type="button"
       className="chip chip-quiet"
       onClick={() => toggleRevisit(p.key)}
-      aria-label={`Revisit ${stage} due in ${daysUntil(e.revisit.due, now)} days. Click to cancel.`}
+      aria-label={`Revisit ${stage} due in ${days} ${days === 1 ? "day" : "days"}. Click to cancel.`}
       title="Click to cancel this revisit"
     >
-      in {daysUntil(e.revisit.due, now)}d <span className="chip-meta">{stage}</span>
+      in {days}d <span className="chip-meta">{stage}</span>
     </button>
   );
 }
@@ -73,21 +74,28 @@ export function ProblemTable({
           <th scope="col" className="c-rev">revisit</th>
         </tr>
       </thead>
-      {groups.map((g) =>
+      {groups.map((g, gi) =>
         g.problems.length === 0 ? null : (
-          <tbody key={g.title}>
-            <tr className="group-row">
-              <th scope="rowgroup" colSpan={6}>
-                {g.title.toLowerCase()}
-                <span className="group-count">
-                  {g.problems.filter((p) => s.solved[p.key]).length}/{g.problems.length}
-                </span>
-              </th>
-            </tr>
+          <tbody key={g.title || gi}>
+            {g.title && (
+              <tr className="group-row">
+                <th scope="rowgroup" colSpan={6}>
+                  {g.title.toLowerCase()}
+                  <span className="group-count">
+                    {g.problems.filter((p) => s.solved[p.key]).length}/{g.problems.length}
+                  </span>
+                </th>
+              </tr>
+            )}
             {g.problems.map((p) => {
               const done = !!s.solved[p.key];
               return (
-                <tr key={p.key} id={`p-${p.n}`} data-done={done || undefined} data-hl={highlight === p.n || undefined}>
+                <tr
+                  key={`${p.sheetId}:${p.n}`}
+                  id={showStep ? `p-${p.sheetId}-${p.n}` : `p-${p.n}`}
+                  data-done={done || undefined}
+                  data-hl={highlight === p.n || undefined}
+                >
                   <td className="c-status">
                     <button
                       type="button"
@@ -115,7 +123,7 @@ export function ProblemTable({
                     <AlsoIn p={p} />
                     {showStep && (
                       <span className="psub">
-                        step {String(p.step).padStart(2, "0")} · {p.section.toLowerCase()}
+                        {getSheet(p.sheetId).short} · step {String(p.step).padStart(2, "0")} · {p.section.toLowerCase()}
                       </span>
                     )}
                   </td>
@@ -140,12 +148,14 @@ export function ProblemTable({
                     </LinkSlot>
                     <LinkSlot
                       href={articleHref(p)}
-                      label={`${p.articleRelated ? "Related page" : "Article"} for ${p.name}${p.article ? "" : " (Internet Archive copy)"}`}
+                      label={`${p.articleRelated ? "Related page" : p.articleKind === "practice" ? "Editorial page" : "Article"} for ${p.name}${p.article ? "" : " (Internet Archive copy)"}`}
                       title={
                         p.articleRelated
                           ? "Related page (the original article is gone)"
                           : p.article
-                            ? "Article"
+                            ? p.articleKind === "practice"
+                              ? "Editorial / problem page on takeUforward"
+                              : "Article"
                             : "Article, Internet Archive copy (gone from the original site)"
                       }
                       off="No article in the sheet"

@@ -462,7 +462,6 @@ main {
   display: grid;
   grid-template-columns: 32px 240px 1fr 72px;
   align-items: center;
-  width: 100%;
   min-height: 24px;
   padding: 0 8px;
   margin: 0 -8px;
@@ -1243,10 +1242,6 @@ html[data-first-run] #main {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
-}
-.reset-confirm {
-  display: grid;
-  gap: 10px;
 }
 .reset-q {
   color: var(--ink);

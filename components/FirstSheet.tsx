@@ -17,11 +17,17 @@ import { SheetShape } from "./SheetShape";
  */
 export const SHEETLESS_PATHS = ["/log"];
 
+function validUrlSheet(): string | null {
+  if (typeof window === "undefined") return null;
+  const id = new URLSearchParams(window.location.search).get("sheet");
+  return id && SHEETS.some((sh) => sh.id === id) ? id : null;
+}
+
 /** True while no sheet has been picked; the top bar disables sheet views until it's answered. */
 export function useFirstRun(): boolean {
   const s = useStore();
   const hydrated = useHydrated();
-  return hydrated && needsFirstSheet(s) && !new URLSearchParams(window.location.search).has("sheet");
+  return hydrated && needsFirstSheet(s) && !validUrlSheet();
 }
 
 export function FirstRunGate({ children }: { children: React.ReactNode }) {
@@ -30,9 +36,13 @@ export function FirstRunGate({ children }: { children: React.ReactNode }) {
   const ask = useFirstRun() && !SHEETLESS_PATHS.some((p) => path.startsWith(p));
 
   // The inline script in layout hides <main> for a brand-new visitor until this has decided what to show.
+  // A shared ?sheet=<id> link counts as a pick on any route.
   useEffect(() => {
-    if (hydrated) document.documentElement.removeAttribute("data-first-run");
-  }, [hydrated]);
+    if (!hydrated) return;
+    const urlSheet = validUrlSheet();
+    if (urlSheet) setActiveSheet(urlSheet);
+    document.documentElement.removeAttribute("data-first-run");
+  }, [hydrated, path]);
 
   return ask ? <FirstSheet /> : children;
 }

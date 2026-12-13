@@ -1,6 +1,6 @@
 """Parse the Striver A2Z xlsx (stdlib only) into structured JSON.
 
-usage: python3 -I parse_striver.py <xlsx> <out.json>
+usage: python3 -I scripts/parse-striver.py <xlsx> <out.json>
 """
 import json
 import re

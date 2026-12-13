@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Brand-new visitor: keep the default sheet's map hidden until the first-sheet question renders. */}
         <script
           dangerouslySetInnerHTML={{
-            __html: `try{if(!localStorage.getItem(${JSON.stringify(STORAGE_KEY)}))document.documentElement.setAttribute("data-first-run","")}catch(e){}`,
+            __html: `try{var r=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var s=r&&JSON.parse(r);var e=!s||(!s.activeSheet&&!Object.keys(s.solved||{}).length&&!(s.extras||[]).length);if(e&&!location.pathname.startsWith("/log"))document.documentElement.setAttribute("data-first-run","")}catch(e){}`,
           }}
         />
       </head>

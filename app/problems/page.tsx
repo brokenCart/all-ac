@@ -10,10 +10,20 @@ type Status = "all" | "todo" | "solved" | "due";
 export default function ProblemsPage() {
   const s = useStore();
   const sheet = useActiveSheet();
+  const [prevSheetId, setPrevSheetId] = useState(sheet.id);
   const [q, setQ] = useState("");
   const [band, setBand] = useState<string>("all");
   const [status, setStatus] = useState<Status>("all");
   const [hasPractice, setHasPractice] = useState(false);
+
+  const hasUnlinked = sheet.problems.some((p) => !p.practice);
+  if (prevSheetId !== sheet.id) {
+    setPrevSheetId(sheet.id);
+    if (band !== "all" && !sheet.bands.some((b) => b.id === band)) setBand("all");
+    if (!hasUnlinked && hasPractice) setHasPractice(false);
+  }
+  const activeBand = sheet.bands.some((b) => b.id === band) ? band : "all";
+  const activeHasPractice = hasUnlinked && hasPractice;
 
   const now = Date.now();
   const groups = useMemo(() => {
@@ -22,11 +32,11 @@ export default function ProblemsPage() {
       title: `step ${String(st.n).padStart(2, "0")} · ${st.short}`,
       problems: st.problems.filter((p) => {
         const e = s.solved[p.key];
-        if (band !== "all" && p.band !== band) return false;
+        if (activeBand !== "all" && p.band !== activeBand) return false;
         if (status === "todo" && e) return false;
         if (status === "solved" && !e) return false;
         if (status === "due" && !isDue(e, now)) return false;
-        if (hasPractice && !p.practice) return false;
+        if (activeHasPractice && !p.practice) return false;
         if (terms.length) {
           const hay = `#${p.n} ${p.name} ${p.section} ${p.tags.join(" ")}`.toLowerCase();
           if (!terms.every((t) => hay.includes(t))) return false;
@@ -35,7 +45,7 @@ export default function ProblemsPage() {
       }),
     }));
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [q, band, status, hasPractice, s, sheet]);
+  }, [q, activeBand, status, activeHasPractice, s, sheet]);
 
   const shown = groups.reduce((n, g) => n + g.problems.length, 0);
 
@@ -55,7 +65,7 @@ export default function ProblemsPage() {
         {sheet.bands.length > 0 && (
         <div className="seg" role="group" aria-label="Level">
           {[{ id: "all", label: "all" }, ...sheet.bands].map((b) => (
-            <button key={b.id} type="button" aria-pressed={band === b.id} onClick={() => setBand(b.id)}>
+            <button key={b.id} type="button" aria-pressed={activeBand === b.id} onClick={() => setBand(b.id)}>
               {b.label}
             </button>
           ))}
@@ -75,10 +85,12 @@ export default function ProblemsPage() {
             </button>
           ))}
         </div>
-        <label className="check">
-          <input type="checkbox" checked={hasPractice} onChange={(e) => setHasPractice(e.target.checked)} />
-          has practice link
-        </label>
+        {hasUnlinked && (
+          <label className="check">
+            <input type="checkbox" checked={activeHasPractice} onChange={(e) => setHasPractice(e.target.checked)} />
+            has practice link
+          </label>
+        )}
       </div>
       <ProblemTable
         groups={groups}

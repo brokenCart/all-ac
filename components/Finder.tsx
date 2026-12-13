@@ -14,8 +14,8 @@ function search(q: string, sheet: Sheet): Result[] {
   const query = q.trim();
   if (!query) return [];
   const link = parseProblemLink(query);
-  if (link && /^(https?:\/\/|www\.|[a-z0-9-]+\.(com|org|jp|fi)\/)/i.test(query)) {
-    const onSheet = PROBLEMS_BY_KEY.get(link.key);
+  if (link && /^(https?:\/\/|www\.|(?:[a-z0-9-]+\.)+(com|org|jp|fi)\/)/i.test(query)) {
+    const onSheet = sheet.problems.find((p) => p.key === link.key) ?? PROBLEMS_BY_KEY.get(link.key);
     return onSheet ? [{ kind: "problem", p: onSheet }] : [{ kind: "extra", link }];
   }
   const num = query.match(/^#?(\d{1,3})$/);
@@ -30,7 +30,7 @@ function search(q: string, sheet: Sheet): Result[] {
   for (const p of [...sheet.problems, ...UNIQUE_PROBLEMS]) {
     if (out.length >= 8) break;
     if (seen.has(p.key)) continue;
-    const hay = `${p.name} ${p.section}`.toLowerCase();
+    const hay = `${p.name} ${p.section} ${p.tags.join(" ")}`.toLowerCase();
     if (terms.every((t) => hay.includes(t))) {
       out.push(p);
       seen.add(p.key);
@@ -54,7 +54,15 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
       const t = e.target as HTMLElement;
-      if (e.key === "/" && !/input|textarea|select/i.test(t.tagName) && !t.isContentEditable) {
+      if (
+        !disabled &&
+        !e.metaKey &&
+        !e.ctrlKey &&
+        !e.altKey &&
+        e.key === "/" &&
+        !/input|textarea|select/i.test(t.tagName) &&
+        !t.isContentEditable
+      ) {
         e.preventDefault();
         inputRef.current?.focus();
       }
@@ -68,7 +76,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
       window.removeEventListener("keydown", onKey);
       window.removeEventListener("pointerdown", onDown);
     };
-  }, []);
+  }, [disabled]);
 
   function commit(r: Result | undefined) {
     if (!r) return;
@@ -76,10 +84,17 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
       const was = !!s.solved[r.p.key];
       markSolved(r.p.key);
       setSaid(was ? `#${r.p.n} ${r.p.name} was already solved` : `Solved #${r.p.n} ${r.p.name}`);
+      setOpen(false);
     } else {
-      addExtra({ key: r.link.key, url: r.link.url, title: r.link.title, platform: r.link.platform });
-      setSaid(`Logged ${r.link.title} (${r.link.platform}) as an off-sheet solve`);
+      const was = s.extras.some((e) => e.key === r.link.key);
+      if (!was) addExtra({ key: r.link.key, url: r.link.url, title: r.link.title, platform: r.link.platform });
+      setSaid(
+        was
+          ? `${r.link.title} (${r.link.platform}) was already logged`
+          : `Logged ${r.link.title} (${r.link.platform}) as an off-sheet solve`,
+      );
       setQ("");
+      setOpen(false);
     }
   }
 
@@ -140,6 +155,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
             {results.map((r, i) => {
               const id = `${listId}-${i}`;
               if (r.kind === "extra") {
+                const logged = s.extras.some((e) => e.key === r.link.key);
                 return (
                   <li
                     key={r.link.key}
@@ -147,6 +163,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
                     role="option"
                     aria-selected={i === active}
                     className="finder-row"
+                    data-done={logged || undefined}
                     onMouseEnter={() => setActive(i)}
                     onClick={() => commit(r)}
                   >
@@ -155,7 +172,15 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
                       {r.link.title}
                       <span className="finder-sub">not on any sheet · logs as an off-sheet solve</span>
                     </span>
-                    <span className="finder-act">log solve</span>
+                    <span className="finder-act">
+                      {logged ? (
+                        <>
+                          <Check size={13} strokeWidth={2} aria-hidden /> logged
+                        </>
+                      ) : (
+                        "log solve"
+                      )}
+                    </span>
                   </li>
                 );
               }

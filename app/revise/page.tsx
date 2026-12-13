@@ -1,15 +1,17 @@
 "use client";
 
-import { UNIQUE_PROBLEMS } from "@/lib/sheet";
+import { ENTRIES_BY_KEY, UNIQUE_PROBLEMS } from "@/lib/sheet";
+import { useActiveSheet } from "@/lib/useSheet";
 import { daysUntil, isDue, REVISIT_DAYS, useStore } from "@/lib/store";
 import { ProblemTable } from "@/components/ProblemTable";
 
 export default function RevisePage() {
   const s = useStore();
+  const activeSheet = useActiveSheet();
   const now = Date.now();
-  const scheduled = UNIQUE_PROBLEMS.filter((p) => s.solved[p.key]?.revisit).sort(
-    (a, b) => s.solved[a.key]!.revisit!.due - s.solved[b.key]!.revisit!.due,
-  );
+  const scheduled = UNIQUE_PROBLEMS.filter((p) => s.solved[p.key]?.revisit)
+    .map((p) => (ENTRIES_BY_KEY.get(p.key) ?? []).find((e) => e.sheetId === activeSheet.id) ?? p)
+    .sort((a, b) => s.solved[a.key]!.revisit!.due - s.solved[b.key]!.revisit!.due);
   const due = scheduled.filter((p) => isDue(s.solved[p.key], now));
   const later = scheduled.filter((p) => !isDue(s.solved[p.key], now));
   const nextDue = later[0] ? daysUntil(s.solved[later[0].key]!.revisit!.due, now) : null;

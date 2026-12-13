@@ -2,9 +2,12 @@
 
 import { useRef, useState } from "react";
 import { Download, RotateCcw, Upload, X } from "lucide-react";
-import { PROBLEMS_BY_KEY, levelLabel, levelTone } from "@/lib/sheet";
+import { ENTRIES_BY_KEY, PROBLEMS_BY_KEY, getSheet, levelLabel, levelTone } from "@/lib/sheet";
+import { useActiveSheet } from "@/lib/useSheet";
+import { useFirstRun } from "@/components/FirstSheet";
 import { ResetConfirm } from "@/components/ResetProgress";
 import { exportState, importState, removeExtra, useHydrated, useStore, type LogEvent } from "@/lib/store";
+import { accountsEnabled, useAccount } from "@/lib/sync";
 
 const VERB: Record<LogEvent["kind"], string> = {
   solved: "solved",
@@ -32,7 +35,11 @@ function dayLabel(t: number) {
 
 export default function LogPage() {
   const s = useStore();
+  const activeSheet = useActiveSheet();
   const hydrated = useHydrated();
+  const firstRun = useFirstRun();
+  const acc = useAccount();
+  const synced = accountsEnabled && !!acc.user;
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [resetting, setResetting] = useState(false);
@@ -63,7 +70,10 @@ export default function LogPage() {
     <div className="page log-page">
       <header className="page-head">
         <h1 className="page-title">log</h1>
-        <p className="detail-meta">Every tick, revisit and off-sheet solve, newest first. Saved in this browser.</p>
+        <p className="detail-meta">
+          Every tick, revisit and off-sheet solve, newest first.{" "}
+          {synced ? "Saved in your account and this browser." : "Saved in this browser."}
+        </p>
         <div className="head-actions">
           <button type="button" className="btn" onClick={download}>
             <Download size={13} strokeWidth={1.75} aria-hidden /> export progress
@@ -112,8 +122,16 @@ export default function LogPage() {
           </h2>
           {hydrated && s.log.length === 0 && (
             <p className="empty">
-              No activity yet. Solves you tick on the map, in problems, or with <kbd>/</kbd> show up here with the time
-              you logged them.
+              {firstRun ? (
+                <>
+                  No activity yet. Import a backup above, or pick a sheet from the top bar to start ticking problems.
+                </>
+              ) : (
+                <>
+                  No activity yet. Solves you tick on the map, in problems, or with <kbd>/</kbd> show up here with the
+                  time you logged them.
+                </>
+              )}
             </p>
           )}
           {[...days.entries()].map(([k, evs]) => (
@@ -124,7 +142,9 @@ export default function LogPage() {
               </h3>
               <ol className="log-list">
                 {evs.map((ev, i) => {
-                  const p = PROBLEMS_BY_KEY.get(ev.key);
+                  const p =
+                    (ENTRIES_BY_KEY.get(ev.key) ?? []).find((e) => e.sheetId === activeSheet.id) ??
+                    PROBLEMS_BY_KEY.get(ev.key);
                   const x = s.extras.find((e) => e.key === ev.key);
                   return (
                     <li key={`${ev.t}-${i}`} className="log-row" data-kind={ev.kind}>
@@ -135,7 +155,10 @@ export default function LogPage() {
                       <span className="log-what">
                         {p ? (
                           <>
-                            <span className="dim">#{p.n}</span> {p.name}
+                            <span className="dim">
+                              {getSheet(p.sheetId).short} #{p.n}
+                            </span>{" "}
+                            {p.name}
                           </>
                         ) : (
                           (x?.title ?? ev.key)
@@ -158,8 +181,14 @@ export default function LogPage() {
           </h2>
           {s.extras.length === 0 ? (
             <p className="empty">
-              Solved something that isn&apos;t on the sheet? Paste its Codeforces, LeetCode, GFG, AtCoder, CodeChef or
-              CSES link into the search box (<kbd>/</kbd>) to log it here.
+              {firstRun
+                ? "Solved something that isn't on any sheet? Pick a sheet first, then paste its Codeforces, LeetCode, GFG, AtCoder, CodeChef or CSES link into the search box."
+                : (
+                    <>
+                      Solved something that isn&apos;t on any sheet? Paste its Codeforces, LeetCode, GFG, AtCoder,
+                      CodeChef or CSES link into the search box (<kbd>/</kbd>) to log it here.
+                    </>
+                  )}
             </p>
           ) : (
             <ul className="extras-list">

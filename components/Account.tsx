@@ -41,10 +41,14 @@ export function Account() {
   useEffect(() => {
     if (!open) return;
     const onDown = (e: PointerEvent) => {
-      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+      if (!wrapRef.current?.contains(e.target as Node)) {
+        dismissSignInError();
+        setOpen(false);
+      }
     };
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        dismissSignInError();
         setOpen(false);
         buttonRef.current?.focus();
       }
@@ -80,7 +84,9 @@ export function Account() {
       ? (acc.error ?? "Not saved to your account")
       : acc.status === "syncing"
         ? "saving to your account…"
-        : `saved to your account ${ago(acc.syncedAt, Date.now())}`;
+        : acc.syncedAt
+          ? `saved to your account ${ago(acc.syncedAt, Date.now())}`
+          : "saved to your account";
 
   return (
     <div className="picker account" ref={wrapRef}>
@@ -174,7 +180,7 @@ export function Account() {
             </div>
           )}
           {note && (
-            <p className={`account-note${note.tone === "err" ? " err" : ""}`} role="status">
+            <p className={`account-note${note.tone === "err" ? " err" : ""}`} role={note.tone === "err" ? "alert" : "status"}>
               {note.text}
             </p>
           )}

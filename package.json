@@ -5,8 +5,7 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
-    "data": "python3 -I scripts/parse-striver.py"
+    "start": "next start"
   },
   "dependencies": {
     "@fontsource/departure-mono": "^5.2.2",

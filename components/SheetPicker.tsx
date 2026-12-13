@@ -4,8 +4,9 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { Check, ChevronDown } from "lucide-react";
 import { SHEETS, type Sheet } from "@/lib/sheet";
-import { needsFirstSheet, setActiveSheet, useStore } from "@/lib/store";
+import { setActiveSheet, useStore } from "@/lib/store";
 import { useActiveSheet } from "@/lib/useSheet";
+import { useFirstRun } from "./FirstSheet";
 
 function matches(sh: Sheet, q: string) {
   const hay = `${sh.name} ${sh.short} ${sh.id} ${sh.about} ${sh.platforms.join(" ")}`.toLowerCase();
@@ -20,7 +21,7 @@ function matches(sh: Sheet, q: string) {
 export function SheetPicker() {
   const s = useStore();
   const current = useActiveSheet();
-  const unpicked = needsFirstSheet(s);
+  const unpicked = useFirstRun();
   const router = useRouter();
   const path = usePathname();
   const [open, setOpen] = useState(false);

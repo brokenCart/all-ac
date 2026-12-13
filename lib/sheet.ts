@@ -146,14 +146,17 @@ export function levelTone(p: Problem): Tone {
 
 const words = (s: string) => new Set(s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
 const sameName = (a: string, b: string) => a.toLowerCase().replace(/[^a-z0-9]/g, "") === b.toLowerCase().replace(/[^a-z0-9]/g, "");
+const VARIANT_WORDS = ["iterative", "recursive", "morris"];
 
-/** How well a problem's name matches its link's slug (Jaccard over words). */
+/** How well a problem's name matches its link's slug (Jaccard over words, penalising technique variants). */
 function slugMatch(name: string, slug: string): number {
   const a = words(name);
   const b = words(slug);
   let shared = 0;
   for (const w of a) if (b.has(w)) shared++;
-  return shared / (a.size + b.size - shared || 1);
+  let score = shared / (a.size + b.size - shared || 1);
+  if (VARIANT_WORDS.some((v) => a.has(v) && !b.has(v))) score -= 0.5;
+  return score;
 }
 
 /**
@@ -350,9 +353,13 @@ export const UNIQUE_PROBLEMS: Problem[] = [...PROBLEMS_BY_KEY.values()];
 export const ENTRIES_BY_KEY = new Map<string, Problem[]>();
 for (const p of ALL_ENTRIES) ENTRIES_BY_KEY.set(p.key, [...(ENTRIES_BY_KEY.get(p.key) ?? []), p]);
 
-/** Sheets each canonical problem appears in. */
+/** Sheets each canonical problem appears in (deduplicated). */
 export const SHEETS_BY_KEY = new Map<string, string[]>();
-for (const p of ALL_ENTRIES) SHEETS_BY_KEY.set(p.key, [...(SHEETS_BY_KEY.get(p.key) ?? []), p.sheetId]);
+for (const p of ALL_ENTRIES) {
+  const list = SHEETS_BY_KEY.get(p.key);
+  if (!list) SHEETS_BY_KEY.set(p.key, [p.sheetId]);
+  else if (!list.includes(p.sheetId)) list.push(p.sheetId);
+}
 
 /** Where the article icon goes: the live page (fast), else the Internet Archive copy once the original is gone. */
 export function articleHref(p: Problem): string | null {
