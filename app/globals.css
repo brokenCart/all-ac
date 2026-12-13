@@ -483,6 +483,12 @@ main {
 .site-foot a:hover {
   color: var(--amber);
 }
+.foot-links {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 24px;
+}
 .foot-repo {
   display: inline-flex;
   align-items: center;
@@ -1345,6 +1351,324 @@ html[data-booting] .site-foot {
   }
   .first-row .shape {
     grid-column: 1 / -1;
+  }
+}
+
+/* ── tutorial (first visit, and /welcome) ────────────── */
+.wel {
+  padding-top: 28px;
+  padding-bottom: 40px;
+  max-width: 1120px;
+}
+.wel-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  min-height: 47px; /* holds its height when "skip" leaves on the last step */
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--line);
+}
+.wel-steps {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+/* progress is the map's own dot: lit up to the step you're on */
+.wel-step {
+  display: grid;
+  place-items: center;
+  width: 22px;
+  height: 22px;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+.wel-step .dot {
+  transition: background-color 200ms var(--ease);
+}
+.wel-step:hover .dot {
+  background: var(--dot-hover);
+}
+.wel-step[data-on] .dot {
+  background: var(--amber);
+}
+.wel-step[aria-current="step"] .dot {
+  box-shadow: 0 0 0 3px var(--bg), 0 0 0 4px var(--amber);
+}
+.wel-step:focus-visible {
+  outline-offset: -2px;
+}
+.wel-skip {
+  margin-left: auto;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  color: var(--dim);
+  cursor: pointer;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 3px;
+  transition: color 150ms var(--ease);
+}
+.wel-skip:hover {
+  color: var(--ink);
+  text-decoration-color: var(--amber);
+}
+.wel-body {
+  padding-top: 36px;
+  animation: wel-in 320ms var(--ease);
+}
+@keyframes wel-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+.wel-title {
+  font: 400 40px/1.05 var(--font-pixel);
+  letter-spacing: -0.01em;
+  max-width: 24ch;
+  outline: 0;
+}
+.wel-lede {
+  margin-top: 16px;
+  max-width: 62ch;
+  font-size: 14px;
+  color: var(--ink);
+}
+.wel-aside {
+  margin-top: 14px;
+  max-width: 70ch;
+  color: var(--dim);
+}
+.wel-phone {
+  display: none;
+}
+
+/* step 1: every sheet's shape, side by side */
+.wel-shapes {
+  margin: 32px 0 0;
+  padding-top: 22px;
+  border-top: 1px solid var(--line);
+}
+.wel-shapes ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 24px 28px;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.wel-shapes li {
+  display: grid;
+  gap: 8px;
+  justify-items: start;
+}
+.wel-shapes .shape {
+  max-width: 100%;
+  overflow: hidden;
+}
+.wel-shape-name {
+  font: 400 14px/1.3 var(--font-pixel);
+}
+.wel-shapes li .faint {
+  font-size: 11px;
+  margin-top: -6px;
+}
+.wel-shapes figcaption {
+  margin-top: 18px;
+  max-width: 70ch;
+  font-size: 12px;
+}
+
+/* steps 2 and 3: the sandboxes */
+.wel-sandbox {
+  margin-top: 28px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+}
+.wel-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 14px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+.wel-row-name {
+  font-weight: 500;
+}
+.wel-row[data-done] .wel-row-name {
+  color: var(--dim);
+}
+.tick[data-static] {
+  background: var(--amber);
+  border-color: var(--amber);
+  cursor: default;
+}
+.tick[data-static]:active {
+  transform: none;
+}
+.wel-hint {
+  font: 400 11px/1.4 var(--font-pixel);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+.wel-chip {
+  margin-left: auto;
+}
+.wel-maps {
+  padding: 10px 18px 14px;
+}
+.wel-map-row {
+  display: grid;
+  grid-template-columns: 110px 220px 1fr 56px;
+  align-items: center;
+  gap: 12px;
+  min-height: 28px;
+}
+.wel-map-sheet {
+  font: 400 11px/1.4 var(--font-pixel);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+.wel-map-step {
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+.wel-days {
+  --pitch: 10px; /* one day: a 7px dot and its gap */
+  padding: 16px 18px 14px;
+}
+.wel-days-track {
+  display: flex;
+  gap: calc(var(--pitch) - 7px);
+}
+.wel-days-track .dot[data-new] {
+  animation-delay: calc(var(--d) * 120ms);
+  animation-fill-mode: backwards;
+}
+/* day numbers sit under their dots */
+.wel-days-axis {
+  position: relative;
+  display: block;
+  height: 17px;
+  margin-top: 6px;
+  font-size: 11px;
+}
+.wel-days-axis span {
+  position: absolute;
+  left: calc(var(--d) * var(--pitch));
+}
+.wel-days-axis span[data-due] {
+  color: var(--amber);
+}
+
+/* step 4: the views, as terse terminal rows */
+.wel-tour {
+  margin: 28px 0 0;
+  border-top: 1px solid var(--line);
+}
+.wel-tour > div {
+  display: grid;
+  grid-template-columns: 160px 1fr;
+  gap: 6px 24px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--line);
+}
+.wel-tour dt {
+  font: 400 14px/1.55 var(--font-pixel);
+}
+.wel-tour dd {
+  margin: 0;
+  color: var(--dim);
+  max-width: 90ch;
+}
+
+/* step 5 reuses the first-visit sheet list */
+.wel .first-list {
+  margin-top: 28px;
+}
+
+.wel-nav {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 36px;
+}
+.wel-next {
+  border-color: var(--amber);
+  color: var(--amber);
+}
+.wel-next:hover {
+  background: var(--amber);
+  color: var(--amber-ink);
+}
+@media (prefers-reduced-motion: reduce) {
+  .wel-body {
+    animation: none;
+  }
+}
+@media (max-width: 760px) {
+  .wel {
+    padding-top: 16px;
+  }
+  .wel-body {
+    padding-top: 28px;
+  }
+  .wel-title {
+    font-size: 28px;
+  }
+  .wel-phone {
+    display: inline;
+  }
+  .wel-count-name {
+    display: none;
+  }
+  .wel-days {
+    --pitch: 9px;
+  }
+  .wel-shapes ul {
+    gap: 22px 28px;
+  }
+  .wel-shapes .shape {
+    max-width: calc(100vw - 32px);
+  }
+  .wel-map-row {
+    grid-template-columns: 1fr auto;
+    gap: 4px 12px;
+    padding: 6px 0;
+  }
+  .wel-map-step {
+    grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .wel-map-row .map-dots {
+    grid-column: 1 / -1;
+    grid-row: 3;
+  }
+  .wel-map-row .map-count {
+    grid-column: 2;
+    grid-row: 1;
+  }
+  .wel-tour > div {
+    grid-template-columns: 1fr;
+  }
+  .wel-chip {
+    margin-left: 0;
+  }
+  .wel-nav .btn {
+    min-height: 40px;
+  }
+  .wel-nav .wel-next {
+    flex: 1;
+    justify-content: center;
   }
 }
 

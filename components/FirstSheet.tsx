@@ -2,20 +2,20 @@
 
 import { useEffect } from "react";
 import { usePathname } from "next/navigation";
-import { ArrowRight } from "lucide-react";
 import { SHEETS } from "@/lib/sheet";
 import { needsFirstSheet, setActiveSheet, useHydrated, useStore } from "@/lib/store";
-import { SheetShape } from "./SheetShape";
+import { Welcome } from "./Welcome";
 
 /**
- * First visit: before any view, ask which sheet to open. Afterwards the picked sheet is remembered
- * (State.activeSheet) and this never shows again. A shared ?sheet= link counts as the pick.
+ * First visit: before any view, run the tutorial (components/Welcome), which ends by asking which
+ * sheet to open. Afterwards the picked sheet is remembered (State.activeSheet) and this never shows
+ * again; /welcome replays it. A shared ?sheet= link counts as the pick.
  */
 /**
  * Pages that work without a sheet. The log page holds import (restore a backup) and has no sheet of
- * its own, so a newcomer can reach it before picking.
+ * its own, so a newcomer can reach it before picking; /welcome is the tutorial itself.
  */
-export const SHEETLESS_PATHS = ["/log"];
+export const SHEETLESS_PATHS = ["/log", "/welcome"];
 
 function validUrlSheet(): string | null {
   if (typeof window === "undefined") return null;
@@ -44,48 +44,14 @@ export function FirstRunGate({ children }: { children: React.ReactNode }) {
     document.documentElement.removeAttribute("data-booting");
   }, [hydrated, path]);
 
-  return ask ? <FirstSheet /> : children;
-}
-
-function FirstSheet() {
-  return (
-    <section className="page first" aria-labelledby="first-title">
-      <header className="first-head">
-        <h1 id="first-title" className="page-title">
-          which sheet are you working through?
-        </h1>
-        <p className="detail-meta">
-          You can switch any time from the sheet menu. A problem in two sheets counts in both.
-        </p>
-      </header>
-      <ul className="first-list">
-        {SHEETS.map((sh) => (
-          <li key={sh.id}>
-            <button
-              type="button"
-              className="first-row"
-              onClick={() => {
-                setActiveSheet(sh.id);
-                window.scrollTo({ top: 0 });
-              }}
-            >
-              <SheetShape sheet={sh} />
-              <span className="first-text">
-                <span className="first-name">{sh.short}</span>
-                <span className="first-about">{sh.about}</span>
-                <span className="first-meta tnum">
-                  {sh.total} problems · {sh.steps.length} {sh.steps.length === 1 ? "step" : "steps"}
-                  {sh.platforms.length > 0 && <> · {sh.platforms.slice(0, 3).join(", ")}</>}
-                </span>
-              </span>
-              <span className="first-go">
-                open
-                <ArrowRight size={14} strokeWidth={1.75} aria-hidden />
-              </span>
-            </button>
-          </li>
-        ))}
-      </ul>
-    </section>
+  return ask ? (
+    <Welcome
+      onPick={(id) => {
+        setActiveSheet(id);
+        window.scrollTo({ top: 0 });
+      }}
+    />
+  ) : (
+    children
   );
 }

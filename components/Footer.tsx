@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { GithubMark } from "./BrandIcons";
 
 export const REPO_URL = "https://github.com/brokenCart/all-ac";
@@ -46,10 +47,13 @@ export function Footer() {
           brokenCart
         </a>
       </p>
-      <a className="foot-repo" href={REPO_URL} target="_blank" rel="noreferrer">
-        <GithubMark size={14} />
-        all-AC on GitHub
-      </a>
+      <span className="foot-links">
+        <Link href="/welcome">tutorial</Link>
+        <a className="foot-repo" href={REPO_URL} target="_blank" rel="noreferrer">
+          <GithubMark size={14} />
+          all-AC on GitHub
+        </a>
+      </span>
     </footer>
   );
 }
