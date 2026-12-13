@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 import { ArrowRight } from "lucide-react";
 import { SHEETS } from "@/lib/sheet";
 import { needsFirstSheet, setActiveSheet, useHydrated, useStore } from "@/lib/store";
@@ -10,7 +11,13 @@ import { SheetShape } from "./SheetShape";
  * First visit: before any view, ask which sheet to open. Afterwards the picked sheet is remembered
  * (State.activeSheet) and this never shows again. A shared ?sheet= link counts as the pick.
  */
-/** True while the first-sheet question is on screen; the top bar disables views until it's answered. */
+/**
+ * Pages that work without a sheet. The log page holds import (restore a backup) and has no sheet of
+ * its own, so a newcomer can reach it before picking.
+ */
+export const SHEETLESS_PATHS = ["/log"];
+
+/** True while no sheet has been picked; the top bar disables sheet views until it's answered. */
 export function useFirstRun(): boolean {
   const s = useStore();
   const hydrated = useHydrated();
@@ -19,7 +26,8 @@ export function useFirstRun(): boolean {
 
 export function FirstRunGate({ children }: { children: React.ReactNode }) {
   const hydrated = useHydrated();
-  const ask = useFirstRun();
+  const path = usePathname();
+  const ask = useFirstRun() && !SHEETLESS_PATHS.some((p) => path.startsWith(p));
 
   // The inline script in layout hides <main> for a brand-new visitor until this has decided what to show.
   useEffect(() => {

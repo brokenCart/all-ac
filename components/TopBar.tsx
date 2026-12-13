@@ -6,7 +6,7 @@ import { UNIQUE_PROBLEMS } from "@/lib/sheet";
 import { isDue, useStore } from "@/lib/store";
 import { Account } from "./Account";
 import { Finder } from "./Finder";
-import { useFirstRun } from "./FirstSheet";
+import { SHEETLESS_PATHS, useFirstRun } from "./FirstSheet";
 import { SheetPicker } from "./SheetPicker";
 import { LogoMark } from "./Logo";
 
@@ -33,7 +33,7 @@ export function TopBar() {
       <nav className="topnav" aria-label="Views">
         {NAV.map((n) => {
           const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
-          if (firstRun)
+          if (firstRun && !SHEETLESS_PATHS.includes(n.href))
             return (
               <span
                 key={n.href}
