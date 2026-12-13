@@ -6,6 +6,7 @@ import { TopBar } from "@/components/TopBar";
 import { Loader } from "@/components/Loader";
 import { FirstRunGate } from "@/components/FirstSheet";
 import { Footer } from "@/components/Footer";
+import { Notices } from "@/components/Notices";
 
 export const metadata: Metadata = {
   title: { default: "all-AC", template: "%s · all-AC" },
@@ -32,6 +33,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           skip to content
         </a>
         <TopBar />
+        <Notices />
         <div className="boot-loader">
           <Loader label="Loading your progress" />
         </div>

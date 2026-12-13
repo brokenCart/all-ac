@@ -2,7 +2,7 @@
 
 import { Archive, BookOpen, Check, ExternalLink, Play, RotateCcw } from "lucide-react";
 import { ENTRIES_BY_KEY, articleBackup, articleHref, getSheet, levelLabel, levelTone, type Problem } from "@/lib/sheet";
-import { daysUntil, isDue, markRevised, REVISIT_DAYS, toggleRevisit, toggleSolved, type State } from "@/lib/store";
+import { cancelRevisit, daysUntil, isDue, markRevised, REVISIT_DAYS, startRevisit, toggleSolved, type State } from "@/lib/store";
 
 export interface Group {
   title: string;
@@ -14,7 +14,7 @@ function RevisitCell({ p, s, now }: { p: Problem; s: State; now: number }) {
   if (!e) return <span className="faint" aria-label="not solved yet">—</span>;
   if (!e.revisit) {
     return (
-      <button type="button" className="chip chip-offer" onClick={() => toggleRevisit(p.key)} title="Revisit in 3, 7 and 21 days">
+      <button type="button" className="chip chip-offer" onClick={() => startRevisit(p.key)} title="Revisit in 3, 7 and 21 days">
         <RotateCcw size={12} strokeWidth={1.75} aria-hidden />
         revisit
       </button>
@@ -34,7 +34,7 @@ function RevisitCell({ p, s, now }: { p: Problem; s: State; now: number }) {
     <button
       type="button"
       className="chip chip-quiet"
-      onClick={() => toggleRevisit(p.key)}
+      onClick={() => cancelRevisit(p.key)}
       aria-label={`Revisit ${stage} due in ${days} ${days === 1 ? "day" : "days"}. Click to cancel.`}
       title="Click to cancel this revisit"
     >

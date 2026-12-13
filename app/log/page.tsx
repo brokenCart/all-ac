@@ -6,8 +6,18 @@ import { Download, RotateCcw, Upload, X } from "lucide-react";
 import { ENTRIES_BY_KEY, PROBLEMS_BY_KEY, getSheet, levelLabel, levelTone } from "@/lib/sheet";
 import { useActiveSheet } from "@/lib/useSheet";
 import { useFirstRun } from "@/components/FirstSheet";
-import { ResetConfirm } from "@/components/ResetProgress";
-import { exportState, importState, removeExtra, useHydrated, useStore, type LogEvent } from "@/lib/store";
+import { ResetConfirm, useReturnFocus } from "@/components/ResetProgress";
+import {
+  applyBackup,
+  exportState,
+  isEmpty,
+  parseBackup,
+  removeExtra,
+  useHydrated,
+  useStore,
+  type LogEvent,
+  type State,
+} from "@/lib/store";
 import { accountsEnabled, useAccount } from "@/lib/sync";
 
 const VERB: Record<LogEvent["kind"], string> = {
@@ -44,6 +54,7 @@ export default function LogPage() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [resetting, setResetting] = useState(false);
+  const [backup, setBackup] = useState<{ name: string; state: State } | null>(null);
 
   const days = new Map<string, LogEvent[]>();
   for (const ev of s.log) {
@@ -62,9 +73,17 @@ export default function LogPage() {
     setMsg({ ok: true, text: "Progress exported." });
   }
 
+  /** Read the file first; nothing changes until the user picks merge or replace. */
   async function upload(file: File) {
-    const res = importState(await file.text());
-    setMsg(res.ok ? { ok: true, text: "Progress restored from file." } : { ok: false, text: res.error });
+    const res = parseBackup(await file.text());
+    setResetting(false);
+    if (res.ok) {
+      setMsg(null);
+      setBackup({ name: file.name, state: res.state });
+    } else {
+      setBackup(null);
+      setMsg({ ok: false, text: res.error });
+    }
   }
 
   return (
@@ -76,7 +95,7 @@ export default function LogPage() {
           {synced ? "Saved in your account and this browser." : "Saved in this browser."}
         </p>
         <div className="head-actions">
-          <button type="button" className="btn" onClick={download}>
+          <button type="button" className="btn" disabled={isEmpty(s)} onClick={download}>
             <Download size={13} strokeWidth={1.75} aria-hidden /> export progress
           </button>
           <button type="button" className="btn" onClick={() => fileRef.current?.click()}>
@@ -86,9 +105,10 @@ export default function LogPage() {
             type="button"
             className="btn btn-danger"
             aria-expanded={resetting}
-            disabled={Object.keys(s.solved).length === 0 && s.extras.length === 0 && s.log.length === 0}
+            disabled={isEmpty(s)}
             onClick={() => {
               setMsg(null);
+              setBackup(null);
               setResetting((r) => !r);
             }}
           >
@@ -108,6 +128,15 @@ export default function LogPage() {
         </div>
         {resetting && (
           <ResetConfirm onDone={(text) => setMsg({ ok: true, text })} onClose={() => setResetting(false)} />
+        )}
+        {backup && (
+          <ImportConfirm
+            name={backup.name}
+            backup={backup.state}
+            current={s}
+            onClose={() => setBackup(null)}
+            onDone={(text) => setMsg({ ok: true, text })}
+          />
         )}
         {msg && (
           <p className={msg.ok ? "note" : "note note-err"} role={msg.ok ? "status" : "alert"}>
@@ -206,6 +235,74 @@ export default function LogPage() {
             </ul>
           )}
         </aside>
+      </div>
+    </div>
+  );
+}
+
+const counts = (s: State) => {
+  const solved = Object.keys(s.solved).length;
+  const revisits = Object.values(s.solved).filter((e) => e.revisit).length;
+  return `${solved} solved, ${revisits} ${revisits === 1 ? "revisit" : "revisits"}, ${s.extras.length} off-sheet`;
+};
+
+/** Says what a backup holds next to what this browser holds, then merges or replaces. Undo stays available after. */
+function ImportConfirm({
+  name,
+  backup,
+  current,
+  onClose,
+  onDone,
+}: {
+  name: string;
+  backup: State;
+  current: State;
+  onClose: () => void;
+  onDone: (text: string) => void;
+}) {
+  const empty = isEmpty(current);
+  const cancel = useReturnFocus(onClose);
+  function apply(mode: "merge" | "replace") {
+    applyBackup(backup, mode);
+    onDone(mode === "merge" ? `Merged ${name} into your progress.` : `Restored your progress from ${name}.`);
+    onClose();
+  }
+  return (
+    <div
+      className="reset"
+      role="alertdialog"
+      aria-labelledby="import-q"
+      aria-describedby="import-d"
+      onKeyDown={(e) => {
+        if (e.key === "Escape") cancel();
+      }}
+    >
+      <p id="import-q" className="reset-q">
+        {name} has {counts(backup)}.
+      </p>
+      <p id="import-d" className="reset-d">
+        {empty
+          ? "This browser has no progress yet, so the file becomes your progress."
+          : `This browser has ${counts(current)}. Merge keeps everything from both; replace keeps only the file's.`}
+      </p>
+      <div className="reset-actions">
+        <button type="button" className="btn" autoFocus onClick={cancel}>
+          cancel
+        </button>
+        {empty ? (
+          <button type="button" className="btn" onClick={() => apply("replace")}>
+            restore from file
+          </button>
+        ) : (
+          <>
+            <button type="button" className="btn" onClick={() => apply("merge")}>
+              merge into mine
+            </button>
+            <button type="button" className="btn btn-danger" onClick={() => apply("replace")}>
+              replace mine with the file
+            </button>
+          </>
+        )}
       </div>
     </div>
   );

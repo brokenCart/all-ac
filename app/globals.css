@@ -1800,6 +1800,86 @@ html[data-booting] .site-foot {
   }
 }
 
+/* ── notices and the undo toast ───────────────────────── */
+.notice {
+  margin: 12px var(--gutter) 0;
+  padding: 10px 14px;
+  border: 1px solid var(--line-strong);
+  background: var(--panel);
+  max-width: 88ch;
+}
+.notice-err {
+  border-color: var(--err);
+  color: var(--ink);
+}
+.notice-act {
+  margin-left: 8px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--amber);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
+.toast-slot {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  z-index: 40;
+  width: max-content;
+  max-width: calc(100vw - 32px);
+}
+.toast {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 8px 8px 8px 14px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.55);
+  animation: toast-in 220ms var(--ease);
+}
+@keyframes toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+.toast-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.toast-act {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 28px;
+  padding: 0 10px;
+  background: none;
+  border: 1px solid var(--amber);
+  color: var(--amber);
+  cursor: pointer;
+}
+.toast .icon-btn:hover {
+  color: var(--ink);
+}
+.toast-act:hover {
+  background: var(--amber);
+  color: var(--amber-ink);
+}
+@media (max-width: 760px) {
+  .toast-slot {
+    bottom: calc(53px + 12px + env(safe-area-inset-bottom));
+  }
+  .toast-act {
+    min-height: 36px;
+  }
+}
+
 /* ── reset progress ──────────────────────────────────── */
 .reset {
   flex-basis: 100%;

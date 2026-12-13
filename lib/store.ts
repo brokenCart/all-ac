@@ -58,6 +58,18 @@ let state: State = EMPTY;
 let loaded = false;
 const listeners = new Set<() => void>();
 
+/** The last change that can be taken back, and the state it replaced. Valid only while nothing else has changed. */
+export interface Undo {
+  id: number;
+  label: string;
+  prev: State;
+  after: State;
+}
+let undo: Undo | null = null;
+let undoSeq = 0;
+/** False once a write to localStorage has failed: progress then lives only in this tab. */
+let storageOk = true;
+
 function load() {
   if (loaded || typeof window === "undefined") return;
   loaded = true;
@@ -100,8 +112,10 @@ function normalizeState(raw: State): State {
 function persist() {
   try {
     window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    storageOk = true;
   } catch {
-    /* quota or private mode: state still lives for this session */
+    /* quota or private mode: state still lives for this session, and the page says so */
+    storageOk = false;
   }
 }
 
@@ -114,6 +128,48 @@ function commit(next: State) {
   persist();
   listeners.forEach((l) => l());
 }
+
+/** Apply a change and keep what it replaced, so the page can offer to take it back. */
+function setUndoable(label: string, next: State) {
+  const after = { ...next, updatedAt: Date.now() };
+  undo = { id: ++undoSeq, label, prev: state, after };
+  commit(after);
+}
+
+const undoSnapshot = () => {
+  load();
+  return undo && undo.after === state ? undo : null;
+};
+
+/** The change the page can still take back, or null once anything else has happened since. */
+export function useUndo(): Undo | null {
+  return useSyncExternalStore(subscribe, undoSnapshot, () => null);
+}
+
+/** Put back the state from before the last undoable change. */
+export function undoLast() {
+  load();
+  if (!undo || undo.after !== state) return;
+  const { prev } = undo;
+  undo = null;
+  set(prev);
+}
+
+export function dismissUndo() {
+  undo = null;
+  listeners.forEach((l) => l());
+}
+
+/** False when this browser refused the last save (storage full or blocked). */
+export function useStorageOk(): boolean {
+  return useSyncExternalStore(
+    subscribe,
+    () => storageOk,
+    () => true,
+  );
+}
+
+const nameOf = (key: string) => PROBLEMS_BY_KEY.get(key)?.name ?? key;
 
 /** Current progress, read outside React (account sync). */
 export function getState(): State {
@@ -187,12 +243,13 @@ export function useHydrated(): boolean {
 const withLog = (s: State, kind: LogKind, key: string): LogEvent[] =>
   [{ t: Date.now(), kind, key }, ...s.log].slice(0, 2000);
 
+/** Tick or untick one problem. Unticking drops its solve date and revisit, so it can be undone. */
 export function toggleSolved(key: string) {
   load();
   const s = state;
   if (s.solved[key]) {
     const { [key]: _gone, ...rest } = s.solved;
-    set({ ...s, solved: rest, log: withLog(s, "unsolved", key) });
+    setUndoable(`unticked ${nameOf(key)}`, { ...s, solved: rest, log: withLog(s, "unsolved", key) });
   } else {
     set({ ...s, solved: { ...s.solved, [key]: { solvedAt: Date.now() } }, log: withLog(s, "solved", key) });
   }
@@ -203,20 +260,31 @@ export function markSolved(key: string) {
   if (!state.solved[key]) toggleSolved(key);
 }
 
-export function toggleRevisit(key: string) {
+/** Queue a solved problem for its first revisit in REVISIT_DAYS[0] days. */
+export function startRevisit(key: string) {
   load();
   const s = state;
   const entry = s.solved[key] ?? { solvedAt: Date.now() };
-  if (entry.revisit) {
-    const { revisit: _r, ...rest } = entry;
-    set({ ...s, solved: { ...s.solved, [key]: rest }, log: withLog(s, "revisit-off", key) });
-  } else {
-    const revisit = { stage: 0, due: Date.now() + REVISIT_DAYS[0] * DAY };
-    set({ ...s, solved: { ...s.solved, [key]: { ...entry, revisit } }, log: withLog(s, "revisit-on", key) });
-  }
+  if (entry.revisit) return;
+  const revisit = { stage: 0, due: Date.now() + REVISIT_DAYS[0] * DAY };
+  set({ ...s, solved: { ...s.solved, [key]: { ...entry, revisit } }, log: withLog(s, "revisit-on", key) });
 }
 
-/** Record a revisit: advance to the next interval, or retire the problem after the last one. */
+/** Take a problem out of the revisit queue. */
+export function cancelRevisit(key: string) {
+  load();
+  const s = state;
+  const entry = s.solved[key];
+  if (!entry?.revisit) return;
+  const { revisit: _r, ...rest } = entry;
+  setUndoable(`cancelled the revisit of ${nameOf(key)}`, {
+    ...s,
+    solved: { ...s.solved, [key]: rest },
+    log: withLog(s, "revisit-off", key),
+  });
+}
+
+/** Record a revisit that stuck: advance to the next interval, or retire the problem after the last one. */
 export function markRevised(key: string) {
   load();
   const s = state;
@@ -228,7 +296,12 @@ export function markRevised(key: string) {
     nextStage < REVISIT_DAYS.length
       ? { ...entry, revisedCount, revisit: { stage: nextStage, due: Date.now() + REVISIT_DAYS[nextStage] * DAY } }
       : { solvedAt: entry.solvedAt, revisedCount };
-  set({ ...s, solved: { ...s.solved, [key]: next }, log: withLog(s, "revised", key) });
+  setUndoable(
+    nextStage < REVISIT_DAYS.length
+      ? `revised ${nameOf(key)} · next in ${REVISIT_DAYS[nextStage]} days`
+      : `revised ${nameOf(key)} · done with it`,
+    { ...s, solved: { ...s.solved, [key]: next }, log: withLog(s, "revised", key) },
+  );
 }
 
 /** First visit: no sheet picked yet and nothing recorded, so ask which sheet to open. */
@@ -250,7 +323,8 @@ export function addExtra(extra: Omit<Extra, "solvedAt">) {
 
 export function removeExtra(key: string) {
   load();
-  set({
+  const x = state.extras.find((e) => e.key === key);
+  setUndoable(`removed ${x?.title ?? key}`, {
     ...state,
     extras: state.extras.filter((e) => e.key !== key),
     log: state.log.filter((e) => e.key !== key),
@@ -258,19 +332,19 @@ export function removeExtra(key: string) {
 }
 
 /** Untick the given problems and drop their log entries; revisits go with them. Returns how many were solved. */
-export function resetProblems(keys: Iterable<string>): number {
+export function resetProblems(keys: Iterable<string>, label = "reset"): number {
   load();
   const drop = new Set(keys);
   const solved = Object.fromEntries(Object.entries(state.solved).filter(([k]) => !drop.has(k)));
   const count = Object.keys(state.solved).length - Object.keys(solved).length;
-  set({ ...state, solved, log: state.log.filter((e) => !drop.has(e.key)) });
+  setUndoable(label, { ...state, solved, log: state.log.filter((e) => !drop.has(e.key)) });
   return count;
 }
 
 /** Wipe all progress: solves, revisits, off-sheet solves and the log. Keeps the open sheet. */
 export function resetAll() {
   load();
-  set({ ...EMPTY, activeSheet: state.activeSheet });
+  setUndoable("erased all progress", { ...EMPTY, activeSheet: state.activeSheet });
 }
 
 export function exportState(): string {
@@ -278,18 +352,67 @@ export function exportState(): string {
   return JSON.stringify(state, null, 1);
 }
 
-export function importState(json: string): { ok: true } | { ok: false; error: string } {
-  load();
+/** True when there is nothing to export or erase. */
+export const isEmpty = (s: State) => Object.keys(s.solved).length === 0 && s.extras.length === 0 && s.log.length === 0;
+
+// ── merge ─────────────────────────────────────────────
+
+function mergeEntry(a: Entry, b: Entry): Entry {
+  const ac = a.revisedCount ?? 0;
+  const bc = b.revisedCount ?? 0;
+  const keep = bc !== ac ? (bc > ac ? b : a) : !a.revisit && b.revisit ? b : a;
+  const revisit =
+    a.revisit && b.revisit
+      ? b.revisit.stage !== a.revisit.stage
+        ? b.revisit.stage > a.revisit.stage
+          ? b.revisit
+          : a.revisit
+        : b.revisit.due < a.revisit.due
+          ? b.revisit
+          : a.revisit
+      : keep.revisit;
+  const { revisit: _r, ...base } = keep;
+  return { ...base, ...(revisit ? { revisit } : {}), solvedAt: Math.min(a.solvedAt, b.solvedAt) };
+}
+
+/** Union of two progress copies: every solve, revisit, off-sheet solve and log event from either. */
+export function mergeStates(local: State, remote: State): State {
+  const solved = { ...remote.solved };
+  for (const [k, e] of Object.entries(local.solved)) solved[k] = solved[k] ? mergeEntry(e, solved[k]) : e;
+  const extras = [...local.extras, ...remote.extras.filter((x) => !local.extras.some((y) => y.key === x.key))];
+  const seen = new Set<string>();
+  const log = [...local.log, ...remote.log]
+    .filter((e) => {
+      const id = `${e.t}|${e.kind}|${e.key}`;
+      if (seen.has(id)) return false;
+      seen.add(id);
+      return true;
+    })
+    .sort((x, y) => y.t - x.t)
+    .slice(0, 2000);
+  return { v: 1, activeSheet: local.activeSheet ?? remote.activeSheet, solved, extras, log, updatedAt: Date.now() };
+}
+
+// ── backups ───────────────────────────────────────────
+
+/** Read a backup file without applying it, so the page can say what it holds first. */
+export function parseBackup(json: string): { ok: true; state: State } | { ok: false; error: string } {
   try {
     const parsed = JSON.parse(json) as State;
     if (!parsed || parsed.v !== 1 || !parsed.solved || typeof parsed.solved !== "object" || Array.isArray(parsed.solved)) {
       return { ok: false, error: "That file isn't an all-AC export (missing version or solved list)." };
     }
-    set(normalizeState(parsed));
-    return { ok: true };
+    return { ok: true, state: normalizeState(parsed) };
   } catch {
     return { ok: false, error: "Couldn't read that file as JSON." };
   }
+}
+
+/** Apply a parsed backup: merge it into this browser's progress, or replace that progress with it. */
+export function applyBackup(backup: State, mode: "merge" | "replace") {
+  load();
+  if (mode === "merge") setUndoable("merged a backup", mergeStates(state, backup));
+  else setUndoable("restored a backup", { ...backup, activeSheet: backup.activeSheet ?? state.activeSheet });
 }
 
 export const isDue = (e: Entry | undefined, now = Date.now()) => !!e?.revisit && e.revisit.due <= now;
