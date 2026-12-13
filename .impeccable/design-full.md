@@ -181,7 +181,7 @@ A warm near-black ground with bone ink and one amber lamp; rust appears only for
 ### Named Rules
 **The One Lamp Rule.** Amber means solved, selected or "act here". If something is amber, it must be one of those three; decorative amber is forbidden, so that a glance at the field reads true. The brand marks (the logo's lit dots and the footer's pixel heart) are the only exception.
 
-**The Rust Is Difficulty Rule.** Hard Rust marks hard problems only. Errors use Error Flare, and medium uses amber.
+**The Rust Is Difficulty Rule.** Hard Rust marks hard problems only. Errors use Error Flare; easy and medium are Bone Dim and Bone, never amber, so a glance at amber reads as solved or "act here".
 
 ## Typography
 

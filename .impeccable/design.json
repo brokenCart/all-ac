@@ -381,7 +381,7 @@
       },
       {
         "name": "The Rust Is Difficulty Rule",
-        "body": "Hard Rust marks hard problems only. Errors use Error Flare, and medium uses amber.",
+        "body": "Hard Rust marks hard problems only. Errors use Error Flare; easy and medium are Bone Dim and Bone, never amber, so a glance at amber reads as solved or "act here".",
         "section": "colors"
       },
       {

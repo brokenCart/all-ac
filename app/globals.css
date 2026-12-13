@@ -10,6 +10,7 @@
   --off: #5f594e; /* disabled controls only, never text that must be read */
   --dot-off: #3d3830;
   --dot-hover: #4a443a;
+  --control: #6b6458; /* edges of controls you act on (tick, inputs): 3.4:1 on --bg */
   --amber: #f2a516;
   --amber-ink: #0b0a08;
   --hard: #ea7043;
@@ -135,11 +136,12 @@ kbd {
 .amber {
   color: var(--amber);
 }
+/* difficulty steps up in brightness, then rust for hard; amber stays for solved and "act here" */
 .d-easy {
   color: var(--dim);
 }
 .d-medium {
-  color: var(--amber);
+  color: var(--ink);
 }
 .d-hard {
   color: var(--hard);
@@ -309,7 +311,7 @@ kbd {
   display: flex;
   align-items: center;
   gap: 8px;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control);
   padding: 0 10px;
   transition: border-color 150ms var(--ease);
 }
@@ -565,6 +567,9 @@ main {
   margin-top: 4px;
   font-variant-numeric: tabular-nums;
 }
+.standing-kv .d-easy {
+  color: var(--ink);
+}
 .kv-of {
   font-size: 14px;
   color: var(--dim);
@@ -647,6 +652,9 @@ main {
 .map-row[aria-pressed="true"] {
   background: var(--tint);
   color: var(--ink);
+}
+.map-row[aria-pressed="true"] .dot:not([data-s]) {
+  background: var(--dot-hover);
 }
 .map-row[aria-pressed="true"] .map-name::before {
   content: "> ";
@@ -845,7 +853,7 @@ a.pname:hover {
   height: 18px;
   display: grid;
   place-items: center;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control);
   background: none;
   cursor: pointer;
   padding: 0;
@@ -877,13 +885,24 @@ a.pname:hover {
 .ilink-wide {
   min-width: 96px;
 }
-.ilink-off,
-.ilink-off:hover {
-  color: var(--off);
-  cursor: not-allowed;
-}
 .ilink-icon {
   margin-right: 10px;
+}
+/* a missing link keeps its slot so columns line up, but shows and says nothing */
+.ilink-none {
+  visibility: hidden;
+}
+.ilink-icon.ilink-none {
+  width: 13px;
+  height: 13px;
+}
+.ilink-text {
+  display: none;
+}
+.pnum {
+  display: none;
+  color: var(--faint);
+  font-variant-numeric: tabular-nums;
 }
 .chip {
   display: inline-flex;
@@ -1015,7 +1034,7 @@ a.pname:hover {
   width: 320px;
   max-width: 100%;
   background: none;
-  border: 1px solid var(--line-strong);
+  border: 1px solid var(--control);
   padding: 6px 10px;
   outline: 0;
 }
@@ -1326,6 +1345,13 @@ a.pname:hover {
     grid-row: 1 / 4;
   }
   .ptable .c-num {
+    display: none;
+  }
+  .pnum {
+    display: inline;
+  }
+  /* stacked rows don't need empty slots to line columns up */
+  .ilink-none {
     display: none;
   }
   .ptable .c-name {
@@ -2140,6 +2166,21 @@ html[data-booting] .boot-loader {
 /* ── touch ───────────────────────────────────────────── */
 /* fingers need ~40px targets; grow the hit area, not the drawing */
 @media (pointer: coarse) {
+  /* icons get a word and a finger-sized target; empty slots are only for desktop alignment */
+  .ilink {
+    min-height: 36px;
+    padding: 0 4px;
+    margin-right: 8px;
+  }
+  .ilink-text {
+    display: inline;
+  }
+  .c-links {
+    white-space: normal;
+  }
+  .ilink-none {
+    display: none;
+  }
   .finder-solve {
     min-height: 40px;
     padding: 0 12px;

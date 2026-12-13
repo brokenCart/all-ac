@@ -212,6 +212,9 @@ export function ProblemTable({
                   </td>
                   <td className="c-num">#{p.n}</td>
                   <td className="c-name">
+                    <span className="pnum" aria-hidden>
+                      #{p.n}{" "}
+                    </span>
                     {p.practice ? (
                       <a href={p.practice} target="_blank" rel="noreferrer" className="pname">
                         {p.name}
@@ -244,7 +247,6 @@ export function ProblemTable({
                       wide
                       label={`Practice ${p.name} on ${p.platform ?? "the platform"}`}
                       title={`Practice on ${p.platform ?? "the platform"}`}
-                      off="No practice link in the sheet"
                     >
                       <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
                       <span aria-hidden>{p.platform ?? "practice"}</span>
@@ -261,23 +263,19 @@ export function ProblemTable({
                               : "Article"
                             : "Article, Internet Archive copy (gone from the original site)"
                       }
-                      off="No article in the sheet"
+                      text={p.articleKind === "practice" && !p.articleRelated ? "editorial" : "article"}
                     >
                       <BookOpen size={13} strokeWidth={1.75} aria-hidden />
                     </LinkSlot>
                     <LinkSlot
                       href={articleBackup(p)}
                       label={`Internet Archive copy of the ${p.articleRelated ? "related page" : "article"} for ${p.name}`}
-                      title="Internet Archive copy"
-                      off={
-                        p.articleArchive
-                          ? "The article link already opens the Internet Archive copy"
-                          : "No archived copy of an article"
-                      }
+                      title="Internet Archive copy of the article"
+                      text="archive"
                     >
                       <Archive size={13} strokeWidth={1.75} aria-hidden />
                     </LinkSlot>
-                    <LinkSlot href={p.video} label={`Video for ${p.name}`} title="Video" off="No video in the sheet">
+                    <LinkSlot href={p.video} label={`Video for ${p.name}`} title="Video" text="video">
                       <Play size={13} strokeWidth={1.75} aria-hidden />
                     </LinkSlot>
                   </td>
@@ -304,34 +302,34 @@ function AlsoIn({ p }: { p: Problem }) {
 }
 
 /**
- * One link in the links column. Always rendered so every row has the same four slots; with no URL it
- * shows dimmed and inert, and its tooltip says why.
+ * One link in the links column. A missing link leaves an empty, hidden slot so the columns still line
+ * up, rather than a dimmed icon that does nothing. On touch screens icons carry a short text label.
  */
 function LinkSlot({
   href,
   label,
   title,
-  off,
   wide,
+  text,
   children,
 }: {
   href: string | null;
   label: string;
   title: string;
-  off: string;
   wide?: boolean;
+  text?: string;
   children: React.ReactNode;
 }) {
   const cls = `ilink${wide ? " ilink-wide" : " ilink-icon"}`;
-  if (href)
-    return (
-      <a href={href} target="_blank" rel="noreferrer" className={cls} aria-label={label} title={title}>
-        {children}
-      </a>
-    );
+  if (!href) return <span className={`${cls} ilink-none`} aria-hidden />;
   return (
-    <span className={`${cls} ilink-off`} title={off} role="link" aria-disabled="true" aria-label={off}>
+    <a href={href} target="_blank" rel="noreferrer" className={cls} aria-label={label} title={title}>
       {children}
-    </span>
+      {text && (
+        <span className="ilink-text" aria-hidden>
+          {text}
+        </span>
+      )}
+    </a>
   );
 }
