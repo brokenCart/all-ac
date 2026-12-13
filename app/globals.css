@@ -1090,8 +1090,23 @@ a.pname:hover {
     margin: 0 -12px;
     overflow-x: auto;
   }
+  /* sheet + account share the last row: sheet fills it, account sits flush right */
   .picker {
     order: 4;
+    flex: 1 1 160px; /* too wide to squeeze in beside the nav, so it starts the row */
+    min-width: 0;
+  }
+  .picker:not(.account) .picker-button {
+    width: 100%;
+  }
+  .picker-current {
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .picker-button .picker-chev {
+    margin-left: auto;
   }
   .finder {
     width: auto;
@@ -1383,6 +1398,13 @@ html[data-booting] .site-foot {
   .account {
     order: 5;
     position: static;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 40%; /* with the sheet's 160px start, both always fit on one row */
+    margin-left: -16px;
+  }
+  .account .picker-button {
+    max-width: 100%;
   }
   .account-pop {
     top: 100%;
