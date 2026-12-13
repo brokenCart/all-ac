@@ -35,13 +35,13 @@ export function FirstRunGate({ children }: { children: React.ReactNode }) {
   const path = usePathname();
   const ask = useFirstRun() && !SHEETLESS_PATHS.some((p) => path.startsWith(p));
 
-  // The inline script in layout hides <main> for a brand-new visitor until this has decided what to show.
+  // The inline script in layout hides the content until this has read progress and decided what to show.
   // A shared ?sheet=<id> link counts as a pick on any route.
   useEffect(() => {
     if (!hydrated) return;
     const urlSheet = validUrlSheet();
     if (urlSheet) setActiveSheet(urlSheet);
-    document.documentElement.removeAttribute("data-first-run");
+    document.documentElement.removeAttribute("data-booting");
   }, [hydrated, path]);
 
   return ask ? <FirstSheet /> : children;

@@ -3,8 +3,8 @@ import { GeistMono } from "geist/font/mono";
 import "@fontsource/departure-mono/400.css";
 import "./globals.css";
 import { TopBar } from "@/components/TopBar";
+import { Loader } from "@/components/Loader";
 import { FirstRunGate } from "@/components/FirstSheet";
-import { STORAGE_KEY } from "@/lib/storageKey";
 
 export const metadata: Metadata = {
   title: { default: "all-AC", template: "%s · all-AC" },
@@ -21,18 +21,19 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={GeistMono.variable} suppressHydrationWarning>
       <head>
-        {/* Brand-new visitor: keep the default sheet's map hidden until the first-sheet question renders. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `try{var r=localStorage.getItem(${JSON.stringify(STORAGE_KEY)});var s=r&&JSON.parse(r);var e=!s||(!s.activeSheet&&!Object.keys(s.solved||{}).length&&!(s.extras||[]).length);if(e&&!location.pathname.startsWith("/log"))document.documentElement.setAttribute("data-first-run","")}catch(e){}`,
-          }}
-        />
+        {/* Pages are prebuilt with the default sheet and no progress. Until the app has read this
+            browser's progress, hide the content so a returning user never sees the wrong sheet first.
+            Without JavaScript the attribute is never set and the page shows as built. */}
+        <script dangerouslySetInnerHTML={{ __html: `document.documentElement.setAttribute("data-booting","")` }} />
       </head>
       <body>
         <a className="skip" href="#main">
           skip to content
         </a>
         <TopBar />
+        <div className="boot-loader">
+          <Loader label="Loading your progress" />
+        </div>
         <main id="main">
           <FirstRunGate>{children}</FirstRunGate>
         </main>

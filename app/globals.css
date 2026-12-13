@@ -27,6 +27,9 @@
 html {
   background: var(--bg);
   scrollbar-color: var(--line-strong) var(--bg);
+  /* Keep the scrollbar's space even on short pages, so the layout doesn't shift sideways when a
+     view or filter makes the page shorter than the window. */
+  scrollbar-gutter: stable;
 }
 body {
   margin: 0;
@@ -1025,7 +1028,10 @@ a.pname:hover {
 
 
 /* ── first visit: pick a sheet ───────────────────────── */
-html[data-first-run] #main {
+/* before the app has read saved progress (see layout.tsx): hide what depends on it */
+html[data-booting] #main,
+html[data-booting] .picker,
+html[data-booting] .topnav-count {
   visibility: hidden;
 }
 .first {
@@ -1320,4 +1326,64 @@ html[data-first-run] #main {
 .finder-box:has(input:disabled) .finder-icon,
 .finder-box:has(input:disabled) .finder-kbd {
   color: var(--faint);
+}
+
+/* ── loader ──────────────────────────────────────────── */
+.loader {
+  display: flex;
+  justify-content: center;
+  opacity: 0;
+  animation: loader-in 200ms var(--ease) 150ms forwards;
+}
+.loader-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 8px);
+  grid-auto-rows: 8px;
+  gap: 4px;
+  align-self: flex-start;
+}
+.loader-grid span {
+  width: 8px;
+  height: 8px;
+  background: var(--dot-off);
+  animation: loader-dot 1.35s steps(1) infinite;
+  animation-delay: calc(var(--i) * 150ms);
+}
+@keyframes loader-in {
+  to {
+    opacity: 1;
+  }
+}
+@keyframes loader-dot {
+  0% {
+    background: var(--amber);
+  }
+  40%,
+  100% {
+    background: var(--dot-off);
+  }
+}
+.boot-loader {
+  display: none;
+}
+html[data-booting] .boot-loader {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  position: fixed;
+  inset: 0;
+  padding-top: 38vh;
+  pointer-events: none;
+  z-index: 10;
+}
+.route-loader {
+  padding: 30vh 0;
+}
+@media (prefers-reduced-motion: reduce) {
+  .loader-grid span {
+    animation: none;
+  }
+  .loader-grid span:not(:last-child) {
+    background: var(--amber);
+  }
 }
