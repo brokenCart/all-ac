@@ -13,6 +13,8 @@ import neetcode150 from "@/data/sheets/neetcode-150.json";
 import cp31 from "@/data/sheets/cp-31.json";
 import cses from "@/data/sheets/cses.json";
 import atcoderDp from "@/data/sheets/atcoder-dp.json";
+import cfEduItmo from "@/data/sheets/cf-edu-itmo.json";
+import cfEduCommunity from "@/data/sheets/cf-edu-community.json";
 import { parseProblemLink } from "./platforms";
 
 export { leetcodeSlug } from "./platforms";
@@ -332,6 +334,29 @@ export const SHEETS: Sheet[] = [
     about: "atcoder's educational dp contest, tasks a to z",
     raw: atcoderDp as RawSheet,
     stepNames: { 1: "tasks a–z" },
+  }),
+  buildSheet({
+    id: "cf-edu-itmo",
+    name: "CF EDU · ITMO",
+    about: "codeforces edu's itmo academy course: lessons with theory, then practice",
+    raw: cfEduItmo as RawSheet,
+    stepNames: {
+      1: "z-function",
+      2: "suffix array",
+      3: "segment tree i",
+      4: "segment tree ii",
+      5: "binary search",
+      6: "disjoint sets union",
+      7: "graph theory intro",
+      8: "two pointers",
+    },
+  }),
+  buildSheet({
+    id: "cf-edu-community",
+    name: "CF EDU · Community",
+    about: "codeforces edu's community course: lessons by community authors",
+    raw: cfEduCommunity as RawSheet,
+    stepNames: { 1: "prefix sums & difference arrays", 2: "sparse tables", 3: "dynamic programming" },
   }),
 ];
 

@@ -1,0 +1,1358 @@
+{
+ "sheet": "ITMO Academy: pilot course",
+ "total": 143,
+ "steps": [
+  {
+   "n": 1,
+   "title": "Z-function",
+   "sections": [
+    {
+     "title": "step 1",
+     "problems": [
+      {
+       "n": 1,
+       "name": "A · Longest Palindromic Prefix - 1",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/1/practice/contest/272260/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/1",
+       "video": null
+      },
+      {
+       "n": 2,
+       "name": "B · Prefix and Suffix Substrings - 1",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/1/practice/contest/272260/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/1",
+       "video": null
+      },
+      {
+       "n": 3,
+       "name": "C · Substring Search with Wildcards in the Pattern",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/1/practice/contest/272260/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/1",
+       "video": null
+      },
+      {
+       "n": 4,
+       "name": "D · Number of Good Substrings - 1",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/1/practice/contest/272260/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/1",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 2",
+     "problems": [
+      {
+       "n": 5,
+       "name": "A · Z-function",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/2/practice/contest/272261/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/2",
+       "video": null
+      },
+      {
+       "n": 6,
+       "name": "B · Z-function of a Gray String",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/2/practice/contest/272261/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/2",
+       "video": null
+      },
+      {
+       "n": 7,
+       "name": "C · String by Z-function",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/2/practice/contest/272261/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/2",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 3",
+     "problems": [
+      {
+       "n": 8,
+       "name": "A · Z-function",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/3/practice/contest/272263/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/3",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 4",
+     "problems": [
+      {
+       "n": 9,
+       "name": "A · Minimal Period of a String",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/4/practice/contest/272262/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/4",
+       "video": null
+      },
+      {
+       "n": 10,
+       "name": "B · Cyclic Shifts",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/4/practice/contest/272262/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/4",
+       "video": null
+      },
+      {
+       "n": 11,
+       "name": "C · Prefix Occurrences",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/4/practice/contest/272262/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/4",
+       "video": null
+      },
+      {
+       "n": 12,
+       "name": "D · Palindromic Prefix",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/4/practice/contest/272262/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/4",
+       "video": null
+      },
+      {
+       "n": 13,
+       "name": "E · Words",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/4/practice/contest/272262/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/4",
+       "video": null
+      },
+      {
+       "n": 14,
+       "name": "F · Shortest Superstring",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/4/practice/contest/272262/problem/F",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/4",
+       "video": null
+      },
+      {
+       "n": 15,
+       "name": "G · Cubes",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/4/practice/contest/272262/problem/G",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/4",
+       "video": null
+      },
+      {
+       "n": 16,
+       "name": "H · Sum of Lengths of Distinct Substrings",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/4/practice/contest/272262/problem/H",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/4",
+       "video": null
+      },
+      {
+       "n": 17,
+       "name": "I · Inaccurate Search",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/4/practice/contest/272262/problem/I",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/4",
+       "video": null
+      },
+      {
+       "n": 18,
+       "name": "J · Cyclic Suffixes",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/3/4/practice/contest/272262/problem/J",
+       "article": "https://codeforces.com/edu/course/2/lesson/3/4",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Suffix Array",
+   "sections": [
+    {
+     "title": "step 1",
+     "problems": [
+      {
+       "n": 19,
+       "name": "A · Suffix Array - 1",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/2/1/practice/contest/269100/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/2/1",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 2",
+     "problems": [
+      {
+       "n": 20,
+       "name": "A · Suffix Array - 2",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/2/2/practice/contest/269103/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/2/2",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 3",
+     "problems": [
+      {
+       "n": 21,
+       "name": "A · Substring Search",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/2/3/practice/contest/269118/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/2/3",
+       "video": null
+      },
+      {
+       "n": 22,
+       "name": "B · Counting Substrings",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/2/3/practice/contest/269118/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/2/3",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 4",
+     "problems": [
+      {
+       "n": 23,
+       "name": "A · Suffix Array and LCP",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/2/4/practice/contest/269119/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/2/4",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 5",
+     "problems": [
+      {
+       "n": 24,
+       "name": "A · Number of Different Substrings",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/2/5/practice/contest/269656/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/2/5",
+       "video": null
+      },
+      {
+       "n": 25,
+       "name": "B · Longest Common Substring",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/2/5/practice/contest/269656/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/2/5",
+       "video": null
+      },
+      {
+       "n": 26,
+       "name": "C · Sorting Substrings",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/2/5/practice/contest/269656/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/2/5",
+       "video": null
+      },
+      {
+       "n": 27,
+       "name": "D · Borders",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/2/5/practice/contest/269656/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/2/5",
+       "video": null
+      },
+      {
+       "n": 28,
+       "name": "E · Refrain",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/2/5/practice/contest/269656/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/2/5",
+       "video": null
+      },
+      {
+       "n": 29,
+       "name": "F · Periodic Substring",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/2/5/practice/contest/269656/problem/F",
+       "article": "https://codeforces.com/edu/course/2/lesson/2/5",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Segment Tree, part 1",
+   "sections": [
+    {
+     "title": "step 1",
+     "problems": [
+      {
+       "n": 30,
+       "name": "A · Segment Tree for the Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/1/practice/contest/273169/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/1",
+       "video": null
+      },
+      {
+       "n": 31,
+       "name": "B · Segment Tree for the Minimum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/1/practice/contest/273169/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/1",
+       "video": null
+      },
+      {
+       "n": 32,
+       "name": "C · Number of Minimums on a Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/1/practice/contest/273169/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/1",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 2",
+     "problems": [
+      {
+       "n": 33,
+       "name": "A · Segment with the Maximum Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/2/practice/contest/273278/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/2",
+       "video": null
+      },
+      {
+       "n": 34,
+       "name": "B · K-th one",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/2/practice/contest/273278/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/2",
+       "video": null
+      },
+      {
+       "n": 35,
+       "name": "C · First element at least X",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/2/practice/contest/273278/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/2",
+       "video": null
+      },
+      {
+       "n": 36,
+       "name": "D · First element at least X - 2",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/2/practice/contest/273278/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/2",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 3",
+     "problems": [
+      {
+       "n": 37,
+       "name": "A · Inversions",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/3/practice/contest/274545/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/3",
+       "video": null
+      },
+      {
+       "n": 38,
+       "name": "B · Inversions 2",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/3/practice/contest/274545/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/3",
+       "video": null
+      },
+      {
+       "n": 39,
+       "name": "C · Nested Segments",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/3/practice/contest/274545/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/3",
+       "video": null
+      },
+      {
+       "n": 40,
+       "name": "D · Intersecting Segments",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/3/practice/contest/274545/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/3",
+       "video": null
+      },
+      {
+       "n": 41,
+       "name": "E · Addition to Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/3/practice/contest/274545/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/3",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 4",
+     "problems": [
+      {
+       "n": 42,
+       "name": "A · Sign alternation",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/4/practice/contest/274684/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/4",
+       "video": null
+      },
+      {
+       "n": 43,
+       "name": "B · Cryptography",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/4/practice/contest/274684/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/4",
+       "video": null
+      },
+      {
+       "n": 44,
+       "name": "C · Number of Inversions on Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/4/practice/contest/274684/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/4",
+       "video": null
+      },
+      {
+       "n": 45,
+       "name": "D · Number of Different on Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/4/practice/contest/274684/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/4",
+       "video": null
+      },
+      {
+       "n": 46,
+       "name": "E · Earthquakes",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/4/4/practice/contest/274684/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/4/4",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Segment Tree, part 2",
+   "sections": [
+    {
+     "title": "step 1",
+     "problems": [
+      {
+       "n": 47,
+       "name": "A · Addition to Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/1/practice/contest/279634/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/1",
+       "video": null
+      },
+      {
+       "n": 48,
+       "name": "B · Applying MAX to Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/1/practice/contest/279634/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/1",
+       "video": null
+      },
+      {
+       "n": 49,
+       "name": "C · Assignment to Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/1/practice/contest/279634/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/1",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 2",
+     "problems": [
+      {
+       "n": 50,
+       "name": "A · Addition and Minimum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/2/practice/contest/279653/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/2",
+       "video": null
+      },
+      {
+       "n": 51,
+       "name": "B · Multiplication and Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/2/practice/contest/279653/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/2",
+       "video": null
+      },
+      {
+       "n": 52,
+       "name": "C · Bitwise OR and AND",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/2/practice/contest/279653/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/2",
+       "video": null
+      },
+      {
+       "n": 53,
+       "name": "D · Addition and Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/2/practice/contest/279653/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/2",
+       "video": null
+      },
+      {
+       "n": 54,
+       "name": "E · Assignment and Minimum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/2/practice/contest/279653/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/2",
+       "video": null
+      },
+      {
+       "n": 55,
+       "name": "F · Assignment and Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/2/practice/contest/279653/problem/F",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/2",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 3",
+     "problems": [
+      {
+       "n": 56,
+       "name": "A · Assignment and Maximal Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/3/practice/contest/280799/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/3",
+       "video": null
+      },
+      {
+       "n": 57,
+       "name": "B · Inverse and K-th one",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/3/practice/contest/280799/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/3",
+       "video": null
+      },
+      {
+       "n": 58,
+       "name": "C · Addition and First element at least X",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/3/practice/contest/280799/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/3",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 4",
+     "problems": [
+      {
+       "n": 59,
+       "name": "A · Assignment, Addition, and Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/4/practice/contest/280801/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/4",
+       "video": null
+      },
+      {
+       "n": 60,
+       "name": "B · Add Arithmetic Progression On Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/4/practice/contest/280801/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/4",
+       "video": null
+      },
+      {
+       "n": 61,
+       "name": "C · Painter",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/4/practice/contest/280801/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/4",
+       "video": null
+      },
+      {
+       "n": 62,
+       "name": "D · Problem About Weighted Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/4/practice/contest/280801/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/4",
+       "video": null
+      },
+      {
+       "n": 63,
+       "name": "E · Wall",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/4/practice/contest/280801/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/4",
+       "video": null
+      },
+      {
+       "n": 64,
+       "name": "F · Mountain",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/5/4/practice/contest/280801/problem/F",
+       "article": "https://codeforces.com/edu/course/2/lesson/5/4",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Binary Search",
+   "sections": [
+    {
+     "title": "step 1",
+     "problems": [
+      {
+       "n": 65,
+       "name": "A · Binary Search",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/1/practice/contest/283911/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/1",
+       "video": null
+      },
+      {
+       "n": 66,
+       "name": "B · Closest to the Left",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/1/practice/contest/283911/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/1",
+       "video": null
+      },
+      {
+       "n": 67,
+       "name": "C · Closest to the Right",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/1/practice/contest/283911/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/1",
+       "video": null
+      },
+      {
+       "n": 68,
+       "name": "D · Fast search",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/1/practice/contest/283911/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/1",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 2",
+     "problems": [
+      {
+       "n": 69,
+       "name": "A · Packing Rectangles",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/2/practice/contest/283932/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/2",
+       "video": null
+      },
+      {
+       "n": 70,
+       "name": "B · Ropes",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/2/practice/contest/283932/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/2",
+       "video": null
+      },
+      {
+       "n": 71,
+       "name": "C · Very Easy Task",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/2/practice/contest/283932/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/2",
+       "video": null
+      },
+      {
+       "n": 72,
+       "name": "D · Children Holiday",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/2/practice/contest/283932/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/2",
+       "video": null
+      },
+      {
+       "n": 73,
+       "name": "E · Equation",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/2/practice/contest/283932/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/2",
+       "video": null
+      },
+      {
+       "n": 74,
+       "name": "F · String Game",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/2/practice/contest/283932/problem/F",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/2",
+       "video": null
+      },
+      {
+       "n": 75,
+       "name": "G · Student Councils",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/2/practice/contest/283932/problem/G",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/2",
+       "video": null
+      },
+      {
+       "n": 76,
+       "name": "H · Hamburgers",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/2/practice/contest/283932/problem/H",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/2",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 3",
+     "problems": [
+      {
+       "n": 77,
+       "name": "A · Get together",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/3/practice/contest/285083/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/3",
+       "video": null
+      },
+      {
+       "n": 78,
+       "name": "B · Splitting an Array",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/3/practice/contest/285083/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/3",
+       "video": null
+      },
+      {
+       "n": 79,
+       "name": "C · Cows in Stalls",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/3/practice/contest/285083/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/3",
+       "video": null
+      },
+      {
+       "n": 80,
+       "name": "D · Minimum maximum on the Path",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/3/practice/contest/285083/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/3",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 4",
+     "problems": [
+      {
+       "n": 81,
+       "name": "A · Maximum Average Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/4/practice/contest/285069/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/4",
+       "video": null
+      },
+      {
+       "n": 82,
+       "name": "B · Minimum Average Path",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/4/practice/contest/285069/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/4",
+       "video": null
+      },
+      {
+       "n": 83,
+       "name": "C · Pair Selection",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/4/practice/contest/285069/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/4",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 5",
+     "problems": [
+      {
+       "n": 84,
+       "name": "A · K-th Number in the Union of Segments",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/5/practice/contest/285084/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/5",
+       "video": null
+      },
+      {
+       "n": 85,
+       "name": "B · Multiplication Table",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/5/practice/contest/285084/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/5",
+       "video": null
+      },
+      {
+       "n": 86,
+       "name": "C · K-th Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/6/5/practice/contest/285084/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/6/5",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Disjoint Sets Union",
+   "sections": [
+    {
+     "title": "step 1",
+     "problems": [
+      {
+       "n": 87,
+       "name": "A · Disjoint Sets Union",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/1/practice/contest/289390/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/1",
+       "video": null
+      },
+      {
+       "n": 88,
+       "name": "B · Disjoint Sets Union 2",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/1/practice/contest/289390/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/1",
+       "video": null
+      },
+      {
+       "n": 89,
+       "name": "C · Experience",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/1/practice/contest/289390/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/1",
+       "video": null
+      },
+      {
+       "n": 90,
+       "name": "D · Cutting a graph",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/1/practice/contest/289390/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/1",
+       "video": null
+      },
+      {
+       "n": 91,
+       "name": "E · Monkeys",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/1/practice/contest/289390/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/1",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 2",
+     "problems": [
+      {
+       "n": 92,
+       "name": "A · People are leaving",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/2/practice/contest/289391/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/2",
+       "video": null
+      },
+      {
+       "n": 93,
+       "name": "B · Parking",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/2/practice/contest/289391/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/2",
+       "video": null
+      },
+      {
+       "n": 94,
+       "name": "C · Restructuring Company",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/2/practice/contest/289391/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/2",
+       "video": null
+      },
+      {
+       "n": 95,
+       "name": "D · Bosses",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/2/practice/contest/289391/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/2",
+       "video": null
+      },
+      {
+       "n": 96,
+       "name": "E · Spanning Tree",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/2/practice/contest/289391/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/2",
+       "video": null
+      },
+      {
+       "n": 97,
+       "name": "F · Dense spanning tree",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/2/practice/contest/289391/problem/F",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/2",
+       "video": null
+      },
+      {
+       "n": 98,
+       "name": "G · No refuel",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/2/practice/contest/289391/problem/G",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/2",
+       "video": null
+      },
+      {
+       "n": 99,
+       "name": "H · Oil business",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/2/practice/contest/289391/problem/H",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/2",
+       "video": null
+      },
+      {
+       "n": 100,
+       "name": "I · Bipartite Graph",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/2/practice/contest/289391/problem/I",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/2",
+       "video": null
+      },
+      {
+       "n": 101,
+       "name": "J · First Non-Bipartite Edge",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/2/practice/contest/289391/problem/J",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/2",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 3",
+     "problems": [
+      {
+       "n": 102,
+       "name": "A · DSU with rollback",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/3/practice/contest/289392/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/3",
+       "video": null
+      },
+      {
+       "n": 103,
+       "name": "B · Number of Connected Components on Segments",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/3/practice/contest/289392/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/3",
+       "video": null
+      },
+      {
+       "n": 104,
+       "name": "C · Dynamic Connectivity Offline",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/7/3/practice/contest/289392/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/7/3",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Introduction to Graph Theory",
+   "sections": [
+    {
+     "title": "step 1",
+     "problems": [
+      {
+       "n": 105,
+       "name": "A · Undirected Graph?",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/1/practice/contest/290939/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/1",
+       "video": null
+      },
+      {
+       "n": 106,
+       "name": "B · Vertex Degrees",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/1/practice/contest/290939/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/1",
+       "video": null
+      },
+      {
+       "n": 107,
+       "name": "C · Type of Subsequence",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/1/practice/contest/290939/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/1",
+       "video": null
+      },
+      {
+       "n": 108,
+       "name": "D · Connectivity Components?",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/1/practice/contest/290939/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/1",
+       "video": null
+      },
+      {
+       "n": 109,
+       "name": "E · Tree Degrees",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/1/practice/contest/290939/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/1",
+       "video": null
+      },
+      {
+       "n": 110,
+       "name": "F · Graph by Array of Degrees",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/1/practice/contest/290939/problem/F",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/1",
+       "video": null
+      },
+      {
+       "n": 111,
+       "name": "G · Graph by Set of Degrees",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/1/practice/contest/290939/problem/G",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/1",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 2",
+     "problems": [
+      {
+       "n": 112,
+       "name": "A · Number of Vertices",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/2/practice/contest/290940/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/2",
+       "video": null
+      },
+      {
+       "n": 113,
+       "name": "B · Regular Graph",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/2/practice/contest/290940/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/2",
+       "video": null
+      },
+      {
+       "n": 114,
+       "name": "C · Empty and Complete",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/2/practice/contest/290940/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/2",
+       "video": null
+      },
+      {
+       "n": 115,
+       "name": "D · Complete Components",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/2/practice/contest/290940/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/2",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 3",
+     "problems": [
+      {
+       "n": 116,
+       "name": "A · Sources and Sinks",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/3/practice/contest/290941/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/3",
+       "video": null
+      },
+      {
+       "n": 117,
+       "name": "B · Functional Graph",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/3/practice/contest/290941/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/3",
+       "video": null
+      },
+      {
+       "n": 118,
+       "name": "C · Equal Degrees",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/3/practice/contest/290941/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/3",
+       "video": null
+      },
+      {
+       "n": 119,
+       "name": "D · Second Neighbors",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/3/practice/contest/290941/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/3",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 4",
+     "problems": [
+      {
+       "n": 120,
+       "name": "A · Adjacency Matrix",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/4/practice/contest/290943/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/4",
+       "video": null
+      },
+      {
+       "n": 121,
+       "name": "B · Adjacency Matrix?",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/4/practice/contest/290943/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/4",
+       "video": null
+      },
+      {
+       "n": 122,
+       "name": "C · Adjacency Lists",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/4/practice/contest/290943/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/4",
+       "video": null
+      },
+      {
+       "n": 123,
+       "name": "D · Two Edges",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/4/practice/contest/290943/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/4",
+       "video": null
+      },
+      {
+       "n": 124,
+       "name": "E · Complete Subgraphs",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/8/4/practice/contest/290943/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/8/4",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Two Pointers Method",
+   "sections": [
+    {
+     "title": "step 1",
+     "problems": [
+      {
+       "n": 125,
+       "name": "A · Merging Arrays",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/1/practice/contest/307092/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/1",
+       "video": null
+      },
+      {
+       "n": 126,
+       "name": "B · Number of Smaller",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/1/practice/contest/307092/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/1",
+       "video": null
+      },
+      {
+       "n": 127,
+       "name": "C · Number of Equal",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/1/practice/contest/307092/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/1",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 2",
+     "problems": [
+      {
+       "n": 128,
+       "name": "A · Segment with Small Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/2/practice/contest/307093/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/2",
+       "video": null
+      },
+      {
+       "n": 129,
+       "name": "B · Segment with Big Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/2/practice/contest/307093/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/2",
+       "video": null
+      },
+      {
+       "n": 130,
+       "name": "C · Number of Segments with Small Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/2/practice/contest/307093/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/2",
+       "video": null
+      },
+      {
+       "n": 131,
+       "name": "D · Number of Segments with Big Sum",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/2/practice/contest/307093/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/2",
+       "video": null
+      },
+      {
+       "n": 132,
+       "name": "E · Segments with Small Set",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/2/practice/contest/307093/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/2",
+       "video": null
+      },
+      {
+       "n": 133,
+       "name": "F · Segments with Small Spread",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/2/practice/contest/307093/problem/F",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/2",
+       "video": null
+      },
+      {
+       "n": 134,
+       "name": "G · Coprime Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/2/practice/contest/307093/problem/G",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/2",
+       "video": null
+      }
+     ]
+    },
+    {
+     "title": "step 3",
+     "problems": [
+      {
+       "n": 135,
+       "name": "A · Looped Playlist",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/3/practice/contest/307094/problem/A",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/3",
+       "video": null
+      },
+      {
+       "n": 136,
+       "name": "B · Total Length",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/3/practice/contest/307094/problem/B",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/3",
+       "video": null
+      },
+      {
+       "n": 137,
+       "name": "C · Che city",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/3/practice/contest/307094/problem/C",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/3",
+       "video": null
+      },
+      {
+       "n": 138,
+       "name": "D · Stylish clothes",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/3/practice/contest/307094/problem/D",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/3",
+       "video": null
+      },
+      {
+       "n": 139,
+       "name": "E · Knapsack on a Segment",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/3/practice/contest/307094/problem/E",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/3",
+       "video": null
+      },
+      {
+       "n": 140,
+       "name": "F · Card Substrings",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/3/practice/contest/307094/problem/F",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/3",
+       "video": null
+      },
+      {
+       "n": 141,
+       "name": "G · Not Very Rude Substring",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/3/practice/contest/307094/problem/G",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/3",
+       "video": null
+      },
+      {
+       "n": 142,
+       "name": "H · A-B Knapsack",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/3/practice/contest/307094/problem/H",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/3",
+       "video": null
+      },
+      {
+       "n": 143,
+       "name": "I · Segment with the Required Subset",
+       "difficulty": "",
+       "practice": "https://codeforces.com/edu/course/2/lesson/9/3/practice/contest/307094/problem/I",
+       "article": "https://codeforces.com/edu/course/2/lesson/9/3",
+       "video": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

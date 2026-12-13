@@ -3,7 +3,8 @@
 Track the DSA problems you've solved across sheets and platforms. Tick a problem once and it counts in
 every sheet that lists it.
 
-Sheets: Striver A2Z, NeetCode 150, CP-31, CSES Problem Set, AtCoder Educational DP Contest.
+Sheets: Striver A2Z, NeetCode 150, CP-31, CSES Problem Set, AtCoder Educational DP Contest,
+Codeforces EDU (ITMO Academy and Community courses).
 
 ## Run locally
 
@@ -55,5 +56,11 @@ rebuild them from their sources:
 | CP-31 | `python3 -I scripts/build-cp31.py data/sheets/cp-31.source.txt data/sheets/cp-31.json` |
 | CSES | `python3 -I scripts/build-cses.py data/sheets/cses.json` |
 | AtCoder DP | `python3 -I scripts/build-atcoder-dp.py data/sheets/atcoder-dp.json` |
+| CF EDU · ITMO | `python3 -I scripts/build-cf-edu.py <cookie-file> 2 data/sheets/cf-edu-itmo.json` |
+| CF EDU · Community | `python3 -I scripts/build-cf-edu.py <cookie-file> 3 data/sheets/cf-edu-community.json` |
+
+Codeforces shows EDU lessons only to signed-in members of the course, so `build-cf-edu.py` takes a
+file holding the Cookie header of a signed-in codeforces.com session. Problem links need the same
+sign-in, and the course must be joined at codeforces.com/edu/courses.
 
 `scripts/check-articles.py` checks Striver A2Z article links and saves Internet Archive copies.
