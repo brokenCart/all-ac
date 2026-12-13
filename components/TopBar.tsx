@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { UNIQUE_PROBLEMS } from "@/lib/sheet";
 import { isDue, useStore } from "@/lib/store";
 import { Account } from "./Account";
@@ -9,6 +9,7 @@ import { Finder } from "./Finder";
 import { SHEETLESS_PATHS, useFirstRun } from "./FirstSheet";
 import { SheetPicker } from "./SheetPicker";
 import { LogoMark } from "./Logo";
+import { askForSheetList } from "./Welcome";
 
 const NAV = [
   { href: "/", label: "map" },
@@ -23,6 +24,13 @@ export function TopBar() {
   const now = Date.now();
   const due = UNIQUE_PROBLEMS.filter((p) => isDue(s.solved[p.key], now)).length;
   const firstRun = useFirstRun();
+  const router = useRouter();
+
+  /** Before a sheet is picked, a sheet view answers by opening the tutorial at its sheet list. */
+  function askForSheet() {
+    askForSheetList();
+    if (SHEETLESS_PATHS.includes(path) && path !== "/welcome") router.push("/");
+  }
 
   return (
     <header className="topbar">
@@ -35,15 +43,17 @@ export function TopBar() {
           const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
           if (firstRun && !SHEETLESS_PATHS.includes(n.href))
             return (
-              <span
+              <button
                 key={n.href}
+                type="button"
                 className="topnav-link"
-                role="link"
                 aria-disabled="true"
+                aria-label={`${n.label}: pick a sheet first`}
                 title="Pick a sheet first"
+                onClick={askForSheet}
               >
                 {n.label}
-              </span>
+              </button>
             );
           return (
             <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className="topnav-link">

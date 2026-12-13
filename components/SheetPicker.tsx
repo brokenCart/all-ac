@@ -79,8 +79,14 @@ export function SheetPicker() {
           }
         }}
       >
-        <span className="dim">sheet</span>
-        <span className="picker-current">{unpicked ? "pick one" : current.short}</span>
+        {unpicked ? (
+          <span className="picker-current">pick a sheet</span>
+        ) : (
+          <>
+            <span className="dim">sheet</span>
+            <span className="picker-current">{current.short}</span>
+          </>
+        )}
         <ChevronDown size={14} strokeWidth={1.75} aria-hidden className="picker-chev" />
       </button>
       {open && (

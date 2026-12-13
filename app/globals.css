@@ -746,6 +746,21 @@ main {
 .detail-head .seg {
   margin-left: auto;
 }
+/* phones only: the map is a long scroll above the table */
+.to-map {
+  display: none;
+  align-items: center;
+  gap: 4px;
+  min-height: 36px;
+  padding: 0 10px;
+  background: none;
+  border: 1px solid var(--line-strong);
+  color: var(--dim);
+  cursor: pointer;
+}
+.to-map:hover {
+  color: var(--ink);
+}
 .seg button {
   background: none;
   border: 0;
@@ -1325,6 +1340,10 @@ a.pname:hover {
   }
   .detail-head .seg {
     margin-left: 0;
+  }
+  .to-map {
+    display: inline-flex;
+    margin-left: auto;
   }
   .ptable thead {
     display: none;
@@ -2085,10 +2104,15 @@ html[data-booting] .site-foot {
 }
 
 /* first visit: views stay off until a sheet is picked */
+/* inert until a sheet is picked; a tap opens the sheet list instead */
+button.topnav-link {
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
 .topnav-link[aria-disabled="true"],
 .topnav-link[aria-disabled="true"]:hover {
   color: var(--off);
-  cursor: not-allowed;
 }
 .finder-box:has(input:disabled) {
   border-color: var(--line);

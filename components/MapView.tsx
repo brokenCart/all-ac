@@ -2,6 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
+import { ArrowUp } from "lucide-react";
 import { getSheet } from "@/lib/sheet";
 import { isDue, setActiveSheet, useHydrated, useStore } from "@/lib/store";
 import { useActiveSheet } from "@/lib/useSheet";
@@ -87,15 +88,30 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
     return () => window.removeEventListener(JUMP_EVENT, onJump);
   }, [params]);
 
+  const motion = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
   function select(n: number, problem?: number) {
     setFilter("all");
     setHighlight(problem ?? null);
     router.replace(problem ? `/?step=${n}#p-${problem}` : `/?step=${n}`, { scroll: false });
     if (problem) {
       requestAnimationFrame(() =>
-        document.getElementById(`p-${problem}`)?.scrollIntoView({ block: "center", behavior: "smooth" }),
+        document.getElementById(`p-${problem}`)?.scrollIntoView({ block: "center", behavior: motion() }),
       );
+      return;
     }
+    // On a phone the step's table sits below the whole map: bring it up so the tap visibly did something.
+    requestAnimationFrame(() => {
+      const detail = document.querySelector<HTMLElement>(".detail");
+      if (detail && detail.getBoundingClientRect().top > window.innerHeight - 160) {
+        detail.scrollIntoView({ block: "start", behavior: motion() });
+      }
+    });
+  }
+
+  function backToMap() {
+    document.querySelector<HTMLElement>(".map")?.scrollIntoView({ block: "start", behavior: motion() });
+    document.querySelector<HTMLElement>(`.map-row[aria-pressed="true"]`)?.focus({ preventScroll: true });
   }
 
   const now = Date.now();
@@ -153,6 +169,9 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
           <h2 id="step-title" className="detail-title">
             <span className="dim tnum">{String(step.n).padStart(2, "0")}</span> {step.short}
           </h2>
+          <button type="button" className="to-map" onClick={backToMap}>
+            <ArrowUp size={13} strokeWidth={1.75} aria-hidden /> map
+          </button>
           <p className="detail-meta">
             <span className="tnum">
               {solvedHere} / {step.problems.length} solved

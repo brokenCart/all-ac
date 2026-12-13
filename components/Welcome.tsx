@@ -15,6 +15,18 @@ import { SheetShape } from "./SheetShape";
 
 const STEPS = ["what it is", "tick once", "revisit", "getting around", "pick a sheet"] as const;
 
+const PICK_SHEET_EVENT = "all-ac:pick-sheet";
+let sheetListWanted = false;
+
+/**
+ * Someone tapped a view that needs a sheet first: open the tutorial at its sheet list, whether it's
+ * already on screen (the event) or about to mount after a navigation (the flag).
+ */
+export function askForSheetList() {
+  sheetListWanted = true;
+  window.dispatchEvent(new CustomEvent(PICK_SHEET_EVENT));
+}
+
 /** Problems that sit in more than one sheet; ticking one lights it in each. */
 const SHARED_KEYS = [...SHEETS_BY_KEY].filter(([, ids]) => ids.length > 1).map(([k]) => k);
 
@@ -33,7 +45,11 @@ const PLATFORMS = [...new Set(SHEETS.flatMap((s) => s.platforms))];
 const DUE_DAYS = REVISIT_DAYS.reduce<number[]>((acc, d) => [...acc, (acc.at(-1) ?? 0) + d], []);
 
 export function Welcome({ onPick }: { onPick: (id: string) => void }) {
-  const [step, setStep] = useState(0);
+  const [step, setStep] = useState(() => {
+    const wanted = sheetListWanted;
+    sheetListWanted = false;
+    return wanted ? STEPS.length - 1 : 0;
+  });
   const headRef = useRef<HTMLHeadingElement>(null);
   const moved = useRef(false);
   const last = STEPS.length - 1;
@@ -49,6 +65,16 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
     moved.current = true;
     setStep(Math.max(0, Math.min(last, n)));
   }
+
+  useEffect(() => {
+    const toSheets = () => {
+      sheetListWanted = false;
+      moved.current = true;
+      setStep(last);
+    };
+    window.addEventListener(PICK_SHEET_EVENT, toSheets);
+    return () => window.removeEventListener(PICK_SHEET_EVENT, toSheets);
+  }, [last]);
 
   const head = (title: string) => (
     <h1 ref={headRef} tabIndex={-1} className="wel-title">
@@ -173,19 +199,21 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
         )}
       </div>
 
-      {step < last && (
+      {step > 0 || step < last ? (
         <div className="wel-nav">
           {step > 0 && (
             <button type="button" className="btn" onClick={() => go(step - 1)}>
               <ArrowLeft size={14} strokeWidth={1.75} aria-hidden /> back
             </button>
           )}
-          <button type="button" className="btn wel-next" onClick={() => go(step + 1)}>
-            {step === last - 1 ? "pick a sheet" : "next"}
-            <ArrowRight size={14} strokeWidth={1.75} aria-hidden />
-          </button>
+          {step < last && (
+            <button type="button" className="btn wel-next" onClick={() => go(step + 1)}>
+              {step === last - 1 ? "pick a sheet" : "next"}
+              <ArrowRight size={14} strokeWidth={1.75} aria-hidden />
+            </button>
+          )}
         </div>
-      )}
+      ) : null}
     </section>
   );
 }
