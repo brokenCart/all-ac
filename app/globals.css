@@ -1227,3 +1227,43 @@ html[data-first-run] #main {
     width: auto;
   }
 }
+
+/* ── reset progress ──────────────────────────────────── */
+.reset {
+  margin-top: 28px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.reset .section-h {
+  font-size: 18px;
+  margin: 0 0 12px;
+}
+.reset-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.reset-confirm {
+  display: grid;
+  gap: 10px;
+}
+.reset-q {
+  color: var(--ink);
+}
+.reset-d {
+  font-size: 12px;
+  color: var(--dim);
+}
+.btn-danger {
+  color: var(--err);
+}
+.btn-danger:hover {
+  border-color: var(--err);
+  color: var(--err);
+}
+.btn:disabled,
+.btn:disabled:hover {
+  color: var(--faint);
+  border-color: var(--line);
+  cursor: not-allowed;
+}

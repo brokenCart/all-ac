@@ -217,6 +217,20 @@ export function removeExtra(key: string) {
   set({ ...state, extras: state.extras.filter((e) => e.key !== key) });
 }
 
+/** Untick the given problems and drop their log entries; revisits go with them. Returns how many were solved. */
+export function resetProblems(keys: Iterable<string>): number {
+  const drop = new Set(keys);
+  const solved = Object.fromEntries(Object.entries(state.solved).filter(([k]) => !drop.has(k)));
+  const count = Object.keys(state.solved).length - Object.keys(solved).length;
+  set({ ...state, solved, log: state.log.filter((e) => !drop.has(e.key)) });
+  return count;
+}
+
+/** Wipe all progress: solves, revisits, off-sheet solves and the log. Keeps the open sheet. */
+export function resetAll() {
+  set({ ...EMPTY, activeSheet: state.activeSheet });
+}
+
 export function exportState(): string {
   return JSON.stringify(state, null, 1);
 }

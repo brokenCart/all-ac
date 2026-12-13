@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { Download, Upload, X } from "lucide-react";
 import { PROBLEMS_BY_KEY, levelLabel, levelTone } from "@/lib/sheet";
+import { ResetProgress } from "@/components/ResetProgress";
 import { exportState, importState, removeExtra, useHydrated, useStore, type LogEvent } from "@/lib/store";
 
 const VERB: Record<LogEvent["kind"], string> = {
@@ -164,6 +165,7 @@ export default function LogPage() {
               ))}
             </ul>
           )}
+          <ResetProgress onDone={(text) => setMsg({ ok: true, text })} />
         </aside>
       </div>
     </div>
