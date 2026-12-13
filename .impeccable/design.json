@@ -1,0 +1,421 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-13T13:11:07+00:00",
+  "title": "Design System: all-AC",
+  "extensions": {
+    "colorMeta": {
+      "night-ground": {
+        "role": "neutral",
+        "displayName": "Night Ground",
+        "canonical": "#0b0a08",
+        "tonalRamp": [
+          "#0b0b0b",
+          "#252524",
+          "#434240",
+          "#62615f",
+          "#83827f",
+          "#a6a5a2",
+          "#cac9c7",
+          "#efeeed"
+        ]
+      },
+      "ember-panel": {
+        "role": "neutral",
+        "displayName": "Ember Panel",
+        "canonical": "#12100c",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#262523",
+          "#43423f",
+          "#63615d",
+          "#85827d",
+          "#a7a5a0",
+          "#cbc9c5",
+          "#efeeec"
+        ]
+      },
+      "ember-tint": {
+        "role": "neutral",
+        "displayName": "Ember Tint",
+        "canonical": "#1b170f",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#44423c",
+          "#656159",
+          "#878278",
+          "#a9a59c",
+          "#ccc9c2",
+          "#f0eee9"
+        ]
+      },
+      "hairline": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#26221c",
+        "tonalRamp": [
+          "#0c0b0a",
+          "#272522",
+          "#44423d",
+          "#64615b",
+          "#86827a",
+          "#a8a49e",
+          "#ccc9c4",
+          "#f0eeeb"
+        ]
+      },
+      "hairline-strong": {
+        "role": "neutral",
+        "displayName": "Hairline Strong",
+        "canonical": "#3a352c",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#45423c",
+          "#656159",
+          "#878277",
+          "#a9a49c",
+          "#ccc9c2",
+          "#f1eee9"
+        ]
+      },
+      "bone": {
+        "role": "neutral",
+        "displayName": "Bone",
+        "canonical": "#e9e3d5",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#45423b",
+          "#656157",
+          "#878275",
+          "#a9a59a",
+          "#ccc9c0",
+          "#f1eee8"
+        ]
+      },
+      "bone-dim": {
+        "role": "neutral",
+        "displayName": "Bone Dim",
+        "canonical": "#948d80",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#45413a",
+          "#666157",
+          "#888175",
+          "#aaa49a",
+          "#cdc9c0",
+          "#f1eee8"
+        ]
+      },
+      "bone-faint": {
+        "role": "neutral",
+        "displayName": "Bone Faint",
+        "canonical": "#837c6f",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272520",
+          "#45413a",
+          "#666156",
+          "#888175",
+          "#aaa499",
+          "#cdc9c0",
+          "#f1eee8"
+        ]
+      },
+      "ash-off": {
+        "role": "neutral",
+        "displayName": "Ash Off",
+        "canonical": "#5f594e",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#45423b",
+          "#666157",
+          "#888276",
+          "#aaa49b",
+          "#cdc9c1",
+          "#f1eee9"
+        ]
+      },
+      "dot-off": {
+        "role": "neutral",
+        "displayName": "Dot Off",
+        "canonical": "#3d3830",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#45413c",
+          "#656159",
+          "#878178",
+          "#a9a49d",
+          "#ccc9c3",
+          "#f1eeea"
+        ]
+      },
+      "dot-hover": {
+        "role": "neutral",
+        "displayName": "Dot Hover",
+        "canonical": "#4a443a",
+        "tonalRamp": [
+          "#0c0b09",
+          "#272521",
+          "#45413b",
+          "#666058",
+          "#888176",
+          "#aaa49b",
+          "#cdc8c1",
+          "#f1eee9"
+        ]
+      },
+      "verdict-amber": {
+        "role": "primary",
+        "displayName": "Verdict Amber",
+        "canonical": "#f2a516",
+        "tonalRamp": [
+          "#150800",
+          "#391e00",
+          "#613700",
+          "#8c5200",
+          "#b87000",
+          "#d4983c",
+          "#efc080",
+          "#ffe9bd"
+        ]
+      },
+      "hard-rust": {
+        "role": "secondary",
+        "displayName": "Hard Rust",
+        "canonical": "#ea7043",
+        "tonalRamp": [
+          "#190501",
+          "#411606",
+          "#6d2a10",
+          "#9d401c",
+          "#cf592c",
+          "#e98764",
+          "#ffb498",
+          "#ffe0cd"
+        ]
+      },
+      "error-flare": {
+        "role": "secondary",
+        "displayName": "Error Flare",
+        "canonical": "#ff7a59",
+        "tonalRamp": [
+          "#190402",
+          "#421408",
+          "#702715",
+          "#a13c23",
+          "#d35434",
+          "#ed8469",
+          "#ffb19c",
+          "#ffdecf"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The one big solved count on the map."
+      },
+      "stat": {
+        "displayName": "Stat",
+        "purpose": "Per-difficulty and revise-due counts in the standing strip."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Page titles, the selected step title, section headings."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Names in lists: sheet names in the picker, the signed-in user."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Everything else: rows, meta lines, buttons."
+      },
+      "body-strong": {
+        "displayName": "Body Strong",
+        "purpose": "Problem names."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Sub-lines, finder hints, footers."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase tracked labels: table headers, standing labels, log day headers."
+      }
+    },
+    "shadows": [
+      {
+        "name": "popover-lift",
+        "value": "0 16px 40px rgb(0 0 0 / 0.55)",
+        "purpose": "Floating panels only: sheet picker, finder results, account panel."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "Every transition: exponential ease-out."
+      },
+      {
+        "name": "state-change",
+        "value": "150ms",
+        "purpose": "Hover, color and border changes."
+      },
+      {
+        "name": "dot-light",
+        "value": "700ms",
+        "purpose": "A dot lit this session flashes from 2.6x scale back to rest."
+      },
+      {
+        "name": "loader-step",
+        "value": "1.35s steps(1), 150ms per dot",
+        "purpose": "The 3x3 loader lights one dot at a time; fades in after 150ms."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "760px"
+      },
+      {
+        "name": "wrap",
+        "value": "1100px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Dot Map Row",
+      "kind": "custom",
+      "refersTo": "dot",
+      "description": "Signature: one step of the sheet as a row of square dots; solved dots lit amber, due dots outlined.",
+      "html": "<button class=\"ds-map-row\" aria-pressed=\"true\"><span class=\"ds-map-k\">05</span><span class=\"ds-map-name\">strings</span><span class=\"ds-dots\"><i class=\"ds-dot\" data-s=\"solved\"></i><i class=\"ds-dot\" data-s=\"solved\"></i><i class=\"ds-dot\" data-s=\"solved\"></i><i class=\"ds-dot\" data-s=\"solved\"></i><i class=\"ds-dot\" data-s=\"solved\"></i><i class=\"ds-dot\" data-s=\"solved\"></i><i class=\"ds-dot\" data-s=\"solved\"></i><i class=\"ds-dot\" data-s=\"solved\"></i><i class=\"ds-dot\" data-s=\"solved\"></i><i class=\"ds-dot\" data-s=\"due\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i><i class=\"ds-dot\"></i></span><span class=\"ds-map-count\">10/15</span></button>",
+      "css": ":host{--bg:#0b0a08;--panel:#12100c;--tint:#1b170f;--line:#26221c;--line-strong:#3a352c;--ink:#e9e3d5;--dim:#948d80;--faint:#837c6f;--off:#5f594e;--dot-off:#3d3830;--amber:#f2a516;--hard:#ea7043;--err:#ff7a59;--ease:cubic-bezier(0.16,1,0.3,1)} .ds-map-row{display:grid;grid-template-columns:32px 160px 1fr 56px;align-items:center;width:100%;min-height:24px;padding:0 8px;background:none;border:0;text-align:left;font:400 13px/1.55 'Geist Mono',ui-monospace,monospace;font-size:12px;color:var(--dim);cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease)} .ds-map-row:hover{background:var(--panel);color:var(--ink)} .ds-map-row[aria-pressed=true]{background:var(--tint);color:var(--ink)} .ds-map-row[aria-pressed=true] .ds-map-name::before{content:'> ';color:var(--amber)} .ds-map-row:focus-visible{outline:1px solid var(--amber);outline-offset:2px} .ds-map-row:active{background:var(--tint)} .ds-map-k{color:var(--faint)} .ds-map-count{text-align:right;font-variant-numeric:tabular-nums} .ds-dots{display:flex;flex-wrap:wrap;gap:3px;padding:7px 0} .ds-dot{display:inline-block;width:7px;height:7px;background:var(--dot-off)} .ds-dot[data-s=solved]{background:var(--amber)} .ds-dot[data-s=due]{background:transparent;box-shadow:inset 0 0 0 1.5px var(--amber)}"
+    },
+    {
+      "name": "Button",
+      "kind": "button",
+      "refersTo": "button",
+      "description": "Square outlined action; amber on hover.",
+      "html": "<button class=\"ds-btn\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg> export progress</button>",
+      "css": ":host{--bg:#0b0a08;--panel:#12100c;--tint:#1b170f;--line:#26221c;--line-strong:#3a352c;--ink:#e9e3d5;--dim:#948d80;--faint:#837c6f;--off:#5f594e;--dot-off:#3d3830;--amber:#f2a516;--hard:#ea7043;--err:#ff7a59;--ease:cubic-bezier(0.16,1,0.3,1)} .ds-btn{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:none;padding:6px 12px;font:400 13px/1.55 'Geist Mono',ui-monospace,monospace;color:var(--ink);cursor:pointer;transition:border-color 150ms var(--ease),color 150ms var(--ease)} .ds-btn:hover{border-color:var(--amber);color:var(--amber)} .ds-btn:active{background:var(--tint)} .ds-btn:focus-visible{outline:1px solid var(--amber);outline-offset:2px} .ds-btn:disabled{color:var(--off);border-color:var(--line);cursor:not-allowed}"
+    },
+    {
+      "name": "Danger Button",
+      "kind": "button",
+      "refersTo": "button-danger",
+      "description": "Destructive action (reset, erase).",
+      "html": "<button class=\"ds-btn-danger\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg> erase all progress</button>",
+      "css": ":host{--bg:#0b0a08;--panel:#12100c;--tint:#1b170f;--line:#26221c;--line-strong:#3a352c;--ink:#e9e3d5;--dim:#948d80;--faint:#837c6f;--off:#5f594e;--dot-off:#3d3830;--amber:#f2a516;--hard:#ea7043;--err:#ff7a59;--ease:cubic-bezier(0.16,1,0.3,1)} .ds-btn-danger{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line-strong);background:none;padding:6px 12px;font:400 13px/1.55 'Geist Mono',ui-monospace,monospace;color:var(--err);cursor:pointer;transition:border-color 150ms var(--ease)} .ds-btn-danger:hover{border-color:var(--err)} .ds-btn-danger:active{background:var(--tint)} .ds-btn-danger:focus-visible{outline:1px solid var(--amber);outline-offset:2px}"
+    },
+    {
+      "name": "Due Chip",
+      "kind": "chip",
+      "refersTo": "chip-due",
+      "description": "Mark a due revision done; fills amber on hover.",
+      "html": "<button class=\"ds-chip-due\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg> mark revised <span class=\"ds-meta\">1/3</span></button>",
+      "css": ":host{--bg:#0b0a08;--panel:#12100c;--tint:#1b170f;--line:#26221c;--line-strong:#3a352c;--ink:#e9e3d5;--dim:#948d80;--faint:#837c6f;--off:#5f594e;--dot-off:#3d3830;--amber:#f2a516;--hard:#ea7043;--err:#ff7a59;--ease:cubic-bezier(0.16,1,0.3,1)} .ds-chip-due{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--amber);background:none;padding:3px 9px;font:400 13px/1.55 'Geist Mono',ui-monospace,monospace;font-size:12px;color:var(--amber);cursor:pointer;transition:background-color 150ms var(--ease),color 150ms var(--ease)} .ds-chip-due:hover{background:var(--amber);color:var(--bg)} .ds-chip-due:active{background:var(--tint);color:var(--amber)} .ds-chip-due:focus-visible{outline:1px solid var(--amber);outline-offset:2px} .ds-meta{font-size:11px;opacity:.7}"
+    },
+    {
+      "name": "Revisit Offer",
+      "kind": "chip",
+      "refersTo": "chip",
+      "description": "Quiet per-row offer; outline appears on row hover.",
+      "html": "<button class=\"ds-chip\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/></svg> revisit</button>",
+      "css": ":host{--bg:#0b0a08;--panel:#12100c;--tint:#1b170f;--line:#26221c;--line-strong:#3a352c;--ink:#e9e3d5;--dim:#948d80;--faint:#837c6f;--off:#5f594e;--dot-off:#3d3830;--amber:#f2a516;--hard:#ea7043;--err:#ff7a59;--ease:cubic-bezier(0.16,1,0.3,1)} .ds-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid transparent;background:none;padding:3px 9px;font:400 13px/1.55 'Geist Mono',ui-monospace,monospace;font-size:12px;color:var(--faint);cursor:pointer;transition:color 150ms var(--ease),border-color 150ms var(--ease)} .ds-chip:hover{border-color:var(--dim);color:var(--ink)} .ds-chip:active{background:var(--tint)} .ds-chip:focus-visible{outline:1px solid var(--amber);outline-offset:2px;border-color:var(--line-strong)}"
+    },
+    {
+      "name": "Segmented Filter",
+      "kind": "custom",
+      "refersTo": "segmented-on",
+      "description": "Joined square filter buttons; the on segment is tinted amber.",
+      "html": "<div class=\"ds-seg\" role=\"group\"><button aria-pressed=\"true\">all</button><button aria-pressed=\"false\">to do</button><button aria-pressed=\"false\">solved</button><button aria-pressed=\"false\">revise due</button></div>",
+      "css": ":host{--bg:#0b0a08;--panel:#12100c;--tint:#1b170f;--line:#26221c;--line-strong:#3a352c;--ink:#e9e3d5;--dim:#948d80;--faint:#837c6f;--off:#5f594e;--dot-off:#3d3830;--amber:#f2a516;--hard:#ea7043;--err:#ff7a59;--ease:cubic-bezier(0.16,1,0.3,1)} .ds-seg{display:inline-flex;border:1px solid var(--line)} .ds-seg button{background:none;border:0;border-right:1px solid var(--line);padding:5px 11px;font:400 13px/1.55 'Geist Mono',ui-monospace,monospace;font-size:12px;color:var(--dim);cursor:pointer;transition:color 150ms var(--ease),background-color 150ms var(--ease)} .ds-seg button:last-child{border-right:0} .ds-seg button:hover{color:var(--ink)} .ds-seg button:active{background:var(--tint)} .ds-seg button[aria-pressed=true]{background:var(--tint);color:var(--amber)} .ds-seg button:focus-visible{outline:1px solid var(--amber);outline-offset:-2px}"
+    },
+    {
+      "name": "Tick",
+      "kind": "custom",
+      "refersTo": "tick-on",
+      "description": "Mark a problem solved; fills amber.",
+      "html": "<button class=\"ds-tick\" aria-pressed=\"true\" aria-label=\"Mark as not solved\"><svg width=\"12\" height=\"12\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 6 9 17l-5-5\"/></svg></button> <button class=\"ds-tick\" aria-pressed=\"false\" aria-label=\"Mark as solved\"></button>",
+      "css": ":host{--bg:#0b0a08;--panel:#12100c;--tint:#1b170f;--line:#26221c;--line-strong:#3a352c;--ink:#e9e3d5;--dim:#948d80;--faint:#837c6f;--off:#5f594e;--dot-off:#3d3830;--amber:#f2a516;--hard:#ea7043;--err:#ff7a59;--ease:cubic-bezier(0.16,1,0.3,1)} .ds-tick{width:18px;height:18px;display:inline-grid;place-items:center;border:1px solid var(--line-strong);background:none;padding:0;color:var(--bg);cursor:pointer;vertical-align:middle;transition:background-color 150ms var(--ease),border-color 150ms var(--ease)} .ds-tick:hover{border-color:var(--amber)} .ds-tick:active{transform:scale(.88)} .ds-tick:focus-visible{outline:1px solid var(--amber);outline-offset:2px} .ds-tick[aria-pressed=true]{background:var(--amber);border-color:var(--amber)}"
+    },
+    {
+      "name": "Finder Input",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Find or log a problem; amber border on focus, / shortcut hint.",
+      "html": "<label class=\"ds-finder\"><svg width=\"14\" height=\"14\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.75\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"11\" cy=\"11\" r=\"8\"/><path d=\"m21 21-4.3-4.3\"/></svg><input placeholder=\"find or log a problem\" aria-label=\"Find or log a problem\"><kbd>/</kbd></label>",
+      "css": ":host{--bg:#0b0a08;--panel:#12100c;--tint:#1b170f;--line:#26221c;--line-strong:#3a352c;--ink:#e9e3d5;--dim:#948d80;--faint:#837c6f;--off:#5f594e;--dot-off:#3d3830;--amber:#f2a516;--hard:#ea7043;--err:#ff7a59;--ease:cubic-bezier(0.16,1,0.3,1)} .ds-finder{display:flex;align-items:center;gap:8px;width:320px;border:1px solid var(--line-strong);padding:0 10px;color:var(--dim);transition:border-color 150ms var(--ease)} .ds-finder:hover{border-color:var(--dim)} .ds-finder:focus-within{border-color:var(--amber)} .ds-finder input{flex:1;min-width:0;background:none;border:0;outline:0;padding:8px 0;font:400 13px/1.55 'Geist Mono',ui-monospace,monospace;color:var(--ink);caret-color:var(--amber)} .ds-finder input::placeholder{color:var(--dim)} .ds-finder kbd{font:11px/1 'Departure Mono',ui-monospace,monospace;border:1px solid var(--line-strong);padding:2px 5px;color:var(--dim)}"
+    },
+    {
+      "name": "Top Nav",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Lowercase view links; active view amber with a > prompt in its padding, revise carries a due badge.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">map</a><a href=\"#\">problems</a><a href=\"#\">revise <span class=\"ds-badge\">05</span></a><a href=\"#\">log</a></nav>",
+      "css": ":host{--bg:#0b0a08;--panel:#12100c;--tint:#1b170f;--line:#26221c;--line-strong:#3a352c;--ink:#e9e3d5;--dim:#948d80;--faint:#837c6f;--off:#5f594e;--dot-off:#3d3830;--amber:#f2a516;--hard:#ea7043;--err:#ff7a59;--ease:cubic-bezier(0.16,1,0.3,1)} .ds-nav{display:flex;gap:4px} .ds-nav a{position:relative;display:inline-flex;align-items:center;gap:8px;padding:6px 12px;font:400 13px/1.55 'Geist Mono',ui-monospace,monospace;color:var(--dim);text-decoration:none;transition:color 150ms var(--ease)} .ds-nav a:hover{color:var(--ink)} .ds-nav a:active{color:var(--amber)} .ds-nav a:focus-visible{outline:1px solid var(--amber);outline-offset:2px} .ds-nav a[aria-current=page]{color:var(--amber)} .ds-nav a[aria-current=page]::before{content:'>';position:absolute;left:1px} .ds-badge{font:11px/1 'Departure Mono',ui-monospace,monospace;background:var(--amber);color:var(--bg);padding:3px 4px 2px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Lit Field",
+    "overview": "Every problem is one square dot, and solving it switches the dot on. Standing in a sheet is read from the light in the field, not from a percentage or a progress bar: a step that is done glows as a solid amber row, and a step with gaps shows them as dark holes. The rest of the interface exists to get the user to that field, let them light one more dot, and get out of the way.\n\nThe mood is quiet, terse and nocturnal. It is used late, between problems, with LeetCode or Codeforces open in the next window, so the ground is a warm near-black and nothing moves unless the user just did something. Copy is lowercase and clipped like terminal rows; labels say what a control does and stop. One amber lamp carries every meaning that matters (solved, selected, act here), and everything else stays in bone and ash so that the lamp keeps its meaning.\n\nIt rejects the category default of a grid of rounded cards with progress bars and percentage rings, the endless accordion of steps, and the bright SaaS dashboard. It also rejects terminal costume for its own sake: monospace is here because the content is data (counts, numbers, problem rows), not to look technical.",
+    "keyCharacteristics": [
+      "A field of 7px square dots, one per problem, one row per step, as the signature surface.",
+      "A single accent: Verdict Amber means solved, selected or \"act here\", and nothing else.",
+      "A pixel display face for counts and headings, and a quiet mono for data rows.",
+      "Zero radius, 1px hairlines, and depth from tone rather than shadow.",
+      "Lowercase, terse labels; numbers use tabular figures and are zero-padded where they count."
+    ],
+    "rules": [
+      {
+        "name": "The One Lamp Rule",
+        "body": "Amber means solved, selected or \"act here\". If something is amber, it must be one of those three; decorative amber is forbidden, so that a glance at the field reads true.",
+        "section": "colors"
+      },
+      {
+        "name": "The Rust Is Difficulty Rule",
+        "body": "Hard Rust marks hard problems only. Errors use Error Flare, and medium uses amber.",
+        "section": "colors"
+      },
+      {
+        "name": "The Pixel For Counts Rule",
+        "body": "Departure Mono sets counts, headings and labels; rows of problems are always Geist Mono. Never set a paragraph in the pixel face.",
+        "section": "typography"
+      },
+      {
+        "name": "The Tabular Rule",
+        "body": "Any number that changes or sits in a column uses tabular figures, and counts that sit side by side are zero-padded to the same width (05, 18).",
+        "section": "typography"
+      },
+      {
+        "name": "The Flat Page Rule",
+        "body": "Anything that sits in the page is flat; only things that float over it lift. A card with a shadow inside the page is wrong.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep Verdict Amber (#f2a516) for solved, selected and \"act here\" only.",
+      "**Do** use square corners everywhere (0 radius) and 1px hairlines (#26221c, #3a352c) for structure.",
+      "**Do** set counts and headings in Departure Mono and data rows in Geist Mono 13px, with tabular figures on every number in a column.",
+      "**Do** write labels lowercase and terse; the only uppercase is the 11px tracked Label style.",
+      "**Do** keep readable text at Bone Faint (#837c6f) or brighter, and use Ash Off (#5f594e) only for disabled controls.",
+      "**Do** show standing as lit dots in the field; a new view that summarizes progress should use dots, not a bar.",
+      "**Do** give floating panels the one popover shadow (`0 16px 40px rgb(0 0 0 / 0.55)`) and keep everything in the page flat."
+    ],
+    "donts": [
+      "**Don't** build a grid of rounded cards with progress bars, percentage rings or sparklines; that is the category default this product rejects.",
+      "**Don't** add a second accent color, gradient text or decorative amber.",
+      "**Don't** use Hard Rust (#ea7043) for anything except hard difficulty.",
+      "**Don't** round corners or put a colored bar down one side of a box.",
+      "**Don't** use emoji or unicode glyphs as icons; icons are Lucide at 12 to 14px with a 1.75 stroke.",
+      "**Don't** animate for decoration; motion happens only when the user changes something (a dot lighting up, a chevron turning, a loader filling)."
+    ]
+  }
+}
