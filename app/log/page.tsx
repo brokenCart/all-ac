@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { Download, Upload, X } from "lucide-react";
+import { Download, RotateCcw, Upload, X } from "lucide-react";
 import { PROBLEMS_BY_KEY, levelLabel, levelTone } from "@/lib/sheet";
 import { ResetProgress } from "@/components/ResetProgress";
 import { exportState, importState, removeExtra, useHydrated, useStore, type LogEvent } from "@/lib/store";
@@ -35,6 +35,7 @@ export default function LogPage() {
   const hydrated = useHydrated();
   const fileRef = useRef<HTMLInputElement>(null);
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
+  const [resetting, setResetting] = useState(false);
 
   const days = new Map<string, LogEvent[]>();
   for (const ev of s.log) {
@@ -70,6 +71,17 @@ export default function LogPage() {
           <button type="button" className="btn" onClick={() => fileRef.current?.click()}>
             <Upload size={13} strokeWidth={1.75} aria-hidden /> import
           </button>
+          <button
+            type="button"
+            className="btn btn-danger"
+            aria-expanded={resetting}
+            onClick={() => {
+              setMsg(null);
+              setResetting((r) => !r);
+            }}
+          >
+            <RotateCcw size={13} strokeWidth={1.75} aria-hidden /> reset
+          </button>
           <input
             ref={fileRef}
             type="file"
@@ -82,6 +94,9 @@ export default function LogPage() {
             }}
           />
         </div>
+        {resetting && (
+          <ResetProgress onDone={(text) => setMsg({ ok: true, text })} onClose={() => setResetting(false)} />
+        )}
         {msg && (
           <p className={msg.ok ? "note" : "note note-err"} role={msg.ok ? "status" : "alert"}>
             {msg.text}
@@ -165,7 +180,6 @@ export default function LogPage() {
               ))}
             </ul>
           )}
-          <ResetProgress onDone={(text) => setMsg({ ok: true, text })} />
         </aside>
       </div>
     </div>

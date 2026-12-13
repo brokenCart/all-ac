@@ -8,8 +8,8 @@ import { accountsEnabled, useAccount } from "@/lib/sync";
 
 type Scope = "sheet" | "all";
 
-/** Two-step reset: pick what to clear, read what it will do, then confirm. */
-export function ResetProgress({ onDone }: { onDone: (text: string) => void }) {
+/** Two-step reset, opened from the log page header: pick what to clear, read what it will do, then confirm. */
+export function ResetProgress({ onDone, onClose }: { onDone: (text: string) => void; onClose: () => void }) {
   const s = useStore();
   const sheet = useActiveSheet();
   const acc = useAccount();
@@ -30,11 +30,12 @@ export function ResetProgress({ onDone }: { onDone: (text: string) => void }) {
       onDone("All progress reset.");
     }
     setAsking(null);
+    onClose();
   }
 
   return (
     <section className="reset" aria-labelledby="reset-h">
-      <h2 id="reset-h" className="section-h">
+      <h2 id="reset-h" className="label">
         reset progress
       </h2>
       {asking ? (
@@ -55,7 +56,7 @@ export function ResetProgress({ onDone }: { onDone: (text: string) => void }) {
           </p>
           <div className="reset-actions">
             <button type="button" className="btn" autoFocus onClick={() => setAsking(null)}>
-              cancel
+              back
             </button>
             <button type="button" className="btn btn-danger" onClick={confirm}>
               {asking === "sheet" ? `yes, reset ${sheet.short}` : "yes, erase everything"}
@@ -69,6 +70,9 @@ export function ResetProgress({ onDone }: { onDone: (text: string) => void }) {
           </button>
           <button type="button" className="btn btn-danger" disabled={nothing} onClick={() => setAsking("all")}>
             reset everything
+          </button>
+          <button type="button" className="btn" onClick={onClose}>
+            cancel
           </button>
         </div>
       )}
