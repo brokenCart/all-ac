@@ -21,7 +21,8 @@ export default function RevisePage() {
       <header className="page-head">
         <h1 className="page-title">revise</h1>
         <p className="detail-meta">
-          Problems you mark for revisit come back after {REVISIT_DAYS.join(", ")} days.
+          Problems you mark for revisit come back after {REVISIT_DAYS.join(", ")} days. &ldquo;got it&rdquo; moves one
+          on to the next, longer gap; &ldquo;again&rdquo; starts it over at {REVISIT_DAYS[0]} days.
         </p>
       </header>
       <section className="revise-block" aria-labelledby="due-h">
@@ -29,7 +30,7 @@ export default function RevisePage() {
           due now <span className="amber tnum">{String(due.length).padStart(2, "0")}</span>
         </h2>
         <ProblemTable
-          groups={[{ title: "due", problems: due }]}
+          groups={[{ title: "", problems: due }]}
           s={s}
           showStep
           emptyText={
@@ -44,7 +45,7 @@ export default function RevisePage() {
           coming up <span className="dim tnum">{String(later.length).padStart(2, "0")}</span>
         </h2>
         <ProblemTable
-          groups={[{ title: "scheduled", problems: later }]}
+          groups={[{ title: "", problems: later }]}
           s={s}
           showStep
           emptyText="Nothing scheduled after today."

@@ -24,6 +24,7 @@ const VERB: Record<LogEvent["kind"], string> = {
   solved: "solved",
   unsolved: "unticked",
   revised: "revised",
+  forgot: "revise again",
   "revisit-on": "queued revisit",
   "revisit-off": "cancelled revisit",
   extra: "solved",

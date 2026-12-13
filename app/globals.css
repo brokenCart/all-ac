@@ -788,7 +788,7 @@ main {
   white-space: nowrap;
 }
 .c-rev {
-  width: 170px;
+  width: 190px;
   white-space: nowrap;
 }
 .pname {
@@ -879,21 +879,74 @@ a.pname:hover {
   border-color: transparent;
   padding-left: 0;
 }
-/* the "revisit" offer repeats on every solved row; its border shows only on the row you're on */
+/* the "revisit" offer would repeat on every solved row: with a mouse it shows only on the row you're on */
 @media (hover: hover) {
   .chip-offer {
     border-color: transparent;
-    color: var(--faint);
+    color: var(--dim);
+    opacity: 0;
+    transition: opacity 150ms var(--ease), color 150ms var(--ease), border-color 150ms var(--ease);
   }
   tr:hover .chip-offer,
-  .chip-offer:focus-visible {
+  tr:focus-within .chip-offer {
+    opacity: 1;
     border-color: var(--line-strong);
-    color: var(--dim);
   }
   tr:hover .chip-offer:hover {
     border-color: var(--dim);
     color: var(--ink);
   }
+}
+.chip-quiet .picker-chev {
+  color: var(--faint);
+}
+.chip-quiet[aria-expanded="true"] .picker-chev {
+  transform: rotate(180deg);
+}
+.rev-due {
+  display: inline-flex;
+  gap: 6px;
+}
+.chip-again:hover {
+  border-color: var(--ink);
+}
+.rev-menu {
+  position: relative;
+  display: inline-block;
+}
+.rev-pop {
+  position: absolute;
+  top: calc(100% + 4px);
+  right: 0;
+  z-index: 15;
+  display: grid;
+  min-width: 200px;
+  background: var(--panel);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.55);
+}
+.rev-pop-head {
+  padding: 8px 12px;
+  font-size: 11px;
+  color: var(--dim);
+  border-bottom: 1px solid var(--line);
+}
+.rev-pop-act {
+  padding: 8px 12px;
+  min-height: 36px;
+  text-align: left;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  cursor: pointer;
+}
+.rev-pop-act:hover,
+.rev-pop-act:focus-visible {
+  background: var(--tint);
+  outline-offset: -1px;
+}
+.rev-pop-cancel {
+  color: var(--err);
 }
 .chip-meta {
   color: var(--faint);
@@ -1018,6 +1071,7 @@ a.pname:hover {
   border-bottom: 1px solid var(--line);
 }
 .log-row[data-kind="unsolved"],
+.log-row[data-kind="forgot"],
 .log-row[data-kind="revisit-off"] {
   color: var(--dim);
 }

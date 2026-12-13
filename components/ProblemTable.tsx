@@ -1,45 +1,148 @@
 "use client";
 
-import { Archive, BookOpen, Check, ExternalLink, Play, RotateCcw } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Archive, BookOpen, Check, ChevronDown, ExternalLink, Play, RotateCcw } from "lucide-react";
 import { ENTRIES_BY_KEY, articleBackup, articleHref, getSheet, levelLabel, levelTone, type Problem } from "@/lib/sheet";
-import { cancelRevisit, daysUntil, isDue, markRevised, REVISIT_DAYS, startRevisit, toggleSolved, type State } from "@/lib/store";
+import {
+  cancelRevisit,
+  daysUntil,
+  isDue,
+  markForgot,
+  markRevised,
+  REVISIT_DAYS,
+  reviseNow,
+  startRevisit,
+  toggleSolved,
+  type State,
+} from "@/lib/store";
 
 export interface Group {
   title: string;
   problems: Problem[];
 }
 
+const stageText = (stage: number) => `revisit ${stage + 1} of ${REVISIT_DAYS.length}`;
+
 function RevisitCell({ p, s, now }: { p: Problem; s: State; now: number }) {
   const e = s.solved[p.key];
   if (!e) return <span className="faint" aria-label="not solved yet">—</span>;
   if (!e.revisit) {
     return (
-      <button type="button" className="chip chip-offer" onClick={() => startRevisit(p.key)} title="Revisit in 3, 7 and 21 days">
+      <button
+        type="button"
+        className="chip chip-offer"
+        onClick={() => startRevisit(p.key)}
+        aria-label={`Revisit ${p.name} in ${REVISIT_DAYS.join(", ")} days`}
+        title={`Revisit in ${REVISIT_DAYS.join(", ")} days`}
+      >
         <RotateCcw size={12} strokeWidth={1.75} aria-hidden />
         revisit
       </button>
     );
   }
-  const stage = `${e.revisit.stage + 1}/${REVISIT_DAYS.length}`;
+  const stage = e.revisit.stage;
   if (isDue(e, now)) {
+    // Two outcomes: it stuck (go on to the next, longer interval) or it didn't (start again from 3 days).
     return (
-      <button type="button" className="chip chip-due" onClick={() => markRevised(p.key)}>
-        <Check size={12} strokeWidth={2} aria-hidden />
-        mark revised <span className="chip-meta">{stage}</span>
-      </button>
+      <span className="rev-due" role="group" aria-label={`${stageText(stage)} for ${p.name} is due`}>
+        <button
+          type="button"
+          className="chip chip-due"
+          onClick={() => markRevised(p.key)}
+          title={
+            stage + 1 < REVISIT_DAYS.length
+              ? `Remembered it: next revisit in ${REVISIT_DAYS[stage + 1]} days`
+              : "Remembered it: this was the last revisit"
+          }
+        >
+          <Check size={12} strokeWidth={2} aria-hidden />
+          got it <span className="chip-meta">{stage + 1}/{REVISIT_DAYS.length}</span>
+        </button>
+        <button
+          type="button"
+          className="chip chip-again"
+          onClick={() => markForgot(p.key)}
+          title={`Didn't stick: back in ${REVISIT_DAYS[0]} days`}
+        >
+          again
+        </button>
+      </span>
     );
   }
-  const days = daysUntil(e.revisit.due, now);
+  return <ScheduledRevisit p={p} stage={stage} days={daysUntil(e.revisit.due, now)} />;
+}
+
+/** A queued revisit reads as a label; its menu holds "revise now" and "cancel", so a stray click changes nothing. */
+function ScheduledRevisit({ p, stage, days }: { p: Problem; stage: number; days: number }) {
+  const [open, setOpen] = useState(false);
+  const wrapRef = useRef<HTMLSpanElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+  const menuId = useId();
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (ev: PointerEvent) => {
+      if (!wrapRef.current?.contains(ev.target as Node)) setOpen(false);
+    };
+    const onKey = (ev: KeyboardEvent) => {
+      if (ev.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const when = `in ${days} ${days === 1 ? "day" : "days"}`;
   return (
-    <button
-      type="button"
-      className="chip chip-quiet"
-      onClick={() => cancelRevisit(p.key)}
-      aria-label={`Revisit ${stage} due in ${days} ${days === 1 ? "day" : "days"}. Click to cancel.`}
-      title="Click to cancel this revisit"
-    >
-      in {days}d <span className="chip-meta">{stage}</span>
-    </button>
+    <span className="rev-menu" ref={wrapRef}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className="chip chip-quiet"
+        aria-haspopup="true"
+        aria-expanded={open}
+        aria-controls={open ? menuId : undefined}
+        aria-label={`${stageText(stage)} for ${p.name}, due ${when}. Options`}
+        onClick={() => setOpen((o) => !o)}
+      >
+        in {days}d <span className="chip-meta">{stage + 1}/{REVISIT_DAYS.length}</span>
+        <ChevronDown size={12} strokeWidth={1.75} aria-hidden className="picker-chev" />
+      </button>
+      {open && (
+        <span className="rev-pop" id={menuId} role="group" aria-label={`${stageText(stage)}, due ${when}`}>
+          <span className="rev-pop-head">
+            {stageText(stage)} · due {when}
+          </span>
+          <button
+            type="button"
+            className="rev-pop-act"
+            autoFocus
+            onClick={() => {
+              reviseNow(p.key);
+              setOpen(false);
+            }}
+          >
+            revise now
+          </button>
+          <button
+            type="button"
+            className="rev-pop-act rev-pop-cancel"
+            onClick={() => {
+              cancelRevisit(p.key);
+              setOpen(false);
+            }}
+          >
+            cancel this revisit
+          </button>
+        </span>
+      )}
+    </span>
   );
 }
 

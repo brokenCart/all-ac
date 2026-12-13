@@ -27,7 +27,7 @@ export interface Extra {
   solvedAt: number;
 }
 
-export type LogKind = "solved" | "unsolved" | "revised" | "revisit-on" | "revisit-off" | "extra";
+export type LogKind = "solved" | "unsolved" | "revised" | "forgot" | "revisit-on" | "revisit-off" | "extra";
 export interface LogEvent {
   t: number;
   kind: LogKind;
@@ -284,6 +284,15 @@ export function cancelRevisit(key: string) {
   });
 }
 
+/** Bring a scheduled revisit forward to now. */
+export function reviseNow(key: string) {
+  load();
+  const s = state;
+  const entry = s.solved[key];
+  if (!entry?.revisit) return;
+  set({ ...s, solved: { ...s.solved, [key]: { ...entry, revisit: { ...entry.revisit, due: Date.now() } } } });
+}
+
 /** Record a revisit that stuck: advance to the next interval, or retire the problem after the last one. */
 export function markRevised(key: string) {
   load();
@@ -302,6 +311,20 @@ export function markRevised(key: string) {
       : `revised ${nameOf(key)} · done with it`,
     { ...s, solved: { ...s.solved, [key]: next }, log: withLog(s, "revised", key) },
   );
+}
+
+/** Record a revisit that didn't stick: start the intervals again from the first. */
+export function markForgot(key: string) {
+  load();
+  const s = state;
+  const entry = s.solved[key];
+  if (!entry?.revisit) return;
+  const revisit = { stage: 0, due: Date.now() + REVISIT_DAYS[0] * DAY };
+  setUndoable(`${nameOf(key)} back in ${REVISIT_DAYS[0]} days`, {
+    ...s,
+    solved: { ...s.solved, [key]: { ...entry, revisedCount: (entry.revisedCount ?? 0) + 1, revisit } },
+    log: withLog(s, "forgot", key),
+  });
 }
 
 /** First visit: no sheet picked yet and nothing recorded, so ask which sheet to open. */
