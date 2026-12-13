@@ -26,9 +26,9 @@ export function TopBar() {
 
   return (
     <header className="topbar">
-      <Link href="/" className="brand" aria-label="all ac, home">
+      <Link href="/" className="brand" aria-label="all-AC, home">
         <LogoMark className="brand-mark" />
-        all ac
+        all-AC
       </Link>
       <nav className="topnav" aria-label="Views">
         {NAV.map((n) => {

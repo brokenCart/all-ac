@@ -283,7 +283,7 @@ export function importState(json: string): { ok: true } | { ok: false; error: st
   try {
     const parsed = JSON.parse(json) as State;
     if (!parsed || parsed.v !== 1 || !parsed.solved || typeof parsed.solved !== "object" || Array.isArray(parsed.solved)) {
-      return { ok: false, error: "That file isn't an all ac export (missing version or solved list)." };
+      return { ok: false, error: "That file isn't an all-AC export (missing version or solved list)." };
     }
     set(normalizeState(parsed));
     return { ok: true };

@@ -1,4 +1,4 @@
-# all ac
+# all-AC
 
 Track the DSA problems you've solved across sheets and platforms. Tick a problem once and it counts in
 every sheet that lists it.

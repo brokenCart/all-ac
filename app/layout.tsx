@@ -7,9 +7,9 @@ import { FirstRunGate } from "@/components/FirstSheet";
 import { STORAGE_KEY } from "@/lib/storageKey";
 
 export const metadata: Metadata = {
-  title: { default: "all ac", template: "%s · all ac" },
+  title: { default: "all-AC", template: "%s · all-AC" },
   description: "Every DSA problem you've solved, across every sheet and platform. Tick once, it counts everywhere.",
-  applicationName: "all ac",
+  applicationName: "all-AC",
 };
 
 export const viewport: Viewport = {

@@ -1,4 +1,4 @@
--- all ac: one row of progress per signed-in user.
+-- all-AC: one row of progress per signed-in user.
 -- Run once in the Supabase dashboard: SQL Editor -> New query -> paste -> Run.
 
 create table if not exists public.progress (

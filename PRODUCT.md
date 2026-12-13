@@ -46,7 +46,7 @@ Problems are the unit, sheets are views. One problem that appears in several she
 ## Brand Commitments
 
 - Binding visual reference supplied by the user: a dark terminal-style mood board (black ground, warm off-white pixel/monospace type, single amber accent, terse lowercase terminal rows, dotted particle field). Attachment: `/home/yatharth/.t3/userdata/attachments/c2192df2-16c5-4007-8e5e-99bde4885360-9b25db62-9761-4388-9f0c-e363d03429df.png`.
-- Name: **all ac** (user-chosen, 2026-12-13), always lowercase, set in the pixel face. "AC" is the judge verdict for a fully accepted solution: the name is the goal state.
+- Name: **all-AC** (user-chosen 2026-12-13, restyled from "all ac" the same day): lowercase "all", hyphen, capital "AC", set in the pixel face. "AC" is the judge verdict for a fully accepted solution: the name is the goal state.
 - Mark: a 3×3 field of the map's square dots, eight lit amber and the last one unlit (`components/LogoMark`, `app/icon.svg`). It sits left of the wordmark; it is not used alone except as the favicon.
 
 ## Evidence on Hand
