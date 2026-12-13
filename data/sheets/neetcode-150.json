@@ -1,0 +1,1555 @@
+{
+ "sheet": "NeetCode 150",
+ "source": "https://raw.githubusercontent.com/neetcode-gh/leetcode/main/.problemSiteData.json",
+ "total": 150,
+ "steps": [
+  {
+   "n": 1,
+   "title": "Arrays & Hashing",
+   "sections": [
+    {
+     "title": "Arrays & Hashing",
+     "problems": [
+      {
+       "n": 1,
+       "name": "Contains Duplicate",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/contains-duplicate/",
+       "video": "https://www.youtube.com/watch?v=3OamzN90kPg",
+       "article": "https://neetcode.io/solutions/contains-duplicate",
+       "blind75": true
+      },
+      {
+       "n": 2,
+       "name": "Valid Anagram",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/valid-anagram/",
+       "video": "https://www.youtube.com/watch?v=9UtInBqnCgA",
+       "article": "https://neetcode.io/solutions/valid-anagram",
+       "blind75": true
+      },
+      {
+       "n": 3,
+       "name": "Two Sum",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/two-sum/",
+       "video": "https://www.youtube.com/watch?v=KLlXCFG5TnA",
+       "article": "https://neetcode.io/solutions/two-sum",
+       "blind75": true
+      },
+      {
+       "n": 4,
+       "name": "Group Anagrams",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/group-anagrams/",
+       "video": "https://www.youtube.com/watch?v=vzdNOK2oB2E",
+       "article": "https://neetcode.io/solutions/group-anagrams",
+       "blind75": true
+      },
+      {
+       "n": 5,
+       "name": "Top K Frequent Elements",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/top-k-frequent-elements/",
+       "video": "https://www.youtube.com/watch?v=YPTqKIgVk-k",
+       "article": "https://neetcode.io/solutions/top-k-frequent-elements",
+       "blind75": true
+      },
+      {
+       "n": 6,
+       "name": "Product of Array Except Self",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/product-of-array-except-self/",
+       "video": "https://www.youtube.com/watch?v=bNvIQI2wAjk",
+       "article": "https://neetcode.io/solutions/product-of-array-except-self",
+       "blind75": true
+      },
+      {
+       "n": 7,
+       "name": "Valid Sudoku",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/valid-sudoku/",
+       "video": "https://www.youtube.com/watch?v=TjFXEUCMqI8",
+       "article": "https://neetcode.io/solutions/valid-sudoku",
+       "blind75": false
+      },
+      {
+       "n": 8,
+       "name": "Encode and Decode Strings",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/encode-and-decode-strings/",
+       "video": "https://www.youtube.com/watch?v=B1k_sxOSgv8",
+       "article": "https://neetcode.io/solutions/encode-and-decode-strings",
+       "blind75": true
+      },
+      {
+       "n": 9,
+       "name": "Longest Consecutive Sequence",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/longest-consecutive-sequence/",
+       "video": "https://www.youtube.com/watch?v=P6RZZMu_maU",
+       "article": "https://neetcode.io/solutions/longest-consecutive-sequence",
+       "blind75": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Two Pointers",
+   "sections": [
+    {
+     "title": "Two Pointers",
+     "problems": [
+      {
+       "n": 10,
+       "name": "Valid Palindrome",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/valid-palindrome/",
+       "video": "https://www.youtube.com/watch?v=jJXJ16kPFWg",
+       "article": "https://neetcode.io/solutions/valid-palindrome",
+       "blind75": true
+      },
+      {
+       "n": 11,
+       "name": "Two Sum II Input Array Is Sorted",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/two-sum-ii-input-array-is-sorted/",
+       "video": "https://www.youtube.com/watch?v=cQ1Oz4ckceM",
+       "article": "https://neetcode.io/solutions/two-sum-ii-input-array-is-sorted",
+       "blind75": false
+      },
+      {
+       "n": 12,
+       "name": "3Sum",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/3sum/",
+       "video": "https://www.youtube.com/watch?v=jzZsG8n2R9A",
+       "article": "https://neetcode.io/solutions/3sum",
+       "blind75": true
+      },
+      {
+       "n": 13,
+       "name": "Container With Most Water",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/container-with-most-water/",
+       "video": "https://www.youtube.com/watch?v=UuiTKBwPgAo",
+       "article": "https://neetcode.io/solutions/container-with-most-water",
+       "blind75": true
+      },
+      {
+       "n": 14,
+       "name": "Trapping Rain Water",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/trapping-rain-water/",
+       "video": "https://www.youtube.com/watch?v=ZI2z5pq0TqA",
+       "article": "https://neetcode.io/solutions/trapping-rain-water",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Sliding Window",
+   "sections": [
+    {
+     "title": "Sliding Window",
+     "problems": [
+      {
+       "n": 15,
+       "name": "Best Time to Buy and Sell Stock",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+       "video": "https://www.youtube.com/watch?v=1pkOgXD63yU",
+       "article": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock",
+       "blind75": true
+      },
+      {
+       "n": 16,
+       "name": "Longest Substring Without Repeating Characters",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/longest-substring-without-repeating-characters/",
+       "video": "https://www.youtube.com/watch?v=wiGpQwVHdE0",
+       "article": "https://neetcode.io/solutions/longest-substring-without-repeating-characters",
+       "blind75": true
+      },
+      {
+       "n": 17,
+       "name": "Longest Repeating Character Replacement",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/longest-repeating-character-replacement/",
+       "video": "https://www.youtube.com/watch?v=gqXU1UyA8pk",
+       "article": "https://neetcode.io/solutions/longest-repeating-character-replacement",
+       "blind75": true
+      },
+      {
+       "n": 18,
+       "name": "Permutation in String",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/permutation-in-string/",
+       "video": "https://www.youtube.com/watch?v=UbyhOgBN834",
+       "article": "https://neetcode.io/solutions/permutation-in-string",
+       "blind75": false
+      },
+      {
+       "n": 19,
+       "name": "Minimum Window Substring",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/minimum-window-substring/",
+       "video": "https://www.youtube.com/watch?v=jSto0O4AJbM",
+       "article": "https://neetcode.io/solutions/minimum-window-substring",
+       "blind75": true
+      },
+      {
+       "n": 20,
+       "name": "Sliding Window Maximum",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/sliding-window-maximum/",
+       "video": "https://www.youtube.com/watch?v=DfljaUwZsOk",
+       "article": "https://neetcode.io/solutions/sliding-window-maximum",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Stack",
+   "sections": [
+    {
+     "title": "Stack",
+     "problems": [
+      {
+       "n": 21,
+       "name": "Valid Parentheses",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/valid-parentheses/",
+       "video": "https://www.youtube.com/watch?v=WTzjTskDFMg",
+       "article": "https://neetcode.io/solutions/valid-parentheses",
+       "blind75": true
+      },
+      {
+       "n": 22,
+       "name": "Min Stack",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/min-stack/",
+       "video": "https://www.youtube.com/watch?v=qkLl7nAwDPo",
+       "article": "https://neetcode.io/solutions/min-stack",
+       "blind75": false
+      },
+      {
+       "n": 23,
+       "name": "Evaluate Reverse Polish Notation",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+       "video": "https://www.youtube.com/watch?v=iu0082c4HDE",
+       "article": "https://neetcode.io/solutions/evaluate-reverse-polish-notation",
+       "blind75": false
+      },
+      {
+       "n": 24,
+       "name": "Generate Parentheses",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/generate-parentheses/",
+       "video": "https://www.youtube.com/watch?v=s9fokUqJ76A",
+       "article": "https://neetcode.io/solutions/generate-parentheses",
+       "blind75": false
+      },
+      {
+       "n": 25,
+       "name": "Daily Temperatures",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/daily-temperatures/",
+       "video": "https://www.youtube.com/watch?v=cTBiBSnjO3c",
+       "article": "https://neetcode.io/solutions/daily-temperatures",
+       "blind75": false
+      },
+      {
+       "n": 26,
+       "name": "Car Fleet",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/car-fleet/",
+       "video": "https://www.youtube.com/watch?v=Pr6T-3yB9RM",
+       "article": "https://neetcode.io/solutions/car-fleet",
+       "blind75": false
+      },
+      {
+       "n": 27,
+       "name": "Largest Rectangle in Histogram",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+       "video": "https://www.youtube.com/watch?v=zx5Sw9130L0",
+       "article": "https://neetcode.io/solutions/largest-rectangle-in-histogram",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Binary Search",
+   "sections": [
+    {
+     "title": "Binary Search",
+     "problems": [
+      {
+       "n": 28,
+       "name": "Binary Search",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/binary-search/",
+       "video": "https://www.youtube.com/watch?v=s4DPM8ct1pI",
+       "article": "https://neetcode.io/solutions/binary-search",
+       "blind75": false
+      },
+      {
+       "n": 29,
+       "name": "Search a 2D Matrix",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/search-a-2d-matrix/",
+       "video": "https://www.youtube.com/watch?v=Ber2pi2C0j0",
+       "article": "https://neetcode.io/solutions/search-a-2d-matrix",
+       "blind75": false
+      },
+      {
+       "n": 30,
+       "name": "Koko Eating Bananas",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/koko-eating-bananas/",
+       "video": "https://www.youtube.com/watch?v=U2SozAs9RzA",
+       "article": "https://neetcode.io/solutions/koko-eating-bananas",
+       "blind75": false
+      },
+      {
+       "n": 31,
+       "name": "Find Minimum in Rotated Sorted Array",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+       "video": "https://www.youtube.com/watch?v=nIVW4P8b1VA",
+       "article": "https://neetcode.io/solutions/find-minimum-in-rotated-sorted-array",
+       "blind75": true
+      },
+      {
+       "n": 32,
+       "name": "Search in Rotated Sorted Array",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+       "video": "https://www.youtube.com/watch?v=U8XENwh8Oy8",
+       "article": "https://neetcode.io/solutions/search-in-rotated-sorted-array",
+       "blind75": true
+      },
+      {
+       "n": 33,
+       "name": "Time Based Key Value Store",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/time-based-key-value-store/",
+       "video": "https://www.youtube.com/watch?v=fu2cD_6E8Hw",
+       "article": "https://neetcode.io/solutions/time-based-key-value-store",
+       "blind75": false
+      },
+      {
+       "n": 34,
+       "name": "Median of Two Sorted Arrays",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+       "video": "https://www.youtube.com/watch?v=q6IEA26hvXc",
+       "article": "https://neetcode.io/solutions/median-of-two-sorted-arrays",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Linked List",
+   "sections": [
+    {
+     "title": "Linked List",
+     "problems": [
+      {
+       "n": 35,
+       "name": "Reverse Linked List",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/reverse-linked-list/",
+       "video": "https://www.youtube.com/watch?v=G0_I-ZF0S38",
+       "article": "https://neetcode.io/solutions/reverse-linked-list",
+       "blind75": true
+      },
+      {
+       "n": 36,
+       "name": "Merge Two Sorted Lists",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/merge-two-sorted-lists/",
+       "video": "https://www.youtube.com/watch?v=XIdigk956u0",
+       "article": "https://neetcode.io/solutions/merge-two-sorted-lists",
+       "blind75": true
+      },
+      {
+       "n": 37,
+       "name": "Reorder List",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/reorder-list/",
+       "video": "https://www.youtube.com/watch?v=S5bfdUTrKLM",
+       "article": "https://neetcode.io/solutions/reorder-list",
+       "blind75": true
+      },
+      {
+       "n": 38,
+       "name": "Remove Nth Node From End of List",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/remove-nth-node-from-end-of-list/",
+       "video": "https://www.youtube.com/watch?v=XVuQxVej6y8",
+       "article": "https://neetcode.io/solutions/remove-nth-node-from-end-of-list",
+       "blind75": true
+      },
+      {
+       "n": 39,
+       "name": "Copy List With Random Pointer",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+       "video": "https://www.youtube.com/watch?v=5Y2EiZST97Y",
+       "article": "https://neetcode.io/solutions/copy-list-with-random-pointer",
+       "blind75": false
+      },
+      {
+       "n": 40,
+       "name": "Add Two Numbers",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/add-two-numbers/",
+       "video": "https://www.youtube.com/watch?v=wgFPrzTjm7s",
+       "article": "https://neetcode.io/solutions/add-two-numbers",
+       "blind75": false
+      },
+      {
+       "n": 41,
+       "name": "Linked List Cycle",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/linked-list-cycle/",
+       "video": "https://www.youtube.com/watch?v=gBTe7lFR3vc",
+       "article": "https://neetcode.io/solutions/linked-list-cycle",
+       "blind75": true
+      },
+      {
+       "n": 42,
+       "name": "Find the Duplicate Number",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/find-the-duplicate-number/",
+       "video": "https://www.youtube.com/watch?v=wjYnzkAhcNk",
+       "article": "https://neetcode.io/solutions/find-the-duplicate-number",
+       "blind75": false
+      },
+      {
+       "n": 43,
+       "name": "LRU Cache",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/lru-cache/",
+       "video": "https://www.youtube.com/watch?v=7ABFKPK2hD4",
+       "article": "https://neetcode.io/solutions/lru-cache",
+       "blind75": false
+      },
+      {
+       "n": 44,
+       "name": "Merge K Sorted Lists",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/merge-k-sorted-lists/",
+       "video": "https://www.youtube.com/watch?v=q5a5OiGbT6Q",
+       "article": "https://neetcode.io/solutions/merge-k-sorted-lists",
+       "blind75": true
+      },
+      {
+       "n": 45,
+       "name": "Reverse Nodes in K Group",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/reverse-nodes-in-k-group/",
+       "video": "https://www.youtube.com/watch?v=1UOPsfP85V4",
+       "article": "https://neetcode.io/solutions/reverse-nodes-in-k-group",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Trees",
+   "sections": [
+    {
+     "title": "Trees",
+     "problems": [
+      {
+       "n": 46,
+       "name": "Invert Binary Tree",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/invert-binary-tree/",
+       "video": "https://www.youtube.com/watch?v=OnSn2XEQ4MY",
+       "article": "https://neetcode.io/solutions/invert-binary-tree",
+       "blind75": true
+      },
+      {
+       "n": 47,
+       "name": "Maximum Depth of Binary Tree",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+       "video": "https://www.youtube.com/watch?v=hTM3phVI6YQ",
+       "article": "https://neetcode.io/solutions/maximum-depth-of-binary-tree",
+       "blind75": true
+      },
+      {
+       "n": 48,
+       "name": "Diameter of Binary Tree",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/diameter-of-binary-tree/",
+       "video": "https://www.youtube.com/watch?v=bkxqA8Rfv04",
+       "article": "https://neetcode.io/solutions/diameter-of-binary-tree",
+       "blind75": false
+      },
+      {
+       "n": 49,
+       "name": "Balanced Binary Tree",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/balanced-binary-tree/",
+       "video": "https://www.youtube.com/watch?v=QfJsau0ItOY",
+       "article": "https://neetcode.io/solutions/balanced-binary-tree",
+       "blind75": false
+      },
+      {
+       "n": 50,
+       "name": "Same Tree",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/same-tree/",
+       "video": "https://www.youtube.com/watch?v=vRbbcKXCxOw",
+       "article": "https://neetcode.io/solutions/same-tree",
+       "blind75": true
+      },
+      {
+       "n": 51,
+       "name": "Subtree of Another Tree",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/subtree-of-another-tree/",
+       "video": "https://www.youtube.com/watch?v=E36O5SWp-LE",
+       "article": "https://neetcode.io/solutions/subtree-of-another-tree",
+       "blind75": true
+      },
+      {
+       "n": 52,
+       "name": "Lowest Common Ancestor of a Binary Search Tree",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+       "video": "https://www.youtube.com/watch?v=gs2LMfuOR9k",
+       "article": "https://neetcode.io/solutions/lowest-common-ancestor-of-a-binary-search-tree",
+       "blind75": true
+      },
+      {
+       "n": 53,
+       "name": "Binary Tree Level Order Traversal",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+       "video": "https://www.youtube.com/watch?v=6ZnyEApgFYg",
+       "article": "https://neetcode.io/solutions/binary-tree-level-order-traversal",
+       "blind75": true
+      },
+      {
+       "n": 54,
+       "name": "Binary Tree Right Side View",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/binary-tree-right-side-view/",
+       "video": "https://www.youtube.com/watch?v=d4zLyf32e3I",
+       "article": "https://neetcode.io/solutions/binary-tree-right-side-view",
+       "blind75": false
+      },
+      {
+       "n": 55,
+       "name": "Count Good Nodes in Binary Tree",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/count-good-nodes-in-binary-tree/",
+       "video": "https://www.youtube.com/watch?v=7cp5imvDzl4",
+       "article": "https://neetcode.io/solutions/count-good-nodes-in-binary-tree",
+       "blind75": false
+      },
+      {
+       "n": 56,
+       "name": "Validate Binary Search Tree",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/validate-binary-search-tree/",
+       "video": "https://www.youtube.com/watch?v=s6ATEkipzow",
+       "article": "https://neetcode.io/solutions/validate-binary-search-tree",
+       "blind75": true
+      },
+      {
+       "n": 57,
+       "name": "Kth Smallest Element in a BST",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+       "video": "https://www.youtube.com/watch?v=5LUXSvjmGCw",
+       "article": "https://neetcode.io/solutions/kth-smallest-element-in-a-bst",
+       "blind75": true
+      },
+      {
+       "n": 58,
+       "name": "Construct Binary Tree from Preorder and Inorder Traversal",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+       "video": "https://www.youtube.com/watch?v=ihj4IQGZ2zc",
+       "article": "https://neetcode.io/solutions/construct-binary-tree-from-preorder-and-inorder-traversal",
+       "blind75": true
+      },
+      {
+       "n": 59,
+       "name": "Binary Tree Maximum Path Sum",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/binary-tree-maximum-path-sum/",
+       "video": "https://www.youtube.com/watch?v=Hr5cWUld4vU",
+       "article": "https://neetcode.io/solutions/binary-tree-maximum-path-sum",
+       "blind75": true
+      },
+      {
+       "n": 60,
+       "name": "Serialize and Deserialize Binary Tree",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/serialize-and-deserialize-binary-tree/",
+       "video": "https://www.youtube.com/watch?v=u4JAi2JJhI8",
+       "article": "https://neetcode.io/solutions/serialize-and-deserialize-binary-tree",
+       "blind75": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Tries",
+   "sections": [
+    {
+     "title": "Tries",
+     "problems": [
+      {
+       "n": 61,
+       "name": "Implement Trie Prefix Tree",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+       "video": "https://www.youtube.com/watch?v=oobqoCJlHA0",
+       "article": "https://neetcode.io/solutions/implement-trie-prefix-tree",
+       "blind75": true
+      },
+      {
+       "n": 62,
+       "name": "Design Add and Search Words Data Structure",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/design-add-and-search-words-data-structure/",
+       "video": "https://www.youtube.com/watch?v=BTf05gs_8iU",
+       "article": "https://neetcode.io/solutions/design-add-and-search-words-data-structure",
+       "blind75": true
+      },
+      {
+       "n": 63,
+       "name": "Word Search II",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/word-search-ii/",
+       "video": "https://www.youtube.com/watch?v=asbcE9mZz_U",
+       "article": "https://neetcode.io/solutions/word-search-ii",
+       "blind75": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Heap / Priority Queue",
+   "sections": [
+    {
+     "title": "Heap / Priority Queue",
+     "problems": [
+      {
+       "n": 64,
+       "name": "Kth Largest Element in a Stream",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/kth-largest-element-in-a-stream/",
+       "video": "https://www.youtube.com/watch?v=hOjcdrqMoQ8",
+       "article": "https://neetcode.io/solutions/kth-largest-element-in-a-stream",
+       "blind75": false
+      },
+      {
+       "n": 65,
+       "name": "Last Stone Weight",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/last-stone-weight/",
+       "video": "https://www.youtube.com/watch?v=B-QCq79-Vfw",
+       "article": "https://neetcode.io/solutions/last-stone-weight",
+       "blind75": false
+      },
+      {
+       "n": 66,
+       "name": "K Closest Points to Origin",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/k-closest-points-to-origin/",
+       "video": "https://www.youtube.com/watch?v=rI2EBUEMfTk",
+       "article": "https://neetcode.io/solutions/k-closest-points-to-origin",
+       "blind75": false
+      },
+      {
+       "n": 67,
+       "name": "Kth Largest Element in an Array",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/kth-largest-element-in-an-array/",
+       "video": "https://www.youtube.com/watch?v=XEmy13g1Qxc",
+       "article": "https://neetcode.io/solutions/kth-largest-element-in-an-array",
+       "blind75": false
+      },
+      {
+       "n": 68,
+       "name": "Task Scheduler",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/task-scheduler/",
+       "video": "https://www.youtube.com/watch?v=s8p8ukTyA2I",
+       "article": "https://neetcode.io/solutions/task-scheduler",
+       "blind75": false
+      },
+      {
+       "n": 69,
+       "name": "Design Twitter",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/design-twitter/",
+       "video": "https://www.youtube.com/watch?v=pNichitDD2E",
+       "article": "https://neetcode.io/solutions/design-twitter",
+       "blind75": false
+      },
+      {
+       "n": 70,
+       "name": "Find Median From Data Stream",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/find-median-from-data-stream/",
+       "video": "https://www.youtube.com/watch?v=itmhHWaHupI",
+       "article": "https://neetcode.io/solutions/find-median-from-data-stream",
+       "blind75": true
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Backtracking",
+   "sections": [
+    {
+     "title": "Backtracking",
+     "problems": [
+      {
+       "n": 71,
+       "name": "Subsets",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/subsets/",
+       "video": "https://www.youtube.com/watch?v=REOH22Xwdkk",
+       "article": "https://neetcode.io/solutions/subsets",
+       "blind75": false
+      },
+      {
+       "n": 72,
+       "name": "Combination Sum",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/combination-sum/",
+       "video": "https://www.youtube.com/watch?v=GBKI9VSKdGg",
+       "article": "https://neetcode.io/solutions/combination-sum",
+       "blind75": true
+      },
+      {
+       "n": 73,
+       "name": "Permutations",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/permutations/",
+       "video": "https://www.youtube.com/watch?v=s7AvT7cGdSo",
+       "article": "https://neetcode.io/solutions/permutations",
+       "blind75": false
+      },
+      {
+       "n": 74,
+       "name": "Subsets II",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/subsets-ii/",
+       "video": "https://www.youtube.com/watch?v=Vn2v6ajA7U0",
+       "article": "https://neetcode.io/solutions/subsets-ii",
+       "blind75": false
+      },
+      {
+       "n": 75,
+       "name": "Combination Sum II",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/combination-sum-ii/",
+       "video": "https://www.youtube.com/watch?v=rSA3t6BDDwg",
+       "article": "https://neetcode.io/solutions/combination-sum-ii",
+       "blind75": false
+      },
+      {
+       "n": 76,
+       "name": "Word Search",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/word-search/",
+       "video": "https://www.youtube.com/watch?v=pfiQ_PS1g8E",
+       "article": "https://neetcode.io/solutions/word-search",
+       "blind75": true
+      },
+      {
+       "n": 77,
+       "name": "Palindrome Partitioning",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/palindrome-partitioning/",
+       "video": "https://www.youtube.com/watch?v=3jvWodd7ht0",
+       "article": "https://neetcode.io/solutions/palindrome-partitioning",
+       "blind75": false
+      },
+      {
+       "n": 78,
+       "name": "Letter Combinations of a Phone Number",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/letter-combinations-of-a-phone-number/",
+       "video": "https://www.youtube.com/watch?v=0snEunUacZY",
+       "article": "https://neetcode.io/solutions/letter-combinations-of-a-phone-number",
+       "blind75": false
+      },
+      {
+       "n": 79,
+       "name": "N Queens",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/n-queens/",
+       "video": "https://www.youtube.com/watch?v=Ph95IHmRp5M",
+       "article": "https://neetcode.io/solutions/n-queens",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Graphs",
+   "sections": [
+    {
+     "title": "Graphs",
+     "problems": [
+      {
+       "n": 80,
+       "name": "Number of Islands",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/number-of-islands/",
+       "video": "https://www.youtube.com/watch?v=pV2kpPD66nE",
+       "article": "https://neetcode.io/solutions/number-of-islands",
+       "blind75": true
+      },
+      {
+       "n": 81,
+       "name": "Clone Graph",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/clone-graph/",
+       "video": "https://www.youtube.com/watch?v=mQeF6bN8hMk",
+       "article": "https://neetcode.io/solutions/clone-graph",
+       "blind75": true
+      },
+      {
+       "n": 82,
+       "name": "Max Area of Island",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/max-area-of-island/",
+       "video": "https://www.youtube.com/watch?v=iJGr1OtmH0c",
+       "article": "https://neetcode.io/solutions/max-area-of-island",
+       "blind75": false
+      },
+      {
+       "n": 83,
+       "name": "Pacific Atlantic Water Flow",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/pacific-atlantic-water-flow/",
+       "video": "https://www.youtube.com/watch?v=s-VkcjHqkGI",
+       "article": "https://neetcode.io/solutions/pacific-atlantic-water-flow",
+       "blind75": true
+      },
+      {
+       "n": 84,
+       "name": "Surrounded Regions",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/surrounded-regions/",
+       "video": "https://www.youtube.com/watch?v=9z2BunfoZ5Y",
+       "article": "https://neetcode.io/solutions/surrounded-regions",
+       "blind75": false
+      },
+      {
+       "n": 85,
+       "name": "Rotting Oranges",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/rotting-oranges/",
+       "video": "https://www.youtube.com/watch?v=y704fEOx0s0",
+       "article": "https://neetcode.io/solutions/rotting-oranges",
+       "blind75": false
+      },
+      {
+       "n": 86,
+       "name": "Walls and Gates",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/walls-and-gates/",
+       "video": "https://www.youtube.com/watch?v=e69C6xhiSQE",
+       "article": "https://neetcode.io/solutions/walls-and-gates",
+       "blind75": false
+      },
+      {
+       "n": 87,
+       "name": "Course Schedule",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/course-schedule/",
+       "video": "https://www.youtube.com/watch?v=EgI5nU9etnU",
+       "article": "https://neetcode.io/solutions/course-schedule",
+       "blind75": true
+      },
+      {
+       "n": 88,
+       "name": "Course Schedule II",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/course-schedule-ii/",
+       "video": "https://www.youtube.com/watch?v=Akt3glAwyfY",
+       "article": "https://neetcode.io/solutions/course-schedule-ii",
+       "blind75": false
+      },
+      {
+       "n": 89,
+       "name": "Redundant Connection",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/redundant-connection/",
+       "video": "https://www.youtube.com/watch?v=FXWRE67PLL0",
+       "article": "https://neetcode.io/solutions/redundant-connection",
+       "blind75": false
+      },
+      {
+       "n": 90,
+       "name": "Number of Connected Components in an Undirected Graph",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/number-of-connected-components-in-an-undirected-graph/",
+       "video": "https://www.youtube.com/watch?v=8f1XPm4WOUc",
+       "article": "https://neetcode.io/solutions/number-of-connected-components-in-an-undirected-graph",
+       "blind75": true
+      },
+      {
+       "n": 91,
+       "name": "Graph Valid Tree",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/graph-valid-tree/",
+       "video": "https://www.youtube.com/watch?v=bXsUuownnoQ",
+       "article": "https://neetcode.io/solutions/graph-valid-tree",
+       "blind75": true
+      },
+      {
+       "n": 92,
+       "name": "Word Ladder",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/word-ladder/",
+       "video": "https://www.youtube.com/watch?v=h9iTnkgv05E",
+       "article": "https://neetcode.io/solutions/word-ladder",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Advanced Graphs",
+   "sections": [
+    {
+     "title": "Advanced Graphs",
+     "problems": [
+      {
+       "n": 93,
+       "name": "Reconstruct Itinerary",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/reconstruct-itinerary/",
+       "video": "https://www.youtube.com/watch?v=ZyB_gQ8vqGA",
+       "article": "https://neetcode.io/solutions/reconstruct-itinerary",
+       "blind75": false
+      },
+      {
+       "n": 94,
+       "name": "Min Cost to Connect All Points",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/min-cost-to-connect-all-points/",
+       "video": "https://www.youtube.com/watch?v=f7JOBJIC-NA",
+       "article": "https://neetcode.io/solutions/min-cost-to-connect-all-points",
+       "blind75": false
+      },
+      {
+       "n": 95,
+       "name": "Network Delay Time",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/network-delay-time/",
+       "video": "https://www.youtube.com/watch?v=EaphyqKU4PQ",
+       "article": "https://neetcode.io/solutions/network-delay-time",
+       "blind75": false
+      },
+      {
+       "n": 96,
+       "name": "Swim in Rising Water",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/swim-in-rising-water/",
+       "video": "https://www.youtube.com/watch?v=amvrKlMLuGY",
+       "article": "https://neetcode.io/solutions/swim-in-rising-water",
+       "blind75": false
+      },
+      {
+       "n": 97,
+       "name": "Alien Dictionary",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/alien-dictionary/",
+       "video": "https://www.youtube.com/watch?v=6kTZYvNNyps",
+       "article": "https://neetcode.io/solutions/alien-dictionary",
+       "blind75": true
+      },
+      {
+       "n": 98,
+       "name": "Cheapest Flights Within K Stops",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+       "video": "https://www.youtube.com/watch?v=5eIK3zUdYmE",
+       "article": "https://neetcode.io/solutions/cheapest-flights-within-k-stops",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "1-D Dynamic Programming",
+   "sections": [
+    {
+     "title": "1-D Dynamic Programming",
+     "problems": [
+      {
+       "n": 99,
+       "name": "Climbing Stairs",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/climbing-stairs/",
+       "video": "https://www.youtube.com/watch?v=Y0lT9Fck7qI",
+       "article": "https://neetcode.io/solutions/climbing-stairs",
+       "blind75": true
+      },
+      {
+       "n": 100,
+       "name": "Min Cost Climbing Stairs",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/min-cost-climbing-stairs/",
+       "video": "https://www.youtube.com/watch?v=ktmzAZWkEZ0",
+       "article": "https://neetcode.io/solutions/min-cost-climbing-stairs",
+       "blind75": false
+      },
+      {
+       "n": 101,
+       "name": "House Robber",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/house-robber/",
+       "video": "https://www.youtube.com/watch?v=73r3KWiEvyk",
+       "article": "https://neetcode.io/solutions/house-robber",
+       "blind75": true
+      },
+      {
+       "n": 102,
+       "name": "House Robber II",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/house-robber-ii/",
+       "video": "https://www.youtube.com/watch?v=rWAJCfYYOvM",
+       "article": "https://neetcode.io/solutions/house-robber-ii",
+       "blind75": true
+      },
+      {
+       "n": 103,
+       "name": "Longest Palindromic Substring",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/longest-palindromic-substring/",
+       "video": "https://www.youtube.com/watch?v=XYQecbcd6_c",
+       "article": "https://neetcode.io/solutions/longest-palindromic-substring",
+       "blind75": true
+      },
+      {
+       "n": 104,
+       "name": "Palindromic Substrings",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/palindromic-substrings/",
+       "video": "https://www.youtube.com/watch?v=4RACzI5-du8",
+       "article": "https://neetcode.io/solutions/palindromic-substrings",
+       "blind75": true
+      },
+      {
+       "n": 105,
+       "name": "Decode Ways",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/decode-ways/",
+       "video": "https://www.youtube.com/watch?v=6aEyTjOwlJU",
+       "article": "https://neetcode.io/solutions/decode-ways",
+       "blind75": true
+      },
+      {
+       "n": 106,
+       "name": "Coin Change",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/coin-change/",
+       "video": "https://www.youtube.com/watch?v=H9bfqozjoqs",
+       "article": "https://neetcode.io/solutions/coin-change",
+       "blind75": true
+      },
+      {
+       "n": 107,
+       "name": "Maximum Product Subarray",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/maximum-product-subarray/",
+       "video": "https://www.youtube.com/watch?v=lXVy6YWFcRM",
+       "article": "https://neetcode.io/solutions/maximum-product-subarray",
+       "blind75": true
+      },
+      {
+       "n": 108,
+       "name": "Word Break",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/word-break/",
+       "video": "https://www.youtube.com/watch?v=Sx9NNgInc3A",
+       "article": "https://neetcode.io/solutions/word-break",
+       "blind75": true
+      },
+      {
+       "n": 109,
+       "name": "Longest Increasing Subsequence",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/longest-increasing-subsequence/",
+       "video": "https://www.youtube.com/watch?v=cjWnW0hdF1Y",
+       "article": "https://neetcode.io/solutions/longest-increasing-subsequence",
+       "blind75": true
+      },
+      {
+       "n": 110,
+       "name": "Partition Equal Subset Sum",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/partition-equal-subset-sum/",
+       "video": "https://www.youtube.com/watch?v=IsvocB5BJhw",
+       "article": "https://neetcode.io/solutions/partition-equal-subset-sum",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "2-D Dynamic Programming",
+   "sections": [
+    {
+     "title": "2-D Dynamic Programming",
+     "problems": [
+      {
+       "n": 111,
+       "name": "Unique Paths",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/unique-paths/",
+       "video": "https://www.youtube.com/watch?v=IlEsdxuD4lY",
+       "article": "https://neetcode.io/solutions/unique-paths",
+       "blind75": true
+      },
+      {
+       "n": 112,
+       "name": "Longest Common Subsequence",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/longest-common-subsequence/",
+       "video": "https://www.youtube.com/watch?v=Ua0GhsJSlWM",
+       "article": "https://neetcode.io/solutions/longest-common-subsequence",
+       "blind75": true
+      },
+      {
+       "n": 113,
+       "name": "Best Time to Buy and Sell Stock with Cooldown",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-with-cooldown/",
+       "video": "https://www.youtube.com/watch?v=I7j0F7AHpb8",
+       "article": "https://neetcode.io/solutions/best-time-to-buy-and-sell-stock-with-cooldown",
+       "blind75": false
+      },
+      {
+       "n": 114,
+       "name": "Coin Change II",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/coin-change-ii/",
+       "video": "https://www.youtube.com/watch?v=Mjy4hd2xgrs",
+       "article": "https://neetcode.io/solutions/coin-change-ii",
+       "blind75": false
+      },
+      {
+       "n": 115,
+       "name": "Target Sum",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/target-sum/",
+       "video": "https://www.youtube.com/watch?v=g0npyaQtAQM",
+       "article": "https://neetcode.io/solutions/target-sum",
+       "blind75": false
+      },
+      {
+       "n": 116,
+       "name": "Interleaving String",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/interleaving-string/",
+       "video": "https://www.youtube.com/watch?v=3Rw3p9LrgvE",
+       "article": "https://neetcode.io/solutions/interleaving-string",
+       "blind75": false
+      },
+      {
+       "n": 117,
+       "name": "Longest Increasing Path in a Matrix",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/longest-increasing-path-in-a-matrix/",
+       "video": "https://www.youtube.com/watch?v=wCc_nd-GiEc",
+       "article": "https://neetcode.io/solutions/longest-increasing-path-in-a-matrix",
+       "blind75": false
+      },
+      {
+       "n": 118,
+       "name": "Distinct Subsequences",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/distinct-subsequences/",
+       "video": "https://www.youtube.com/watch?v=-RDzMJ33nx8",
+       "article": "https://neetcode.io/solutions/distinct-subsequences",
+       "blind75": false
+      },
+      {
+       "n": 119,
+       "name": "Edit Distance",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/edit-distance/",
+       "video": "https://www.youtube.com/watch?v=XYi2-LPrwm4",
+       "article": "https://neetcode.io/solutions/edit-distance",
+       "blind75": false
+      },
+      {
+       "n": 120,
+       "name": "Burst Balloons",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/burst-balloons/",
+       "video": "https://www.youtube.com/watch?v=VFskby7lUbw",
+       "article": "https://neetcode.io/solutions/burst-balloons",
+       "blind75": false
+      },
+      {
+       "n": 121,
+       "name": "Regular Expression Matching",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/regular-expression-matching/",
+       "video": "https://www.youtube.com/watch?v=HAA8mgxlov8",
+       "article": "https://neetcode.io/solutions/regular-expression-matching",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Greedy",
+   "sections": [
+    {
+     "title": "Greedy",
+     "problems": [
+      {
+       "n": 122,
+       "name": "Maximum Subarray",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/maximum-subarray/",
+       "video": "https://www.youtube.com/watch?v=5WZl3MMT0Eg",
+       "article": "https://neetcode.io/solutions/maximum-subarray",
+       "blind75": true
+      },
+      {
+       "n": 123,
+       "name": "Jump Game",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/jump-game/",
+       "video": "https://www.youtube.com/watch?v=Yan0cv2cLy8",
+       "article": "https://neetcode.io/solutions/jump-game",
+       "blind75": true
+      },
+      {
+       "n": 124,
+       "name": "Jump Game II",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/jump-game-ii/",
+       "video": "https://www.youtube.com/watch?v=dJ7sWiOoK7g",
+       "article": "https://neetcode.io/solutions/jump-game-ii",
+       "blind75": false
+      },
+      {
+       "n": 125,
+       "name": "Gas Station",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/gas-station/",
+       "video": "https://www.youtube.com/watch?v=lJwbPZGo05A",
+       "article": "https://neetcode.io/solutions/gas-station",
+       "blind75": false
+      },
+      {
+       "n": 126,
+       "name": "Hand of Straights",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/hand-of-straights/",
+       "video": "https://www.youtube.com/watch?v=amnrMCVd2YI",
+       "article": "https://neetcode.io/solutions/hand-of-straights",
+       "blind75": false
+      },
+      {
+       "n": 127,
+       "name": "Merge Triplets to Form Target Triplet",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/merge-triplets-to-form-target-triplet/",
+       "video": "https://www.youtube.com/watch?v=kShkQLQZ9K4",
+       "article": "https://neetcode.io/solutions/merge-triplets-to-form-target-triplet",
+       "blind75": false
+      },
+      {
+       "n": 128,
+       "name": "Partition Labels",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/partition-labels/",
+       "video": "https://www.youtube.com/watch?v=B7m8UmZE-vw",
+       "article": "https://neetcode.io/solutions/partition-labels",
+       "blind75": false
+      },
+      {
+       "n": 129,
+       "name": "Valid Parenthesis String",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/valid-parenthesis-string/",
+       "video": "https://www.youtube.com/watch?v=QhPdNS143Qg",
+       "article": "https://neetcode.io/solutions/valid-parenthesis-string",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Intervals",
+   "sections": [
+    {
+     "title": "Intervals",
+     "problems": [
+      {
+       "n": 130,
+       "name": "Insert Interval",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/insert-interval/",
+       "video": "https://www.youtube.com/watch?v=A8NUOmlwOlM",
+       "article": "https://neetcode.io/solutions/insert-interval",
+       "blind75": true
+      },
+      {
+       "n": 131,
+       "name": "Merge Intervals",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/merge-intervals/",
+       "video": "https://www.youtube.com/watch?v=44H3cEC2fFM",
+       "article": "https://neetcode.io/solutions/merge-intervals",
+       "blind75": true
+      },
+      {
+       "n": 132,
+       "name": "Non Overlapping Intervals",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/non-overlapping-intervals/",
+       "video": "https://www.youtube.com/watch?v=nONCGxWoUfM",
+       "article": "https://neetcode.io/solutions/non-overlapping-intervals",
+       "blind75": true
+      },
+      {
+       "n": 133,
+       "name": "Meeting Rooms",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/meeting-rooms/",
+       "video": "https://www.youtube.com/watch?v=PaJxqZVPhbg",
+       "article": "https://neetcode.io/solutions/meeting-rooms",
+       "blind75": true
+      },
+      {
+       "n": 134,
+       "name": "Meeting Rooms II",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/meeting-rooms-ii/",
+       "video": "https://www.youtube.com/watch?v=FdzJmTCVyJU",
+       "article": "https://neetcode.io/solutions/meeting-rooms-ii",
+       "blind75": true
+      },
+      {
+       "n": 135,
+       "name": "Minimum Interval to Include Each Query",
+       "difficulty": "Hard",
+       "practice": "https://leetcode.com/problems/minimum-interval-to-include-each-query/",
+       "video": "https://www.youtube.com/watch?v=5hQ5WWW5awQ",
+       "article": "https://neetcode.io/solutions/minimum-interval-to-include-each-query",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Math & Geometry",
+   "sections": [
+    {
+     "title": "Math & Geometry",
+     "problems": [
+      {
+       "n": 136,
+       "name": "Rotate Image",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/rotate-image/",
+       "video": "https://www.youtube.com/watch?v=fMSJSS7eO1w",
+       "article": "https://neetcode.io/solutions/rotate-image",
+       "blind75": true
+      },
+      {
+       "n": 137,
+       "name": "Spiral Matrix",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/spiral-matrix/",
+       "video": "https://www.youtube.com/watch?v=BJnMZNwUk1M",
+       "article": "https://neetcode.io/solutions/spiral-matrix",
+       "blind75": true
+      },
+      {
+       "n": 138,
+       "name": "Set Matrix Zeroes",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/set-matrix-zeroes/",
+       "video": "https://www.youtube.com/watch?v=T41rL0L3Pnw",
+       "article": "https://neetcode.io/solutions/set-matrix-zeroes",
+       "blind75": true
+      },
+      {
+       "n": 139,
+       "name": "Happy Number",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/happy-number/",
+       "video": "https://www.youtube.com/watch?v=ljz85bxOYJ0",
+       "article": "https://neetcode.io/solutions/happy-number",
+       "blind75": false
+      },
+      {
+       "n": 140,
+       "name": "Plus One",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/plus-one/",
+       "video": "https://www.youtube.com/watch?v=jIaA8boiG1s",
+       "article": "https://neetcode.io/solutions/plus-one",
+       "blind75": false
+      },
+      {
+       "n": 141,
+       "name": "Pow(x, n)",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/powx-n/",
+       "video": "https://www.youtube.com/watch?v=g9YQyYi4IQQ",
+       "article": "https://neetcode.io/solutions/powx-n",
+       "blind75": false
+      },
+      {
+       "n": 142,
+       "name": "Multiply Strings",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/multiply-strings/",
+       "video": "https://www.youtube.com/watch?v=1vZswirL8Y8",
+       "article": "https://neetcode.io/solutions/multiply-strings",
+       "blind75": false
+      },
+      {
+       "n": 143,
+       "name": "Detect Squares",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/detect-squares/",
+       "video": "https://www.youtube.com/watch?v=bahebearrDc",
+       "article": "https://neetcode.io/solutions/detect-squares",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Bit Manipulation",
+   "sections": [
+    {
+     "title": "Bit Manipulation",
+     "problems": [
+      {
+       "n": 144,
+       "name": "Single Number",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/single-number/",
+       "video": "https://www.youtube.com/watch?v=qMPX1AOa83k",
+       "article": "https://neetcode.io/solutions/single-number",
+       "blind75": false
+      },
+      {
+       "n": 145,
+       "name": "Number of 1 Bits",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/number-of-1-bits/",
+       "video": "https://www.youtube.com/watch?v=5Km3utixwZs",
+       "article": "https://neetcode.io/solutions/number-of-1-bits",
+       "blind75": true
+      },
+      {
+       "n": 146,
+       "name": "Counting Bits",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/counting-bits/",
+       "video": "https://www.youtube.com/watch?v=RyBM56RIWrM",
+       "article": "https://neetcode.io/solutions/counting-bits",
+       "blind75": true
+      },
+      {
+       "n": 147,
+       "name": "Reverse Bits",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/reverse-bits/",
+       "video": "https://www.youtube.com/watch?v=UcoN6UjAI64",
+       "article": "https://neetcode.io/solutions/reverse-bits",
+       "blind75": true
+      },
+      {
+       "n": 148,
+       "name": "Missing Number",
+       "difficulty": "Easy",
+       "practice": "https://leetcode.com/problems/missing-number/",
+       "video": "https://www.youtube.com/watch?v=WnPLSRLSANE",
+       "article": "https://neetcode.io/solutions/missing-number",
+       "blind75": true
+      },
+      {
+       "n": 149,
+       "name": "Sum of Two Integers",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/sum-of-two-integers/",
+       "video": "https://www.youtube.com/watch?v=gVUrDV4tZfY",
+       "article": "https://neetcode.io/solutions/sum-of-two-integers",
+       "blind75": true
+      },
+      {
+       "n": 150,
+       "name": "Reverse Integer",
+       "difficulty": "Medium",
+       "practice": "https://leetcode.com/problems/reverse-integer/",
+       "video": "https://www.youtube.com/watch?v=HAgLH58IgJQ",
+       "article": "https://neetcode.io/solutions/reverse-integer",
+       "blind75": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

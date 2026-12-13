@@ -1,0 +1,157 @@
+"use client";
+
+import { useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useEffect, useMemo, useState } from "react";
+import { getSheet } from "@/lib/sheet";
+import { isDue, setActiveSheet, useHydrated, useStore } from "@/lib/store";
+import { useActiveSheet } from "@/lib/useSheet";
+import { DotMap } from "./DotMap";
+import { ProblemTable } from "./ProblemTable";
+import { Standing } from "./Standing";
+
+type Filter = "all" | "todo" | "solved" | "due";
+const FILTERS: { id: Filter; label: string }[] = [
+  { id: "all", label: "all" },
+  { id: "todo", label: "to do" },
+  { id: "solved", label: "solved" },
+  { id: "due", label: "revise due" },
+];
+
+const NO_PARAMS = new URLSearchParams();
+
+/** Static HTML renders the map with default params; the client swaps in the real URL params. */
+export function MapView() {
+  return (
+    <Suspense fallback={<MapViewInner params={NO_PARAMS} />}>
+      <MapViewWithParams />
+    </Suspense>
+  );
+}
+
+function MapViewWithParams() {
+  return <MapViewInner params={useSearchParams()} />;
+}
+
+function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
+  const s = useStore();
+  const hydrated = useHydrated();
+  const router = useRouter();
+  const [filter, setFilter] = useState<Filter>("all");
+  const [highlight, setHighlight] = useState<number | null>(null);
+
+  // Default to the first step with work left: that's where the user is in the sheet.
+  // A ?sheet= link (from search) switches the active sheet.
+  const urlSheet = params.get("sheet");
+  useEffect(() => {
+    if (urlSheet && getSheet(urlSheet).id === urlSheet) setActiveSheet(urlSheet);
+  }, [urlSheet]);
+  const active = useActiveSheet();
+  const sheet = urlSheet ? getSheet(urlSheet) : active;
+
+  const nextStep = sheet.steps.find((st) => st.problems.some((p) => !s.solved[p.key]))?.n ?? 1;
+  const fromUrl = Number(params.get("step"));
+  const selected = fromUrl >= 1 && fromUrl <= sheet.steps.length ? fromUrl : nextStep;
+  const step = sheet.steps[selected - 1];
+
+  useEffect(() => {
+    const m = window.location.hash.match(/^#p-(\d+)$/);
+    if (!m) return;
+    const n = Number(m[1]);
+    setHighlight(n);
+    requestAnimationFrame(() => document.getElementById(`p-${n}`)?.scrollIntoView({ block: "center" }));
+  }, [params]);
+
+  function select(n: number, problem?: number) {
+    setFilter("all");
+    setHighlight(problem ?? null);
+    router.replace(problem ? `/?step=${n}#p-${problem}` : `/?step=${n}`, { scroll: false });
+    if (problem) {
+      requestAnimationFrame(() =>
+        document.getElementById(`p-${problem}`)?.scrollIntoView({ block: "center", behavior: "smooth" }),
+      );
+    }
+  }
+
+  const now = Date.now();
+  const groups = useMemo(
+    () =>
+      step.sections.map((sec) => ({
+        title: sec.title,
+        problems: sec.problems.filter((p) => {
+          const e = s.solved[p.key];
+          if (filter === "todo") return !e;
+          if (filter === "solved") return !!e;
+          if (filter === "due") return isDue(e, now);
+          return true;
+        }),
+      })),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [step, s, filter],
+  );
+
+  const solvedHere = step.problems.filter((p) => s.solved[p.key]).length;
+  const next = step.problems.find((p) => !s.solved[p.key]);
+  const anySolved = Object.keys(s.solved).length > 0;
+
+  return (
+    <div className="mapview" data-ready={hydrated || undefined}>
+      <Standing s={s} sheet={sheet} />
+      {hydrated && !anySolved && (
+        <p className="onboard">
+          Nothing solved yet. Each dot below is one problem in the sheet. Tick problems in the table as you solve them,
+          or press <kbd>/</kbd> to find one by name, number or link.
+        </p>
+      )}
+      <DotMap sheet={sheet} s={s} hydrated={hydrated} selected={selected} onSelect={select} />
+
+      <section className="detail" aria-labelledby="step-title">
+        <div className="detail-head">
+          <h2 id="step-title" className="detail-title">
+            <span className="dim tnum">{String(step.n).padStart(2, "0")}</span> {step.short}
+          </h2>
+          <p className="detail-meta">
+            <span className="tnum">
+              {solvedHere} / {step.problems.length} solved
+            </span>
+            {next ? (
+              <>
+                {" · next up: "}
+                <a
+                  href={`#p-${next.n}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    select(step.n, next.n);
+                  }}
+                >
+                  #{next.n} {next.name.toLowerCase()}
+                </a>
+              </>
+            ) : (
+              " · step complete"
+            )}
+          </p>
+          <div className="seg" role="group" aria-label="Filter problems">
+            {FILTERS.map((f) => (
+              <button key={f.id} type="button" aria-pressed={filter === f.id} onClick={() => setFilter(f.id)}>
+                {f.label}
+              </button>
+            ))}
+          </div>
+        </div>
+        {step.title.toLowerCase() !== step.short && <p className="detail-full">{step.title}</p>}
+        <ProblemTable
+          groups={groups}
+          s={s}
+          highlight={highlight}
+          emptyText={
+            filter === "due"
+              ? "No revisions due in this step. Mark a shaky solve with “revisit” and it comes back in 3, 7 and 21 days."
+              : filter === "solved"
+                ? "Nothing solved in this step yet. Tick a problem in “all” or “to do” once you've solved it."
+                : "Every problem in this step is solved. Pick the next lit-up gap in the map above."
+          }
+        />
+      </section>
+    </div>
+  );
+}

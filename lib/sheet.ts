@@ -1,0 +1,369 @@
+/**
+ * Sheet registry.
+ *
+ * Problems are the unit, sheets are views. A problem's `key` is canonical (`leetcode:<slug>`,
+ * `codeforces:<contest><index>`, … from its practice link), so the same problem in two sheets, or
+ * logged by pasting its link, shares one progress entry: tick it once, it counts everywhere.
+ *
+ * To add a sheet: drop a JSON file in data/sheets/ in the shape below (scripts/parse-striver.py
+ * produces it from an xlsx), import it here and add one `buildSheet` call to SHEETS.
+ */
+import striverA2Z from "@/data/sheets/striver-a2z.json";
+import neetcode150 from "@/data/sheets/neetcode-150.json";
+import cp31 from "@/data/sheets/cp-31.json";
+import cses from "@/data/sheets/cses.json";
+import atcoderDp from "@/data/sheets/atcoder-dp.json";
+import { parseProblemLink } from "./platforms";
+
+export { leetcodeSlug } from "./platforms";
+
+export type Difficulty = "Easy" | "Medium" | "Hard";
+export type Tone = "easy" | "medium" | "hard";
+
+/** A slice of a sheet for the standing strip and filters: a difficulty, or a rating range. */
+export interface Band {
+  id: string;
+  label: string;
+  tone: Tone;
+  total: number;
+}
+
+export interface Problem {
+  /** Canonical identity across sheets. */
+  key: string;
+  sheetId: string;
+  /** Position in its sheet. */
+  n: number;
+  name: string;
+  /** Easy/Medium/Hard for interview sheets; null on rating-based and unlevelled sheets (CSES). */
+  difficulty: Difficulty | null;
+  /** Codeforces-style rating on rating-based sheets (CP-31), else null. */
+  rating: number | null;
+  /** Id of the sheet band this problem counts toward; "" on unlevelled sheets. */
+  band: string;
+  tags: string[];
+  step: number;
+  section: string;
+  /** Platform of the practice link ("leetcode", "codeforces", …), or null when there is none. */
+  platform: string | null;
+  practice: string | null;
+  /** A working URL for the write-up (checked by scripts/check-articles.py), or null. */
+  article: string | null;
+  /** "practice" when the only live page is takeUforward's problem page rather than a write-up. */
+  articleKind: "article" | "practice" | null;
+  /** Internet Archive snapshot of the sheet's original article; survives the source moving. */
+  articleArchive: string | null;
+  articleChecked: string | null;
+  /** The original article is gone; `article` is the closest current page. */
+  articleRelated: boolean;
+  video: string | null;
+}
+
+export interface Step {
+  n: number;
+  title: string;
+  short: string;
+  problems: Problem[];
+  sections: { title: string; problems: Problem[] }[];
+}
+
+export interface Sheet {
+  id: string;
+  name: string;
+  /** Lowercase label for dense UI ("striver a2z"). */
+  short: string;
+  /** One lowercase line on what the sheet is, for the sheet picker. */
+  about: string;
+  /** Practice platforms in the sheet, most-used first ("leetcode", "gfg", …). */
+  platforms: string[];
+  steps: Step[];
+  problems: Problem[];
+  total: number;
+  byNumber: Map<number, Problem>;
+  /** Empty for unlevelled sheets (no difficulty or rating in the source). */
+  bands: Band[];
+}
+
+/** On-disk sheet format (data/sheets/*.json). */
+export interface RawSheet {
+  steps: {
+    n: number;
+    title: string;
+    sections: {
+      title: string;
+      problems: {
+        n: number;
+        name: string;
+        difficulty: string;
+        rating?: number;
+        tags?: string[];
+        article: string | null;
+        articleKind?: "article" | "practice" | null;
+        articleArchive?: string | null;
+        articleChecked?: string | null;
+        articleRelated?: boolean;
+        video: string | null;
+        practice: string | null;
+      }[];
+    }[];
+  }[];
+}
+
+function normDifficulty(d: string): Difficulty | null {
+  const s = d.trim().toLowerCase();
+  if (!s) return null;
+  if (s.startsWith("h")) return "Hard";
+  if (s.startsWith("m")) return "Medium";
+  return "Easy";
+}
+
+const DIFFICULTY_BANDS: Omit<Band, "total">[] = [
+  { id: "easy", label: "easy", tone: "easy" },
+  { id: "medium", label: "medium", tone: "medium" },
+  { id: "hard", label: "hard", tone: "hard" },
+];
+const RATING_BANDS: (Omit<Band, "total"> & { max: number })[] = [
+  { id: "r-low", label: "800–1100", tone: "easy", max: 1100 },
+  { id: "r-mid", label: "1200–1500", tone: "medium", max: 1500 },
+  { id: "r-high", label: "1600+", tone: "hard", max: Infinity },
+];
+
+function bandOf(difficulty: Difficulty | null, rating: number | null, levelled: boolean): string {
+  if (!levelled) return "";
+  if (rating != null) return RATING_BANDS.find((b) => rating <= b.max)!.id;
+  return (difficulty ?? "Easy").toLowerCase();
+}
+
+/** "medium", or "1400" on rating sheets; "" on unlevelled sheets. */
+export function levelLabel(p: Problem): string {
+  return p.rating != null ? String(p.rating) : (p.difficulty ?? "").toLowerCase();
+}
+
+/** Colour tone for a problem's level: the tone of its band. */
+export function levelTone(p: Problem): Tone {
+  return (RATING_BANDS.find((b) => b.id === p.band) ?? DIFFICULTY_BANDS.find((b) => b.id === p.band))?.tone ?? "easy";
+}
+
+const words = (s: string) => new Set(s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean));
+const sameName = (a: string, b: string) => a.toLowerCase().replace(/[^a-z0-9]/g, "") === b.toLowerCase().replace(/[^a-z0-9]/g, "");
+
+/** How well a problem's name matches its link's slug (Jaccard over words). */
+function slugMatch(name: string, slug: string): number {
+  const a = words(name);
+  const b = words(slug);
+  let shared = 0;
+  for (const w of a) if (b.has(w)) shared++;
+  return shared / (a.size + b.size - shared || 1);
+}
+
+/**
+ * Canonical keys for a sheet's problems. Sheets sometimes point different problems at one practice
+ * page (A2Z links iterative, recursive and Morris inorder traversal all to LeetCode's inorder
+ * problem). Within a sheet, the entry whose name best matches the link keeps the shared key, and so
+ * matches other sheets; entries with the same name share it too. The rest get their own key, so
+ * ticking one technique doesn't tick the others.
+ */
+function assignKeys(id: string, raw: RawSheet): Map<number, string> {
+  const byLink = new Map<string, { n: number; name: string; slug: string }[]>();
+  const keys = new Map<number, string>();
+  for (const st of raw.steps)
+    for (const sec of st.sections)
+      for (const p of sec.problems) {
+        const link = p.practice ? parseProblemLink(p.practice) : null;
+        if (!link) {
+          keys.set(p.n, `${id}:${p.n}`);
+          continue;
+        }
+        const slug = link.key.slice(link.key.indexOf(":") + 1);
+        byLink.set(link.key, [...(byLink.get(link.key) ?? []), { n: p.n, name: p.name, slug }]);
+      }
+  for (const [key, entries] of byLink) {
+    let best = entries[0];
+    for (const e of entries) if (slugMatch(e.name, e.slug) > slugMatch(best.name, best.slug)) best = e;
+    for (const e of entries) keys.set(e.n, e === best || sameName(e.name, best.name) ? key : `${id}:${e.n}`);
+  }
+  return keys;
+}
+
+function buildSheet(opts: {
+  id: string;
+  name: string;
+  about: string;
+  raw: RawSheet;
+  stepNames?: Record<number, string>;
+}): Sheet {
+  const { id, name, about, raw, stepNames = {} } = opts;
+  const rawProblems = raw.steps.flatMap((st) => st.sections.flatMap((sec) => sec.problems));
+  const levelled = rawProblems.some((p) => p.rating != null || !!normDifficulty(p.difficulty));
+  const keys = assignKeys(id, raw);
+  const steps = raw.steps.map<Step>((st) => {
+    const sections = st.sections.map((sec) => ({
+      title: sec.title,
+      problems: sec.problems.map<Problem>((p) => {
+        const link = p.practice ? parseProblemLink(p.practice) : null;
+        const difficulty = normDifficulty(p.difficulty);
+        const rating = p.rating ?? null;
+        return {
+          key: keys.get(p.n)!,
+          sheetId: id,
+          n: p.n,
+          name: p.name,
+          difficulty,
+          rating,
+          band: bandOf(difficulty, rating, levelled),
+          tags: p.tags ?? [],
+          step: st.n,
+          section: sec.title,
+          platform: link ? link.platform : null,
+          practice: p.practice,
+          article: p.article,
+          articleKind: p.articleKind ?? (p.article ? "article" : null),
+          articleArchive: p.articleArchive ?? null,
+          articleChecked: p.articleChecked ?? null,
+          articleRelated: !!p.articleRelated,
+          video: p.video,
+        };
+      }),
+    }));
+    return {
+      n: st.n,
+      title: st.title,
+      short: stepNames[st.n] ?? st.title.replace(/\s*\[.*\]\s*/, "").toLowerCase(),
+      sections,
+      problems: sections.flatMap((s) => s.problems),
+    };
+  });
+  const problems = steps.flatMap((s) => s.problems);
+  const byRating = problems.some((p) => p.rating != null);
+  const bands = (!levelled ? [] : byRating ? RATING_BANDS : DIFFICULTY_BANDS).map(({ id, label, tone }) => ({
+    id,
+    label,
+    tone,
+    total: problems.filter((p) => p.band === id).length,
+  }));
+  const platformCount = new Map<string, number>();
+  for (const p of problems) if (p.platform) platformCount.set(p.platform, (platformCount.get(p.platform) ?? 0) + 1);
+  const platforms = [...platformCount.entries()].sort((a, b) => b[1] - a[1]).map(([k]) => k);
+  return {
+    id,
+    name,
+    short: name.toLowerCase(),
+    about,
+    platforms,
+    steps,
+    problems,
+    total: problems.length,
+    byNumber: new Map(problems.map((p) => [p.n, p])),
+    bands,
+  };
+}
+
+export const SHEETS: Sheet[] = [
+  buildSheet({
+    id: "a2z", // short id keeps pre-existing progress keys (`a2z:<n>`) valid
+    name: "Striver A2Z",
+    about: "interview dsa from the basics up, by striver (takeuforward)",
+    raw: striverA2Z as RawSheet,
+    stepNames: {
+      1: "learn the basics",
+      2: "sorting",
+      3: "arrays",
+      4: "binary search",
+      5: "strings · basic & medium",
+      6: "linked list",
+      7: "recursion",
+      8: "bit manipulation",
+      9: "stacks & queues",
+      10: "sliding window & two pointer",
+      11: "heaps",
+      12: "greedy",
+      13: "binary trees",
+      14: "binary search trees",
+      15: "graphs",
+      16: "dynamic programming",
+      17: "tries",
+      18: "strings · hard",
+    },
+  }),
+  buildSheet({
+    id: "nc150",
+    name: "NeetCode 150",
+    about: "the leetcode problems behind neetcode's interview patterns",
+    raw: neetcode150 as RawSheet,
+  }),
+  buildSheet({
+    id: "cp31",
+    name: "CP-31",
+    about: "tle eliminators' codeforces ladder, 31 problems per rating",
+    raw: cp31 as RawSheet,
+  }),
+  buildSheet({
+    id: "cses",
+    name: "CSES",
+    about: "the classic competitive programming problem set, by technique",
+    raw: cses as RawSheet,
+    stepNames: {
+      1: "introductory",
+      2: "sorting & searching",
+      3: "dynamic programming",
+      4: "graphs",
+      5: "range queries",
+      6: "trees",
+      7: "mathematics",
+      8: "strings",
+      9: "geometry",
+      10: "advanced techniques",
+      11: "sliding window",
+      12: "interactive",
+      13: "bitwise",
+      14: "construction",
+      15: "advanced graphs",
+      16: "counting",
+      17: "additional i",
+      18: "additional ii",
+    },
+  }),
+  buildSheet({
+    id: "atcoder-dp",
+    name: "AtCoder DP",
+    about: "atcoder's educational dp contest, tasks a to z",
+    raw: atcoderDp as RawSheet,
+    stepNames: { 1: "tasks a–z" },
+  }),
+];
+
+export const DEFAULT_SHEET = SHEETS[0];
+
+export function getSheet(id: string | undefined | null): Sheet {
+  return SHEETS.find((s) => s.id === id) ?? DEFAULT_SHEET;
+}
+
+/** Every sheet entry, across sheets (a problem may appear more than once, once per sheet). */
+export const ALL_ENTRIES: Problem[] = SHEETS.flatMap((s) => s.problems);
+
+/** One entry per canonical problem: the first sheet that lists it represents it. */
+export const PROBLEMS_BY_KEY = new Map<string, Problem>();
+for (const p of ALL_ENTRIES) if (!PROBLEMS_BY_KEY.has(p.key)) PROBLEMS_BY_KEY.set(p.key, p);
+export const UNIQUE_PROBLEMS: Problem[] = [...PROBLEMS_BY_KEY.values()];
+
+/** Every sheet entry for each canonical problem (a sheet can list the same problem twice). */
+export const ENTRIES_BY_KEY = new Map<string, Problem[]>();
+for (const p of ALL_ENTRIES) ENTRIES_BY_KEY.set(p.key, [...(ENTRIES_BY_KEY.get(p.key) ?? []), p]);
+
+/** Sheets each canonical problem appears in. */
+export const SHEETS_BY_KEY = new Map<string, string[]>();
+for (const p of ALL_ENTRIES) SHEETS_BY_KEY.set(p.key, [...(SHEETS_BY_KEY.get(p.key) ?? []), p.sheetId]);
+
+/** Where the article icon goes: the live page (fast), else the Internet Archive copy once the original is gone. */
+export function articleHref(p: Problem): string | null {
+  return p.article ?? p.articleArchive;
+}
+
+/** A second, archived copy worth offering: only when the icon already points at a live page. */
+export function articleBackup(p: Problem): string | null {
+  return p.article && p.articleArchive ? p.articleArchive : null;
+}
+
+export function pad(n: number, width = 3) {
+  return String(n).padStart(width, "0");
+}

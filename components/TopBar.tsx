@@ -1,0 +1,49 @@
+"use client";
+
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { UNIQUE_PROBLEMS } from "@/lib/sheet";
+import { isDue, useStore } from "@/lib/store";
+import { Finder } from "./Finder";
+import { SheetPicker } from "./SheetPicker";
+import { LogoMark } from "./Logo";
+
+const NAV = [
+  { href: "/", label: "map" },
+  { href: "/problems", label: "problems" },
+  { href: "/revise", label: "revise" },
+  { href: "/log", label: "log" },
+];
+
+export function TopBar() {
+  const path = usePathname();
+  const s = useStore();
+  const now = Date.now();
+  const due = UNIQUE_PROBLEMS.filter((p) => isDue(s.solved[p.key], now)).length;
+
+  return (
+    <header className="topbar">
+      <Link href="/" className="brand" aria-label="all ac, home">
+        <LogoMark className="brand-mark" />
+        all ac
+      </Link>
+      <nav className="topnav" aria-label="Views">
+        {NAV.map((n) => {
+          const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
+          return (
+            <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className="topnav-link">
+              {n.label}
+              {n.href === "/revise" && due > 0 && (
+                <span className="topnav-count" aria-label={`${due} due`}>
+                  {String(due).padStart(2, "0")}
+                </span>
+              )}
+            </Link>
+          );
+        })}
+      </nav>
+      <SheetPicker />
+      <Finder />
+    </header>
+  );
+}

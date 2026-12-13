@@ -1,0 +1,3404 @@
+{
+ "sheet": "CSES Problem Set",
+ "total": 400,
+ "steps": [
+  {
+   "n": 1,
+   "title": "Introductory Problems",
+   "sections": [
+    {
+     "title": "Introductory Problems",
+     "problems": [
+      {
+       "n": 1,
+       "name": "Weird Algorithm",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1068",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 2,
+       "name": "Missing Number",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1083",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 3,
+       "name": "Repetitions",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1069",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 4,
+       "name": "Increasing Array",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1094",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 5,
+       "name": "Permutations",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1070",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 6,
+       "name": "Number Spiral",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1071",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 7,
+       "name": "Two Knights",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1072",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 8,
+       "name": "Two Sets",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1092",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 9,
+       "name": "Bit Strings",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1617",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 10,
+       "name": "Trailing Zeros",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1618",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 11,
+       "name": "Coin Piles",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1754",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 12,
+       "name": "Palindrome Reorder",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1755",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 13,
+       "name": "Gray Code",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2205",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 14,
+       "name": "Tower of Hanoi",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2165",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 15,
+       "name": "Creating Strings",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1622",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 16,
+       "name": "Apple Division",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1623",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 17,
+       "name": "Chessboard and Queens",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1624",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 18,
+       "name": "Raab Game I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3399",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 19,
+       "name": "Mex Grid Construction",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3419",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 20,
+       "name": "Knight Moves Grid",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3217",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 21,
+       "name": "Grid Coloring I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3311",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 22,
+       "name": "Digit Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2431",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 23,
+       "name": "String Reorder",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1743",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 24,
+       "name": "Grid Path Description",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1625",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Sorting and Searching",
+   "sections": [
+    {
+     "title": "Sorting and Searching",
+     "problems": [
+      {
+       "n": 25,
+       "name": "Distinct Numbers",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1621",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 26,
+       "name": "Apartments",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1084",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 27,
+       "name": "Ferris Wheel",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1090",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 28,
+       "name": "Concert Tickets",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1091",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 29,
+       "name": "Restaurant Customers",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1619",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 30,
+       "name": "Movie Festival",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1629",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 31,
+       "name": "Sum of Two Values",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1640",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 32,
+       "name": "Maximum Subarray Sum",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1643",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 33,
+       "name": "Stick Lengths",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1074",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 34,
+       "name": "Missing Coin Sum",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2183",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 35,
+       "name": "Collecting Numbers",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2216",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 36,
+       "name": "Collecting Numbers II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2217",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 37,
+       "name": "Playlist",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1141",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 38,
+       "name": "Towers",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1073",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 39,
+       "name": "Traffic Lights",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1163",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 40,
+       "name": "Distinct Values Subarrays",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3420",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 41,
+       "name": "Distinct Values Subsequences",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3421",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 42,
+       "name": "Josephus Problem I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2162",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 43,
+       "name": "Josephus Problem II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2163",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 44,
+       "name": "Nested Ranges Check",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2168",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 45,
+       "name": "Nested Ranges Count",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2169",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 46,
+       "name": "Room Allocation",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1164",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 47,
+       "name": "Factory Machines",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1620",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 48,
+       "name": "Tasks and Deadlines",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1630",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 49,
+       "name": "Reading Books",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1631",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 50,
+       "name": "Sum of Three Values",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1641",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 51,
+       "name": "Sum of Four Values",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1642",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 52,
+       "name": "Nearest Smaller Values",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1645",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 53,
+       "name": "Subarray Sums I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1660",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 54,
+       "name": "Subarray Sums II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1661",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 55,
+       "name": "Subarray Divisibility",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1662",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 56,
+       "name": "Distinct Values Subarrays II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2428",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 57,
+       "name": "Array Division",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1085",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 58,
+       "name": "Movie Festival II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1632",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 59,
+       "name": "Maximum Subarray Sum II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1644",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "Dynamic Programming",
+   "sections": [
+    {
+     "title": "Dynamic Programming",
+     "problems": [
+      {
+       "n": 60,
+       "name": "Dice Combinations",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1633",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 61,
+       "name": "Minimizing Coins",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1634",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 62,
+       "name": "Coin Combinations I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1635",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 63,
+       "name": "Coin Combinations II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1636",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 64,
+       "name": "Removing Digits",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1637",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 65,
+       "name": "Grid Paths I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1638",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 66,
+       "name": "Book Shop",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1158",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 67,
+       "name": "Array Description",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1746",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 68,
+       "name": "Counting Towers",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2413",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 69,
+       "name": "Edit Distance",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1639",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 70,
+       "name": "Longest Common Subsequence",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3403",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 71,
+       "name": "Rectangle Cutting",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1744",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 72,
+       "name": "Minimal Grid Path",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3359",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 73,
+       "name": "Money Sums",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1745",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 74,
+       "name": "Removal Game",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1097",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 75,
+       "name": "Two Sets II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1093",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 76,
+       "name": "Mountain Range",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3314",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 77,
+       "name": "Increasing Subsequence",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1145",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 78,
+       "name": "Projects",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1140",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 79,
+       "name": "Elevator Rides",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1653",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 80,
+       "name": "Counting Tilings",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2181",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 81,
+       "name": "Counting Numbers",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2220",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 82,
+       "name": "Increasing Subsequence II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1748",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Graph Algorithms",
+   "sections": [
+    {
+     "title": "Graph Algorithms",
+     "problems": [
+      {
+       "n": 83,
+       "name": "Counting Rooms",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1192",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 84,
+       "name": "Labyrinth",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1193",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 85,
+       "name": "Building Roads",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1666",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 86,
+       "name": "Message Route",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1667",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 87,
+       "name": "Building Teams",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1668",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 88,
+       "name": "Round Trip",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1669",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 89,
+       "name": "Monsters",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1194",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 90,
+       "name": "Shortest Routes I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1671",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 91,
+       "name": "Shortest Routes II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1672",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 92,
+       "name": "High Score",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1673",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 93,
+       "name": "Flight Discount",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1195",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 94,
+       "name": "Cycle Finding",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1197",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 95,
+       "name": "Flight Routes",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1196",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 96,
+       "name": "Round Trip II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1678",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 97,
+       "name": "Course Schedule",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1679",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 98,
+       "name": "Longest Flight Route",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1680",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 99,
+       "name": "Game Routes",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1681",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 100,
+       "name": "Investigation",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1202",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 101,
+       "name": "Planets Queries I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1750",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 102,
+       "name": "Planets Queries II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1160",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 103,
+       "name": "Planets Cycles",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1751",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 104,
+       "name": "Road Reparation",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1675",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 105,
+       "name": "Road Construction",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1676",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 106,
+       "name": "Flight Routes Check",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1682",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 107,
+       "name": "Planets and Kingdoms",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1683",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 108,
+       "name": "Giant Pizza",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1684",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 109,
+       "name": "Coin Collector",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1686",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 110,
+       "name": "Mail Delivery",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1691",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 111,
+       "name": "De Bruijn Sequence",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1692",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 112,
+       "name": "Teleporters Path",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1693",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 113,
+       "name": "Hamiltonian Flights",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1690",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 114,
+       "name": "Knight's Tour",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1689",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 115,
+       "name": "Download Speed",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1694",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 116,
+       "name": "Police Chase",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1695",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 117,
+       "name": "School Dance",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1696",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 118,
+       "name": "Distinct Routes",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1711",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "Range Queries",
+   "sections": [
+    {
+     "title": "Range Queries",
+     "problems": [
+      {
+       "n": 119,
+       "name": "Static Range Sum Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1646",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 120,
+       "name": "Static Range Minimum Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1647",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 121,
+       "name": "Dynamic Range Sum Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1648",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 122,
+       "name": "Dynamic Range Minimum Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1649",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 123,
+       "name": "Range Xor Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1650",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 124,
+       "name": "Range Update Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1651",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 125,
+       "name": "Forest Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1652",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 126,
+       "name": "Hotel Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1143",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 127,
+       "name": "List Removals",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1749",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 128,
+       "name": "Salary Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1144",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 129,
+       "name": "Prefix Sum Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2166",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 130,
+       "name": "Pizzeria Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2206",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 131,
+       "name": "Visible Buildings Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3304",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 132,
+       "name": "Range Interval Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3163",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 133,
+       "name": "Subarray Sum Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1190",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 134,
+       "name": "Subarray Sum Queries II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3226",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 135,
+       "name": "Distinct Values Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1734",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 136,
+       "name": "Distinct Values Queries II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3356",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 137,
+       "name": "Increasing Array Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2416",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 138,
+       "name": "Movie Festival Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1664",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 139,
+       "name": "Forest Queries II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1739",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 140,
+       "name": "Range Updates and Sums",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1735",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 141,
+       "name": "Polynomial Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1736",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 142,
+       "name": "Range Queries and Copies",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1737",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 143,
+       "name": "Missing Coin Sum Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2184",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Tree Algorithms",
+   "sections": [
+    {
+     "title": "Tree Algorithms",
+     "problems": [
+      {
+       "n": 144,
+       "name": "Subordinates",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1674",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 145,
+       "name": "Tree Matching",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1130",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 146,
+       "name": "Tree Diameter",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1131",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 147,
+       "name": "Tree Distances I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1132",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 148,
+       "name": "Tree Distances II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1133",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 149,
+       "name": "Company Queries I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1687",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 150,
+       "name": "Company Queries II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1688",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 151,
+       "name": "Distance Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1135",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 152,
+       "name": "Counting Paths",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1136",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 153,
+       "name": "Subtree Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1137",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 154,
+       "name": "Path Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1138",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 155,
+       "name": "Path Queries II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2134",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 156,
+       "name": "Distinct Colors",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1139",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 157,
+       "name": "Finding a Centroid",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2079",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 158,
+       "name": "Fixed-Length Paths I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2080",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 159,
+       "name": "Fixed-Length Paths II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2081",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Mathematics",
+   "sections": [
+    {
+     "title": "Mathematics",
+     "problems": [
+      {
+       "n": 160,
+       "name": "Josephus Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2164",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 161,
+       "name": "Exponentiation",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1095",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 162,
+       "name": "Exponentiation II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1712",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 163,
+       "name": "Counting Divisors",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1713",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 164,
+       "name": "Common Divisors",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1081",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 165,
+       "name": "Sum of Divisors",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1082",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 166,
+       "name": "Divisor Analysis",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2182",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 167,
+       "name": "Prime Multiples",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2185",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 168,
+       "name": "Counting Coprime Pairs",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2417",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 169,
+       "name": "Next Prime",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3396",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 170,
+       "name": "Binomial Coefficients",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1079",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 171,
+       "name": "Creating Strings II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1715",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 172,
+       "name": "Distributing Apples",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1716",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 173,
+       "name": "Christmas Party",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1717",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 174,
+       "name": "Permutation Order",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3397",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 175,
+       "name": "Permutation Rounds",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3398",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 176,
+       "name": "Bracket Sequences I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2064",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 177,
+       "name": "Bracket Sequences II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2187",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 178,
+       "name": "Counting Necklaces",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2209",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 179,
+       "name": "Counting Grids",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2210",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 180,
+       "name": "Fibonacci Numbers",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1722",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 181,
+       "name": "Throwing Dice",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1096",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 182,
+       "name": "Graph Paths I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1723",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 183,
+       "name": "Graph Paths II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1724",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 184,
+       "name": "System of Linear Equations",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3154",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 185,
+       "name": "Sum of Four Squares",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3355",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 186,
+       "name": "Triangle Number Sums",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3406",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 187,
+       "name": "Dice Probability",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1725",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 188,
+       "name": "Moving Robots",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1726",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 189,
+       "name": "Candy Lottery",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1727",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 190,
+       "name": "Inversion Probability",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1728",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 191,
+       "name": "Stick Game",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1729",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 192,
+       "name": "Nim Game I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1730",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 193,
+       "name": "Nim Game II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1098",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 194,
+       "name": "Stair Game",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1099",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 195,
+       "name": "Grundy's Game",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2207",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 196,
+       "name": "Another Game",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2208",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "String Algorithms",
+   "sections": [
+    {
+     "title": "String Algorithms",
+     "problems": [
+      {
+       "n": 197,
+       "name": "Word Combinations",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1731",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 198,
+       "name": "String Matching",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1753",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 199,
+       "name": "Finding Borders",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1732",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 200,
+       "name": "Finding Periods",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1733",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 201,
+       "name": "Minimal Rotation",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1110",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 202,
+       "name": "Longest Palindrome",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1111",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 203,
+       "name": "All Palindromes",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3138",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 204,
+       "name": "Required Substring",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1112",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 205,
+       "name": "Palindrome Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2420",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 206,
+       "name": "Finding Patterns",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2102",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 207,
+       "name": "Counting Patterns",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2103",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 208,
+       "name": "Pattern Positions",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2104",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 209,
+       "name": "Distinct Substrings",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2105",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 210,
+       "name": "Distinct Subsequences",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1149",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 211,
+       "name": "Repeating Substring",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2106",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 212,
+       "name": "String Functions",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2107",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 213,
+       "name": "Inverse Suffix Array",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3225",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 214,
+       "name": "String Transform",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1113",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 215,
+       "name": "Substring Order I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2108",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 216,
+       "name": "Substring Order II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2109",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 217,
+       "name": "Substring Distribution",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2110",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "Geometry",
+   "sections": [
+    {
+     "title": "Geometry",
+     "problems": [
+      {
+       "n": 218,
+       "name": "Point Location Test",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2189",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 219,
+       "name": "Line Segment Intersection",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2190",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 220,
+       "name": "Polygon Area",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2191",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 221,
+       "name": "Point in Polygon",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2192",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 222,
+       "name": "Polygon Lattice Points",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2193",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 223,
+       "name": "Minimum Euclidean Distance",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2194",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 224,
+       "name": "Convex Hull",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2195",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 225,
+       "name": "Maximum Manhattan Distances",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3410",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 226,
+       "name": "All Manhattan Distances",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3411",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 227,
+       "name": "Intersection Points",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1740",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 228,
+       "name": "Line Segments Trace I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3427",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 229,
+       "name": "Line Segments Trace II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3428",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 230,
+       "name": "Lines and Queries I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3429",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 231,
+       "name": "Lines and Queries II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3430",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 232,
+       "name": "Area of Rectangles",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1741",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 233,
+       "name": "Robot Path",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1742",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Advanced Techniques",
+   "sections": [
+    {
+     "title": "Advanced Techniques",
+     "problems": [
+      {
+       "n": 234,
+       "name": "Meet in the Middle",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1628",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 235,
+       "name": "Hamming Distance",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2136",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 236,
+       "name": "Corner Subgrid Check",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3360",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 237,
+       "name": "Corner Subgrid Count",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2137",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 238,
+       "name": "Reachable Nodes",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2138",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 239,
+       "name": "Reachability Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2143",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 240,
+       "name": "Cut and Paste",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2072",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 241,
+       "name": "Substring Reversals",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2073",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 242,
+       "name": "Reversals and Sums",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2074",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 243,
+       "name": "Necessary Roads",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2076",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 244,
+       "name": "Necessary Cities",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2077",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 245,
+       "name": "Eulerian Subgraphs",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2078",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 246,
+       "name": "Monster Game I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2084",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 247,
+       "name": "Monster Game II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2085",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 248,
+       "name": "Subarray Squares",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2086",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 249,
+       "name": "Houses and Schools",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2087",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 250,
+       "name": "Knuth Division",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2088",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 251,
+       "name": "Apples and Bananas",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2111",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 252,
+       "name": "One Bit Positions",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2112",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 253,
+       "name": "Signal Processing",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2113",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 254,
+       "name": "New Roads Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2101",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 255,
+       "name": "Dynamic Connectivity",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2133",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 256,
+       "name": "Parcel Delivery",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2121",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 257,
+       "name": "Task Assignment",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2129",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 258,
+       "name": "Distinct Routes II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2130",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Sliding Window Problems",
+   "sections": [
+    {
+     "title": "Sliding Window Problems",
+     "problems": [
+      {
+       "n": 259,
+       "name": "Sliding Window Sum",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3220",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 260,
+       "name": "Sliding Window Minimum",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3221",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 261,
+       "name": "Sliding Window Xor",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3426",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 262,
+       "name": "Sliding Window Or",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3405",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 263,
+       "name": "Sliding Window Distinct Values",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3222",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 264,
+       "name": "Sliding Window Mode",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3224",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 265,
+       "name": "Sliding Window Mex",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3219",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 266,
+       "name": "Sliding Window Median",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1076",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 267,
+       "name": "Sliding Window Cost",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1077",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 268,
+       "name": "Sliding Window Inversions",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3223",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 269,
+       "name": "Sliding Window Advertisement",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3227",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Interactive Problems",
+   "sections": [
+    {
+     "title": "Interactive Problems",
+     "problems": [
+      {
+       "n": 270,
+       "name": "Hidden Integer",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3112",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 271,
+       "name": "Hidden Permutation",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3139",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 272,
+       "name": "K-th Highest Score",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3305",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 273,
+       "name": "Permuted Binary Strings",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3228",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 274,
+       "name": "Colored Chairs",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3273",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 275,
+       "name": "Inversion Sorting",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3140",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Bitwise Operations",
+   "sections": [
+    {
+     "title": "Bitwise Operations",
+     "problems": [
+      {
+       "n": 276,
+       "name": "Counting Bits",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1146",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 277,
+       "name": "Maximum Xor Subarray",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1655",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 278,
+       "name": "Maximum Xor Subset",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3191",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 279,
+       "name": "Number of Subset Xors",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3211",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 280,
+       "name": "K Subset Xors",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3192",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 281,
+       "name": "All Subarray Xors",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3233",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 282,
+       "name": "Xor Pyramid Peak",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2419",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 283,
+       "name": "Xor Pyramid Diagonal",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3194",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 284,
+       "name": "Xor Pyramid Row",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3195",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 285,
+       "name": "SOS Bit Problem",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1654",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 286,
+       "name": "And Subset Count",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3141",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Construction Problems",
+   "sections": [
+    {
+     "title": "Construction Problems",
+     "problems": [
+      {
+       "n": 287,
+       "name": "Inverse Inversions",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2214",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 288,
+       "name": "Monotone Subsequences",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2215",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 289,
+       "name": "Third Permutation",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3422",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 290,
+       "name": "Permutation Prime Sums",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3423",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 291,
+       "name": "Chess Tournament",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1697",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 292,
+       "name": "Distinct Sums Grid",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3424",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 293,
+       "name": "Filling Trominos",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2423",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 294,
+       "name": "Grid Path Construction",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2418",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Advanced Graph Problems",
+   "sections": [
+    {
+     "title": "Advanced Graph Problems",
+     "problems": [
+      {
+       "n": 295,
+       "name": "Nearest Shops",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3303",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 296,
+       "name": "Prüfer Code",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1134",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 297,
+       "name": "Tree Traversals",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1702",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 298,
+       "name": "Course Schedule II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1757",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 299,
+       "name": "Acyclic Graph Edges",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1756",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 300,
+       "name": "Strongly Connected Edges",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2177",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 301,
+       "name": "Even Outdegree Edges",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2179",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 302,
+       "name": "Graph Girth",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1707",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 303,
+       "name": "Fixed Length Walk Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3357",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 304,
+       "name": "Transfer Speeds Sum",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3111",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 305,
+       "name": "MST Edge Check",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3407",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 306,
+       "name": "MST Edge Set Check",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3408",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 307,
+       "name": "MST Edge Cost",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3409",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 308,
+       "name": "Network Breakdown",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1677",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 309,
+       "name": "Tree Coin Collecting I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3114",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 310,
+       "name": "Tree Coin Collecting II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3149",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 311,
+       "name": "Tree Isomorphism I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1700",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 312,
+       "name": "Tree Isomorphism II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1701",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 313,
+       "name": "Flight Route Requests",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1699",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 314,
+       "name": "Critical Cities",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1703",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 315,
+       "name": "Visiting Cities",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1203",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 316,
+       "name": "Graph Coloring",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3308",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 317,
+       "name": "Bus Companies",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3158",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 318,
+       "name": "Split into Two Paths",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3358",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 319,
+       "name": "Network Renovation",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1704",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 320,
+       "name": "Forbidden Cities",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1705",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 321,
+       "name": "Creating Offices",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1752",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 322,
+       "name": "New Flight Routes",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1685",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "title": "Counting Problems",
+   "sections": [
+    {
+     "title": "Counting Problems",
+     "problems": [
+      {
+       "n": 323,
+       "name": "Filled Subgrid Count I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3413",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 324,
+       "name": "Filled Subgrid Count II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3414",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 325,
+       "name": "All Letter Subgrid Count I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3415",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 326,
+       "name": "All Letter Subgrid Count II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3416",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 327,
+       "name": "Border Subgrid Count I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3417",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 328,
+       "name": "Border Subgrid Count II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3418",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 329,
+       "name": "Raab Game II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3400",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 330,
+       "name": "Empty String",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1080",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 331,
+       "name": "Permutation Inversions",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2229",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 332,
+       "name": "Counting Bishops",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2176",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 333,
+       "name": "Counting Sequences",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2228",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 334,
+       "name": "Grid Paths II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1078",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 335,
+       "name": "Counting Permutations",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1075",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 336,
+       "name": "Grid Completion",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2429",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 337,
+       "name": "Counting Reorders",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2421",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 338,
+       "name": "Tournament Graph Distribution",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3232",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 339,
+       "name": "Collecting Numbers Distribution",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3157",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 340,
+       "name": "Functional Graph Distribution",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2415",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 17,
+   "title": "Additional Problems I",
+   "sections": [
+    {
+     "title": "Additional Problems I",
+     "problems": [
+      {
+       "n": 341,
+       "name": "Shortest Subsequence",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1087",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 342,
+       "name": "Distinct Values Sum",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3150",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 343,
+       "name": "Distinct Values Splits",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3190",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 344,
+       "name": "Swap Game",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1670",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 345,
+       "name": "Beautiful Permutation II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3175",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 346,
+       "name": "Multiplication Table",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2422",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 347,
+       "name": "Bubble Sort Rounds I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3151",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 348,
+       "name": "Bubble Sort Rounds II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3152",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 349,
+       "name": "Nearest Campsites I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3306",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 350,
+       "name": "Nearest Campsites II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3307",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 351,
+       "name": "Advertisement",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1142",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 352,
+       "name": "Special Substrings",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2186",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 353,
+       "name": "Counting LCM Arrays",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3169",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 354,
+       "name": "Square Subsets",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3193",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 355,
+       "name": "Subarray Sum Constraints",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3294",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 356,
+       "name": "Water Containers Moves",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3213",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 357,
+       "name": "Water Containers Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3214",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 358,
+       "name": "Stack Weights",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2425",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 359,
+       "name": "Maximum Average Subarrays",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3301",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 360,
+       "name": "Subsets with Fixed Average",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3302",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 361,
+       "name": "Two Array Average",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3361",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 362,
+       "name": "Pyramid Array",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1747",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 363,
+       "name": "Permutation Subsequence",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3404",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 364,
+       "name": "Bit Inversions",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1188",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 365,
+       "name": "Writing Numbers",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1086",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 366,
+       "name": "Letter Pair Move Game",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2427",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 367,
+       "name": "Maximum Building I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1147",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 368,
+       "name": "Sorting Methods",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1162",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 369,
+       "name": "Cyclic Array",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1191",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 370,
+       "name": "List of Sums",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2414",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 18,
+   "title": "Additional Problems II",
+   "sections": [
+    {
+     "title": "Additional Problems II",
+     "problems": [
+      {
+       "n": 371,
+       "name": "Bouncing Ball Steps",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3215",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 372,
+       "name": "Bouncing Ball Cycle",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3216",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 373,
+       "name": "Knight Moves Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3218",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 374,
+       "name": "K Subset Sums I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3108",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 375,
+       "name": "K Subset Sums II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3109",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 376,
+       "name": "Increasing Array II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2132",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 377,
+       "name": "Food Division",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1189",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 378,
+       "name": "Swap Round Sorting",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1698",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 379,
+       "name": "Binary Subsequences",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2430",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 380,
+       "name": "School Excursion",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1706",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 381,
+       "name": "Coin Grid",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1709",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 382,
+       "name": "Grid Coloring II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3312",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 383,
+       "name": "Programmers and Artists",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2426",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 384,
+       "name": "Removing Digits II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2174",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 385,
+       "name": "Coin Arrangement",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2180",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 386,
+       "name": "Replace with Difference",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3159",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 387,
+       "name": "Grid Puzzle I",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2432",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 388,
+       "name": "Grid Puzzle II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2131",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 389,
+       "name": "Bit Substrings",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2115",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 390,
+       "name": "Reversal Sorting",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2075",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 391,
+       "name": "Book Shop II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1159",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 392,
+       "name": "GCD Subsets",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3161",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 393,
+       "name": "Minimum Cost Pairs",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3402",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 394,
+       "name": "Same Sum Subsets",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3425",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 395,
+       "name": "Mex Grid Queries",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1157",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 396,
+       "name": "Maximum Building II",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1148",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 397,
+       "name": "Stick Divisions",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1161",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 398,
+       "name": "Stick Difference",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/3401",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 399,
+       "name": "Coding Company",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/1665",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 400,
+       "name": "Two Stacks Sorting",
+       "difficulty": "",
+       "practice": "https://cses.fi/problemset/task/2402",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

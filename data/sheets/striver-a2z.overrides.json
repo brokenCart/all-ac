@@ -1,0 +1,56 @@
+{
+  "138": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/isomorphic-strings"
+  },
+  "142": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/maximum-nesting-depth-of-parentheses-stack-and-counter"
+  },
+  "145": {
+    "article": "https://takeuforward.org/practice/dsa/count-number-of-substring",
+    "articleKind": "practice"
+  },
+  "180": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/string-to-integer-atoi"
+  },
+  "185": {
+    "article": "https://takeuforward.org/practice/dsa/generate-binary-strings-without-consecutive-1s",
+    "articleKind": "practice"
+  },
+  "218": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/prime-factorisation-of-a-number"
+  },
+  "267": {
+    "article": "https://takeuforward.org/practice/dsa/check-if-an-array-represents-a-min-heap-",
+    "articleKind": "practice"
+  },
+  "292": {
+    "article": "https://takeuforward.org/blogs/operating-system/lru-page-replacement-algorithm"
+  },
+  "465": {
+    "article": "https://takeuforward.org/practice/dsa/minimum-number-of-bracket-reversals-to-make-an-expression-balanced",
+    "articleKind": "practice"
+  },
+  "183": {
+    "article": "https://takeuforward.org/practice/dsa/sort-a-stack",
+    "articleKind": "practice",
+    "articleRelated": true
+  },
+  "188": {
+    "article": "https://takeuforward.org/practice/dsa/power-set",
+    "articleKind": "practice",
+    "articleRelated": true
+  },
+  "265": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-heap",
+    "articleRelated": true
+  },
+  "336": {
+    "article": "https://takeuforward.org/practice/dsa/minimum-and-maximum-in-bst",
+    "articleKind": "practice",
+    "articleRelated": true
+  },
+  "352": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-graph",
+    "articleRelated": true
+  }
+}
