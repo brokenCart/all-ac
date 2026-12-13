@@ -6,6 +6,7 @@ import { getSheet } from "@/lib/sheet";
 import { isDue, setActiveSheet, useHydrated, useStore } from "@/lib/store";
 import { useActiveSheet } from "@/lib/useSheet";
 import { DotMap } from "./DotMap";
+import { JUMP_EVENT } from "./Finder";
 import { ResetConfirm } from "./ResetProgress";
 import { ProblemTable } from "./ProblemTable";
 import { Standing } from "./Standing";
@@ -66,12 +67,24 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
   const selected = fromUrl >= 1 && fromUrl <= sheet.steps.length ? fromUrl : nextStep;
   const step = sheet.steps[selected - 1];
 
+  // #p-<n> in the URL (or a jump from search) highlights that problem and scrolls to it once it renders.
   useEffect(() => {
+    const go = (n: number) => {
+      setFilter("all");
+      setHighlight(n);
+      let tries = 0;
+      const tick = () => {
+        const el = document.getElementById(`p-${n}`);
+        if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
+        else if (tries++ < 30) requestAnimationFrame(tick);
+      };
+      requestAnimationFrame(tick);
+    };
     const m = window.location.hash.match(/^#p-(\d+)$/);
-    if (!m) return;
-    const n = Number(m[1]);
-    setHighlight(n);
-    requestAnimationFrame(() => document.getElementById(`p-${n}`)?.scrollIntoView({ block: "center" }));
+    if (m) go(Number(m[1]));
+    const onJump = (e: Event) => go((e as CustomEvent<number>).detail);
+    window.addEventListener(JUMP_EVENT, onJump);
+    return () => window.removeEventListener(JUMP_EVENT, onJump);
   }, [params]);
 
   function select(n: number, problem?: number) {

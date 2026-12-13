@@ -1,14 +1,17 @@
 "use client";
 
-import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { Check, CornerDownLeft, Search } from "lucide-react";
+import { ArrowRight, Check, Search } from "lucide-react";
 import { PROBLEMS_BY_KEY, SHEETS, UNIQUE_PROBLEMS, getSheet, levelLabel, levelTone, type Problem, type Sheet } from "@/lib/sheet";
 import { useActiveSheet } from "@/lib/useSheet";
 import { parseProblemLink, type ParsedLink } from "@/lib/platforms";
 import { addExtra, markSolved, useStore } from "@/lib/store";
 
 type Result = { kind: "problem"; p: Problem } | { kind: "extra"; link: ParsedLink };
+
+/** Fired when search opens a problem, so the map can highlight it even without a URL change. */
+export const JUMP_EVENT = "all-ac:jump";
 
 function search(q: string, sheet: Sheet): Result[] {
   const query = q.trim();
@@ -50,6 +53,11 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const listId = useId();
   const results = useMemo(() => search(q, sheet), [q, sheet]);
+  const router = useRouter();
+  const [mod, setMod] = useState("ctrl");
+  useEffect(() => {
+    if (/Mac|iPhone|iPad/.test(navigator.platform)) setMod("⌘");
+  }, []);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -78,13 +86,28 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
     };
   }, [disabled]);
 
-  function commit(r: Result | undefined) {
+  /** Open the problem's step on the map, scrolled to and highlighted (switching sheet if it lives elsewhere). */
+  function jump(p: Problem) {
+    router.push(`/?sheet=${p.sheetId}&step=${p.step}#p-${p.n}`, { scroll: false });
+    window.dispatchEvent(new CustomEvent(JUMP_EVENT, { detail: p.n }));
+    setOpen(false);
+    setQ("");
+    setSaid("");
+    inputRef.current?.blur();
+  }
+
+  function solve(p: Problem) {
+    const was = !!s.solved[p.key];
+    markSolved(p.key);
+    setSaid(was ? `#${p.n} ${p.name} was already solved` : `Solved #${p.n} ${p.name}`);
+  }
+
+  /** Enter or click opens a problem; with ctrl/⌘ (or the row's button) it marks it solved. Links log an off-sheet solve. */
+  function commit(r: Result | undefined, markInstead = false) {
     if (!r) return;
     if (r.kind === "problem") {
-      const was = !!s.solved[r.p.key];
-      markSolved(r.p.key);
-      setSaid(was ? `#${r.p.n} ${r.p.name} was already solved` : `Solved #${r.p.n} ${r.p.name}`);
-      setOpen(false);
+      if (markInstead) solve(r.p);
+      else jump(r.p);
     } else {
       const was = s.extras.some((e) => e.key === r.link.key);
       if (!was) addExtra({ key: r.link.key, url: r.link.url, title: r.link.title, platform: r.link.platform });
@@ -131,7 +154,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
               setActive((a) => Math.max(a - 1, 0));
             } else if (e.key === "Enter") {
               e.preventDefault();
-              commit(results[active]);
+              commit(results[active], e.metaKey || e.ctrlKey);
             } else if (e.key === "Escape") {
               if (q) setQ("");
               else inputRef.current?.blur();
@@ -212,28 +235,39 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
                   </span>
                   <span className="finder-act">
                     {done ? (
-                      <>
+                      <span className="finder-done">
                         <Check size={13} strokeWidth={2} aria-hidden /> solved
-                      </>
+                      </span>
                     ) : (
-                      <>
-                        <CornerDownLeft size={13} strokeWidth={1.75} aria-hidden /> mark solved
-                      </>
+                      <button
+                        type="button"
+                        className="finder-solve"
+                        tabIndex={-1}
+                        title={`Mark solved (${mod}+enter)`}
+                        onClick={(e) => {
+                          e.stopPropagation();
+                          solve(r.p);
+                        }}
+                      >
+                        mark solved
+                      </button>
                     )}
+                    <span className="finder-go" aria-hidden>
+                      open <ArrowRight size={13} strokeWidth={1.75} />
+                    </span>
                   </span>
                 </li>
               );
             })}
           </ul>
-          {results[active]?.kind === "problem" && (
+          {results.length > 0 && (
             <div className="finder-foot">
-              <Link
-                href={`/?sheet=${(results[active] as { p: Problem }).p.sheetId}&step=${(results[active] as { p: Problem }).p.step}#p-${(results[active] as { p: Problem }).p.n}`}
-                onClick={() => setOpen(false)}
-              >
-                open in step {String((results[active] as { p: Problem }).p.step).padStart(2, "0")}
-              </Link>
-              <span>↑↓ to move · enter to mark solved · esc to clear</span>
+              <span>
+                {results[active]?.kind === "extra"
+                  ? "enter log solve"
+                  : `enter open · ${mod}+enter mark solved`}
+              </span>
+              <span>↑↓ move · esc close</span>
             </div>
           )}
         </div>

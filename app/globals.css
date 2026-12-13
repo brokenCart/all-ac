@@ -348,13 +348,38 @@ kbd {
 .finder-act {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 12px;
   font-size: 12px;
   color: var(--dim);
   white-space: nowrap;
 }
-.finder-row[aria-selected="true"] .finder-act {
+.finder-solve {
+  background: none;
+  border: 1px solid var(--line-strong);
+  padding: 2px 8px;
+  font-size: 11px;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.finder-solve:hover {
   color: var(--amber);
+  border-color: var(--amber);
+}
+.finder-done,
+.finder-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+.finder-done {
+  color: var(--amber);
+}
+.finder-row[aria-selected="true"] .finder-go {
+  color: var(--amber);
+}
+.finder-row:not([aria-selected="true"]) .finder-go {
+  visibility: hidden;
 }
 .finder-row[data-done] .finder-act {
   color: var(--amber);
