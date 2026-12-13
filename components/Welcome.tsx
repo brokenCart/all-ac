@@ -91,11 +91,11 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
           <>
             {head("every problem you've solved, in one place")}
             <p className="wel-lede">
-              all-AC tracks the DSA problems you solve across curated sheets and the platforms they live on. Solve a
-              problem, tick it here, and see where you stand in every sheet at once.
+              Track the DSA problems you solve across sheets and platforms. Tick a problem once and see where you
+              stand in every sheet.
             </p>
             <p className="wel-aside">
-              AC is the judge&apos;s verdict for an accepted solution. The goal is all of them.
+              AC is the judge&apos;s verdict for an accepted solution.
             </p>
             <figure className="wel-shapes">
               <ul>
@@ -108,8 +108,8 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
                 ))}
               </ul>
               <figcaption className="faint">
-                The {SHEETS.length} sheets, drawn the way the map draws them: one row per step, one dot per problem.
-                Problems come from {PLATFORMS.join(", ")}.
+                Each sheet as the map draws it: a row per step, a dot per problem. Problems link to{" "}
+                {PLATFORMS.slice(0, -1).join(", ")} and {PLATFORMS.at(-1)}.
               </figcaption>
             </figure>
           </>
@@ -127,32 +127,32 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
             <dl className="wel-tour">
               <div>
                 <dt>map</dt>
-                <dd>Your sheet as dots, one row per step. Click a row to open its problems and tick them.</dd>
+                <dd>Your sheet as dots, a row per step. Open a row to tick its problems.</dd>
               </div>
               <div>
                 <dt>problems</dt>
-                <dd>The whole sheet as one list. Filter by level, status, name, topic or number.</dd>
+                <dd>The whole sheet as a list. Filter by level, status, name, topic or number.</dd>
               </div>
               <div>
                 <dt>revise</dt>
-                <dd>Revisits due today and coming up. The tab shows a count when something is due.</dd>
+                <dd>Revisits due today and coming up. The tab shows a count when any are due.</dd>
               </div>
               <div>
                 <dt>log</dt>
-                <dd>What you did, day by day. Export your progress as a backup, or import one.</dd>
+                <dd>What you did, by day. Export a backup or import one.</dd>
               </div>
               <div>
                 <dt>
                   <kbd>/</kbd> search
                 </dt>
                 <dd>
-                  Find any problem by name or number. Paste a problem link to log a solve that isn&apos;t on any
-                  sheet.
+                  Find a problem by name or number, or paste a problem link to log a solve from outside your
+                  sheets.
                 </dd>
               </div>
               <div>
                 <dt>sheet</dt>
-                <dd>Switch sheets any time. Solves carry over to every sheet that has the problem.</dd>
+                <dd>Switch sheets any time. Your solves carry over.</dd>
               </div>
             </dl>
             <p className="wel-aside">
@@ -165,7 +165,9 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
         {step === last && (
           <>
             {head("which sheet are you working through?")}
-            <p className="wel-lede">You can switch any time from the sheet menu. A problem in two sheets counts in both.</p>
+            <p className="wel-lede">
+              You can switch later from the sheet menu, and replay this tutorial from the link in the footer.
+            </p>
             <SheetChoice onPick={onPick} />
           </>
         )}
@@ -250,7 +252,7 @@ function TickOnce({ head }: { head: Head }) {
       </div>
       <p className="wel-aside" role="status">
         {done
-          ? `Lit in ${DEDUPE.length === 2 ? "both" : `all ${DEDUPE.length}`}. ${SHARED_KEYS.length} problems appear in more than one sheet, and each is ticked once.`
+          ? `Lit in ${DEDUPE.length === 2 ? "both" : `all ${DEDUPE.length}`}. ${SHARED_KEYS.length} problems are in more than one sheet, and each takes one tick.`
           : "Watch the two map rows."}
       </p>
     </>
@@ -316,8 +318,8 @@ function Revisit({ head }: { head: Head }) {
       </div>
       <p className="wel-aside" role="status">
         {queued
-          ? `Due on day ${DUE_DAYS.join(", ")}. Mark it revised each time; after the ${DUE_DAYS.length === 3 ? "third" : "last"}, it leaves the queue.`
-          : "Each dot is a day, starting from today. Queue the revisit to see when it comes back."}
+          ? `Due on days ${DUE_DAYS.slice(0, -1).join(", ")} and ${DUE_DAYS.at(-1)}. Mark it revised each time; after the last, it leaves the queue.`
+          : "Each dot is a day, starting today. Press revisit to see when it comes back."}
       </p>
     </>
   );
