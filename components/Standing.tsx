@@ -1,9 +1,10 @@
 "use client";
 
+import { RotateCcw } from "lucide-react";
 import { pad, type Sheet } from "@/lib/sheet";
 import { isDue, type State } from "@/lib/store";
 
-export function Standing({ s, sheet }: { s: State; sheet: Sheet }) {
+export function Standing({ s, sheet, onReset }: { s: State; sheet: Sheet; onReset?: () => void }) {
   const now = Date.now();
   const solved: Record<string, number> = {};
   let due = 0;
@@ -25,6 +26,11 @@ export function Standing({ s, sheet }: { s: State; sheet: Sheet }) {
           <span className="tnum">{pad(total)}</span>
           <span className="big-of">/{sheet.total}</span>
         </p>
+        {onReset && (
+          <button type="button" className="reset-sheet" disabled={total === 0} onClick={onReset}>
+            <RotateCcw size={12} strokeWidth={1.75} aria-hidden /> reset this sheet
+          </button>
+        )}
       </div>
       <dl className="standing-kv">
         {sheet.bands.map((b) => (

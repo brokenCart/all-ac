@@ -3,7 +3,7 @@
 import { useRef, useState } from "react";
 import { Download, RotateCcw, Upload, X } from "lucide-react";
 import { PROBLEMS_BY_KEY, levelLabel, levelTone } from "@/lib/sheet";
-import { ResetProgress } from "@/components/ResetProgress";
+import { ResetConfirm } from "@/components/ResetProgress";
 import { exportState, importState, removeExtra, useHydrated, useStore, type LogEvent } from "@/lib/store";
 
 const VERB: Record<LogEvent["kind"], string> = {
@@ -75,12 +75,13 @@ export default function LogPage() {
             type="button"
             className="btn btn-danger"
             aria-expanded={resetting}
+            disabled={Object.keys(s.solved).length === 0 && s.extras.length === 0 && s.log.length === 0}
             onClick={() => {
               setMsg(null);
               setResetting((r) => !r);
             }}
           >
-            <RotateCcw size={13} strokeWidth={1.75} aria-hidden /> reset
+            <RotateCcw size={13} strokeWidth={1.75} aria-hidden /> erase all progress
           </button>
           <input
             ref={fileRef}
@@ -95,7 +96,7 @@ export default function LogPage() {
           />
         </div>
         {resetting && (
-          <ResetProgress onDone={(text) => setMsg({ ok: true, text })} onClose={() => setResetting(false)} />
+          <ResetConfirm onDone={(text) => setMsg({ ok: true, text })} onClose={() => setResetting(false)} />
         )}
         {msg && (
           <p className={msg.ok ? "note" : "note note-err"} role={msg.ok ? "status" : "alert"}>

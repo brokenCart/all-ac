@@ -6,6 +6,7 @@ import { getSheet } from "@/lib/sheet";
 import { isDue, setActiveSheet, useHydrated, useStore } from "@/lib/store";
 import { useActiveSheet } from "@/lib/useSheet";
 import { DotMap } from "./DotMap";
+import { ResetConfirm } from "./ResetProgress";
 import { ProblemTable } from "./ProblemTable";
 import { Standing } from "./Standing";
 
@@ -38,6 +39,8 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
   const router = useRouter();
   const [filter, setFilter] = useState<Filter>("all");
   const [highlight, setHighlight] = useState<number | null>(null);
+  const [resetting, setResetting] = useState(false);
+  const [said, setSaid] = useState("");
 
   // Default to the first step with work left: that's where the user is in the sheet.
   // A ?sheet= link (from search) switches the active sheet.
@@ -95,8 +98,25 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
 
   return (
     <div className="mapview" data-ready={hydrated || undefined}>
-      <Standing s={s} sheet={sheet} />
-      {hydrated && !anySolved && (
+      <Standing
+        s={s}
+        sheet={sheet}
+        onReset={() => {
+          setSaid("");
+          setResetting(true);
+        }}
+      />
+      {resetting && (
+        <div className="reset-wrap">
+          <ResetConfirm sheet={sheet} onDone={setSaid} onClose={() => setResetting(false)} />
+        </div>
+      )}
+      {said && (
+        <p className="note reset-said" role="status">
+          {said}
+        </p>
+      )}
+      {hydrated && !anySolved && !said && (
         <p className="onboard">
           Nothing solved yet. Each dot below is one problem in the sheet. Tick problems in the table as you solve them,
           or press <kbd>/</kbd> to find one by name, number or link.
