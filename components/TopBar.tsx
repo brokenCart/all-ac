@@ -6,6 +6,7 @@ import { UNIQUE_PROBLEMS } from "@/lib/sheet";
 import { isDue, useStore } from "@/lib/store";
 import { Account } from "./Account";
 import { Finder } from "./Finder";
+import { useFirstRun } from "./FirstSheet";
 import { SheetPicker } from "./SheetPicker";
 import { LogoMark } from "./Logo";
 
@@ -21,6 +22,7 @@ export function TopBar() {
   const s = useStore();
   const now = Date.now();
   const due = UNIQUE_PROBLEMS.filter((p) => isDue(s.solved[p.key], now)).length;
+  const firstRun = useFirstRun();
 
   return (
     <header className="topbar">
@@ -31,6 +33,18 @@ export function TopBar() {
       <nav className="topnav" aria-label="Views">
         {NAV.map((n) => {
           const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
+          if (firstRun)
+            return (
+              <span
+                key={n.href}
+                className="topnav-link"
+                role="link"
+                aria-disabled="true"
+                title="Pick a sheet first"
+              >
+                {n.label}
+              </span>
+            );
           return (
             <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className="topnav-link">
               {n.label}
@@ -44,7 +58,7 @@ export function TopBar() {
         })}
       </nav>
       <SheetPicker />
-      <Finder />
+      <Finder disabled={firstRun} />
       <Account />
     </header>
   );

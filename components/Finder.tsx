@@ -39,7 +39,7 @@ function search(q: string, sheet: Sheet): Result[] {
   return out.map((p) => ({ kind: "problem", p }));
 }
 
-export function Finder() {
+export function Finder({ disabled = false }: { disabled?: boolean }) {
   const s = useStore();
   const sheet = useActiveSheet();
   const [q, setQ] = useState("");
@@ -97,7 +97,8 @@ export function Finder() {
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={showList && results[active] ? `${listId}-${active}` : undefined}
-          placeholder="find or log a problem"
+          placeholder={disabled ? "pick a sheet first" : "find or log a problem"}
+          disabled={disabled}
           value={q}
           onChange={(e) => {
             setQ(e.target.value);

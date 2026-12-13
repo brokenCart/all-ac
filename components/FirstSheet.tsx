@@ -10,10 +10,16 @@ import { SheetShape } from "./SheetShape";
  * First visit: before any view, ask which sheet to open. Afterwards the picked sheet is remembered
  * (State.activeSheet) and this never shows again. A shared ?sheet= link counts as the pick.
  */
-export function FirstRunGate({ children }: { children: React.ReactNode }) {
+/** True while the first-sheet question is on screen; the top bar disables views until it's answered. */
+export function useFirstRun(): boolean {
   const s = useStore();
   const hydrated = useHydrated();
-  const ask = hydrated && needsFirstSheet(s) && !new URLSearchParams(window.location.search).has("sheet");
+  return hydrated && needsFirstSheet(s) && !new URLSearchParams(window.location.search).has("sheet");
+}
+
+export function FirstRunGate({ children }: { children: React.ReactNode }) {
+  const hydrated = useHydrated();
+  const ask = useFirstRun();
 
   // The inline script in layout hides <main> for a brand-new visitor until this has decided what to show.
   useEffect(() => {
