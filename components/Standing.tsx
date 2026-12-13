@@ -24,7 +24,7 @@ export function Standing({ s, sheet, onReset }: { s: State; sheet: Sheet; onRese
       <div className="standing-main">
         <h1 className="label">solved · {sheet.short}</h1>
         <p className="big-count">
-          <span className="tnum">{pad(total)}</span>
+          <span className="tnum">{pad(total, String(sheet.total).length)}</span>
           <span className="big-of">/{sheet.total}</span>
         </p>
         {onReset && (
