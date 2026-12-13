@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { UNIQUE_PROBLEMS } from "@/lib/sheet";
 import { isDue, useStore } from "@/lib/store";
+import { Account } from "./Account";
 import { Finder } from "./Finder";
 import { SheetPicker } from "./SheetPicker";
 import { LogoMark } from "./Logo";
@@ -44,6 +45,7 @@ export function TopBar() {
       </nav>
       <SheetPicker />
       <Finder />
+      <Account />
     </header>
   );
 }

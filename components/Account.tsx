@@ -1,0 +1,166 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { ChevronDown } from "lucide-react";
+import { PROVIDERS, accountsEnabled, emailSignInLink, signInWith, signOut, useAccount } from "@/lib/sync";
+
+const PROVIDER_LABEL = { github: "GitHub", google: "Google" } as const;
+
+function ago(t: number | null, now: number) {
+  if (!t) return "";
+  const s = Math.round((now - t) / 1000);
+  if (s < 10) return "just now";
+  if (s < 60) return `${s}s ago`;
+  const m = Math.round(s / 60);
+  return m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`;
+}
+
+/** Top-bar account control: sign in to keep progress in an account, or see sync state and sign out. */
+export function Account() {
+  const acc = useAccount();
+  const [open, setOpen] = useState(false);
+  const [email, setEmail] = useState("");
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
+  const wrapRef = useRef<HTMLDivElement>(null);
+  const buttonRef = useRef<HTMLButtonElement>(null);
+
+  useEffect(() => {
+    if (!open) return;
+    const onDown = (e: PointerEvent) => {
+      if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        buttonRef.current?.focus();
+      }
+    };
+    window.addEventListener("pointerdown", onDown);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener("pointerdown", onDown);
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  if (!accountsEnabled || !acc.ready) return null;
+
+  async function run(fn: () => Promise<void>, done?: string) {
+    setBusy(true);
+    setNote(null);
+    try {
+      await fn();
+      if (done) setNote({ tone: "ok", text: done });
+    } catch (e) {
+      setNote({ tone: "err", text: e instanceof Error ? e.message : String(e) });
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  const user = acc.user;
+  const who = user ? (user.name ?? user.email?.split("@")[0] ?? "account") : null;
+  const statusText = !user
+    ? ""
+    : acc.status === "error"
+      ? (acc.error ?? "Not saved to your account")
+      : acc.status === "syncing"
+        ? "saving to your account…"
+        : `saved to your account ${ago(acc.syncedAt, Date.now())}`;
+
+  return (
+    <div className="picker account" ref={wrapRef}>
+      <button
+        ref={buttonRef}
+        type="button"
+        className="sheet-chip picker-button"
+        aria-haspopup="dialog"
+        aria-expanded={open}
+        onClick={() => {
+          setNote(null);
+          setOpen((o) => !o);
+        }}
+      >
+        {user ? (
+          <>
+            <span className="sync-dot" data-status={acc.status} aria-hidden />
+            <span className="picker-current">{who}</span>
+            <span className="sr-only">, {statusText}</span>
+          </>
+        ) : (
+          <span className="picker-current">sign in</span>
+        )}
+        <ChevronDown size={14} strokeWidth={1.75} aria-hidden className="picker-chev" />
+      </button>
+      {open && (
+        <div className="picker-pop account-pop" role="dialog" aria-label={user ? "Your account" : "Sign in"}>
+          {user ? (
+            <div className="account-body">
+              <p className="label">signed in</p>
+              <p className="account-who">{user.email ?? who}</p>
+              <p className={`account-status${acc.status === "error" ? " err" : ""}`} role="status">
+                {statusText}
+              </p>
+              <button type="button" className="chip" disabled={busy} onClick={() => run(signOut)}>
+                {busy ? "signing out…" : "sign out"}
+              </button>
+              <p className="account-fine">Signing out clears progress from this browser. It stays in your account.</p>
+            </div>
+          ) : (
+            <div className="account-body">
+              <p className="label">save progress to an account</p>
+              <p className="account-fine">
+                Your ticks are saved in this browser. Sign in and they follow you to any device; what you have here is
+                kept and added to the account.
+              </p>
+              <div className="account-providers">
+                {PROVIDERS.filter((p) => p !== "email").map((p) => (
+                  <button
+                    key={p}
+                    type="button"
+                    className="chip"
+                    disabled={busy}
+                    onClick={() => run(() => signInWith(p as "github" | "google"))}
+                  >
+                    continue with {PROVIDER_LABEL[p as "github" | "google"]}
+                  </button>
+                ))}
+              </div>
+              {PROVIDERS.includes("email") && (
+                <form
+                  className="account-email"
+                  onSubmit={(e) => {
+                    e.preventDefault();
+                    const to = email.trim();
+                    if (to) run(() => emailSignInLink(to), `Check ${to} for a sign-in link. It opens this page signed in.`);
+                  }}
+                >
+                  <label className="finder-box">
+                    <span className="sr-only">Email address</span>
+                    <input
+                      type="email"
+                      required
+                      autoComplete="email"
+                      placeholder="or your email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                    />
+                  </label>
+                  <button type="submit" className="chip" disabled={busy}>
+                    email me a link
+                  </button>
+                </form>
+              )}
+            </div>
+          )}
+          {note && (
+            <p className={`account-note${note.tone === "err" ? " err" : ""}`} role="status">
+              {note.text}
+            </p>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

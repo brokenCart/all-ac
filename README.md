@@ -12,7 +12,34 @@ npm install
 npm run dev        # http://localhost:3000
 ```
 
-Progress is saved in the browser (localStorage).
+Progress is saved in the browser (localStorage). Accounts are optional: with the Supabase variables
+below unset, the app runs browser-only and shows no sign-in.
+
+## Accounts (Supabase, free plan)
+
+Signing in keeps progress in an account so it follows you across devices. The first sign-in on a
+device adds that device's progress to the account; after that the newer copy wins.
+
+1. Create a project at [supabase.com](https://supabase.com).
+2. **SQL Editor → New query**: paste [`supabase/schema.sql`](supabase/schema.sql) and run it.
+3. **Project Settings → API**: copy the project URL and the publishable (or anon) key into
+   `.env.local` (see [`.env.example`](.env.example)).
+4. **Authentication → URL Configuration**: set Site URL to your deployed URL and add
+   `http://localhost:3000/**` and `https://<your-domain>/**` to Redirect URLs.
+5. **Authentication → Sign In / Providers**:
+   - Email is on by default. The built-in mailer sends only a few emails an hour; add your own SMTP
+     for real use.
+   - GitHub: create an OAuth app at GitHub → Settings → Developer settings → OAuth Apps, with the
+     callback URL Supabase shows you, then paste its client id and secret into Supabase.
+   - Google (optional): same idea with a Google Cloud OAuth client; then add `google` to
+     `NEXT_PUBLIC_AUTH_PROVIDERS`.
+
+## Deploy (Vercel, free Hobby plan)
+
+1. At [vercel.com/new](https://vercel.com/new), import this GitHub repo. The Next.js defaults work.
+2. Add the three `NEXT_PUBLIC_*` variables from `.env.example` under Environment Variables.
+3. Deploy. Every push to `main` redeploys.
+4. Put the deployed URL into Supabase's Site URL and Redirect URLs (step 4 above).
 
 ## Sheet data
 

@@ -41,6 +41,8 @@ export interface State {
   solved: Record<string, Entry>;
   extras: Extra[];
   log: LogEvent[];
+  /** Epoch ms of the last local change; account sync keeps whichever copy is newer. */
+  updatedAt?: number;
 }
 
 const EMPTY: State = { v: 1, solved: {}, extras: [], log: [] };
@@ -81,9 +83,38 @@ function persist() {
 }
 
 function set(next: State) {
+  commit({ ...next, updatedAt: Date.now() });
+}
+
+function commit(next: State) {
   state = next;
   persist();
   listeners.forEach((l) => l());
+}
+
+/** Current progress, read outside React (account sync). */
+export function getState(): State {
+  load();
+  return state;
+}
+
+/** Replace progress with a copy from elsewhere (the account), keeping its updatedAt. */
+export function replaceState(next: State) {
+  load();
+  commit(adoptExtras({ ...EMPTY, ...next }));
+}
+
+/** Forget this device's progress (on sign-out; the account keeps its copy). */
+export function clearState() {
+  load();
+  commit(EMPTY);
+}
+
+/** Listen for any progress change, outside React. */
+export function onStateChange(cb: () => void): () => void {
+  load();
+  listeners.add(cb);
+  return () => listeners.delete(cb);
 }
 
 function subscribe(cb: () => void) {
