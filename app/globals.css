@@ -1130,6 +1130,89 @@ a.pname:hover {
 .note-err {
   color: var(--err);
 }
+/* standing across every sheet, at the top of the log */
+.overall {
+  margin: 0 0 28px;
+  padding: 18px 0 22px;
+  border-bottom: 1px solid var(--line);
+}
+.overall-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 8px 40px;
+}
+.overall-head .label {
+  flex-basis: 100%;
+}
+.overall-count {
+  font: 400 33px/1.1 var(--font-pixel);
+}
+.overall-of {
+  margin-left: 10px;
+  font: 400 12px/1.55 var(--font-mono);
+  color: var(--dim);
+}
+.overall-platforms {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  padding-bottom: 6px;
+  font-size: 12px;
+}
+.overall-sheets {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 28px;
+  margin-top: 18px;
+}
+.overall-sheet {
+  display: grid;
+  gap: 8px;
+  align-content: start;
+  height: 100%;
+  padding: 12px 14px;
+  margin-left: -14px;
+  background: none;
+  border: 0;
+  text-align: left;
+  font-size: 12px;
+  cursor: pointer;
+  transition: border-color 150ms var(--ease), background-color 150ms var(--ease);
+}
+.overall-sheet:hover {
+  background: var(--panel);
+}
+.overall-name {
+  color: var(--ink);
+}
+.lshape {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 4px;
+}
+.lshape-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+  max-width: 300px;
+}
+.lshape-row span {
+  width: 3px;
+  height: 3px;
+  background: var(--dot-off);
+}
+.lshape-row span[data-on] {
+  background: var(--amber);
+}
+.everywhere {
+  font-size: 12px;
+  color: var(--dim);
+}
+.everywhere:hover {
+  color: var(--ink);
+}
 .log-grid {
   display: grid;
   grid-template-columns: 1fr 360px;

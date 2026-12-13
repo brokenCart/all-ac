@@ -4,25 +4,8 @@ import Link from "next/link";
 import { RotateCcw } from "lucide-react";
 import { UNIQUE_PROBLEMS, type Sheet } from "@/lib/sheet";
 import { isDue, type State } from "@/lib/store";
-
-/**
- * A count zero-padded to `width` digits, with the padding set in the unlit dot colour: the column keeps
- * its width, but "022" reads as 22 and an empty sheet as 0, not as a zeroed odometer.
- */
-export function Padded({ n, width }: { n: number; width: number }) {
-  const digits = String(n);
-  const lead = Math.max(0, width - digits.length);
-  return (
-    <span className="tnum" aria-label={digits}>
-      {lead > 0 && (
-        <span className="pad-lead" aria-hidden>
-          {"0".repeat(lead)}
-        </span>
-      )}
-      <span aria-hidden>{digits}</span>
-    </span>
-  );
-}
+import { uniqueSolved } from "./Overall";
+import { Padded } from "./Padded";
 
 const startOfToday = () => {
   const d = new Date();
@@ -59,6 +42,7 @@ export function Standing({ s, sheet, onReset }: { s: State; sheet: Sheet; onRese
   const dueAll = UNIQUE_PROBLEMS.filter((p) => isDue(s.solved[p.key], now)).length;
   const dueElsewhere = dueAll - due;
   const today = solvedToday(s);
+  const everywhere = uniqueSolved(s);
 
   return (
     <section className="standing" aria-label="Where you stand">
@@ -73,6 +57,11 @@ export function Standing({ s, sheet, onReset }: { s: State; sheet: Sheet; onRese
             <span className="today">
               <span className="amber tnum">+{today}</span> today
             </span>
+          )}
+          {everywhere > total && (
+            <Link className="everywhere" href="/log#overall-h">
+              <span className="tnum">{everywhere}</span> across all sheets
+            </Link>
           )}
           {onReset && (
             <button type="button" className="reset-sheet" disabled={total === 0} onClick={onReset}>

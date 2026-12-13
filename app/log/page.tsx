@@ -6,6 +6,7 @@ import { Download, RotateCcw, Upload, X } from "lucide-react";
 import { ENTRIES_BY_KEY, PROBLEMS_BY_KEY, getSheet, levelLabel, levelTone } from "@/lib/sheet";
 import { useActiveSheet } from "@/lib/useSheet";
 import { useFirstRun } from "@/components/FirstSheet";
+import { Overall } from "@/components/Overall";
 import { ResetConfirm, useReturnFocus } from "@/components/ResetProgress";
 import {
   applyBackup,
@@ -145,6 +146,8 @@ export default function LogPage() {
           </p>
         )}
       </header>
+
+      {hydrated && !isEmpty(s) && <Overall s={s} />}
 
       <div className="log-grid">
         <section aria-labelledby="act-h">
