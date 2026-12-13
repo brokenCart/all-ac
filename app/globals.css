@@ -1073,7 +1073,8 @@ a.pname:hover {
     --gutter: 16px;
   }
   .topbar {
-    /* three rows tall here: pinning it would cost a fifth of the screen */
+    /* two rows tall here and it scrolls away; the views live in the bottom tab bar */
+    row-gap: 10px;
     position: relative;
     padding-top: 12px;
     padding-bottom: 12px;
@@ -1084,11 +1085,41 @@ a.pname:hover {
   .brand {
     font-size: 18px;
   }
+  /* views move to a tab bar fixed at the bottom, within thumb reach; the header keeps two rows */
   .topnav {
-    order: 3;
-    width: 100%;
-    margin: 0 -12px;
-    overflow-x: auto;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 25;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    padding-bottom: env(safe-area-inset-bottom);
+    background: var(--bg);
+    border-top: 1px solid var(--line-strong);
+  }
+  .topnav-link {
+    justify-content: center;
+    gap: 6px;
+    min-height: 52px;
+    padding: 0 4px;
+  }
+  .topnav-link[aria-current="page"]::before {
+    /* the active tab's mark: a short amber line on the bar's top edge, in place of the ">" prompt */
+    content: "";
+    left: 30%;
+    right: 30%;
+    top: -1px;
+    height: 2px;
+    background: var(--amber);
+  }
+  body {
+    padding-bottom: calc(53px + env(safe-area-inset-bottom));
+  }
+  /* while typing, the keyboard is up: the bar would only sit on top of it */
+  body:has(input:focus) .topnav {
+    visibility: hidden;
   }
   /* sheet + account share the last row: sheet fills it, account sits flush right */
   .picker {
@@ -1110,7 +1141,7 @@ a.pname:hover {
   }
   .finder {
     width: auto;
-    flex: 1;
+    flex: 1 1 180px; /* wide enough that the sheet button can't join this row */
     min-width: 0;
     max-width: 260px;
   }

@@ -206,7 +206,7 @@ A warm near-black ground with bone ink and one amber lamp; rust appears only for
 
 The layout is full-bleed with a 40px side gutter (16px under 760px) rather than a centered column, because the dot field should use the width it has. The page stacks a sticky top bar, the standing strip, the full-width dot map, and then the selected step's table. Spacing stays tight inside groups (3px between dots, 6 to 8px within controls, 12px between related controls) and opens up between bands (18 to 28px around the standing strip and section heads, 36px between blocks on revise).
 
-Breakpoints: at 1100px the top bar wraps and the log's two columns stack; at 760px the gutter drops to 16px, the top bar stops sticking (it is three rows tall there), the problem table becomes stacked rows and map rows move their dots to a second line. Paragraphs are capped at 60 to 88ch. Table headers stick under the top bar only above 1100px, where the bar is one row (67px).
+Breakpoints: at 1100px the top bar wraps and the log's two columns stack; at 760px the gutter drops to 16px, the views move to a bottom tab bar (four equal 52px tabs, fixed, hidden while an input has focus) and the top bar drops to two rows (brand and search, then sheet and account) and stops sticking, the problem table becomes stacked rows and map rows move their dots to a second line. Paragraphs are capped at 60 to 88ch. Table headers stick under the top bar only above 1100px, where the bar is one row (67px).
 
 ## Elevation & Depth
 
@@ -245,7 +245,7 @@ An 18px square with a Hairline Strong border. When solved it fills amber with a 
 Transparent, square fields with a Hairline Strong border, Bone Dim placeholder and an amber caret. The border turns amber while focused. The finder input sits inside a bordered box with a search icon and a `/` key hint, which is hidden on touch.
 
 ### Navigation
-Lowercase text links in Bone Dim that turn Bone on hover. The active view is amber with a `>` prompt drawn in the link's padding, so the other links never shift. The revise link carries an amber count badge (pixel type, zero-padded). Before a sheet is picked, sheet views show Ash Off and are inert.
+Lowercase text links in Bone Dim that turn Bone on hover. The active view is amber with a `>` prompt drawn in the link's padding, so the other links never shift. The revise link carries an amber count badge (pixel type, zero-padded). Under 760px the links become a bottom tab bar of four equal tabs; the active tab is amber with a 2px amber line on the bar's top edge instead of the `>`. Before a sheet is picked, sheet views show Ash Off and are inert.
 
 ### Popovers
 The sheet picker, finder results and account panel: Ember Panel with a Hairline Strong border and the popover lift. Rows are separated by Hairlines, the active option is Ember Tint, and a footer gives the keyboard hints in Small text.
