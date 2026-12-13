@@ -1768,9 +1768,10 @@ html[data-booting] .site-foot {
   flex: none;
   background: var(--amber);
 }
+/* bone, not amber: an amber outline is the map's "revise due" glyph */
 .sync-dot[data-status="syncing"] {
   background: transparent;
-  box-shadow: inset 0 0 0 1px var(--amber);
+  box-shadow: inset 0 0 0 1px var(--ink);
 }
 .sync-dot[data-status="error"] {
   background: var(--err);

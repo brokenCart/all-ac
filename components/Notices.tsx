@@ -1,14 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Undo2, X } from "lucide-react";
 import { dismissUndo, undoLast, useStorageOk, useUndo } from "@/lib/store";
+import { accountsEnabled, retrySync, useAccount } from "@/lib/sync";
 
 const UNDO_FOR = 8000;
 
 /**
- * Page-wide notices under the top bar: a warning when this browser stops saving, and a short-lived
- * "undo" for the last change that removed something (an untick, a reset, an import).
+ * Page-wide notices under the top bar: a warning when this browser stops saving or the account stops
+ * syncing, and a short-lived "undo" for the last change that removed something (an untick, a reset,
+ * an import).
  */
 export function Notices() {
   const storageOk = useStorageOk();
@@ -29,6 +31,7 @@ export function Notices() {
           tab. Export from the log page or sign in to keep them.
         </p>
       )}
+      {accountsEnabled && <SyncNotice />}
       <div className="toast-slot" aria-live="polite">
         {undo && (
           <div className="toast" key={undo.id}>
@@ -43,5 +46,30 @@ export function Notices() {
         )}
       </div>
     </>
+  );
+}
+
+/** A failed save or pull stays on screen, in plain words, with a way to try again. */
+function SyncNotice() {
+  const acc = useAccount();
+  const [retrying, setRetrying] = useState(false);
+  if (!acc.user || acc.status === "synced" || (acc.status === "syncing" && !retrying)) return null;
+  if (acc.status === "syncing") return <p className="notice">Trying again…</p>;
+  return (
+    <p className="notice notice-err" role="alert" title={acc.errorDetail ?? undefined}>
+      {acc.error}
+      <button
+        type="button"
+        className="notice-act"
+        disabled={retrying}
+        onClick={async () => {
+          setRetrying(true);
+          await retrySync();
+          setRetrying(false);
+        }}
+      >
+        try again
+      </button>
+    </p>
   );
 }

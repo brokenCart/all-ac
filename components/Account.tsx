@@ -8,6 +8,7 @@ import {
   accountsEnabled,
   dismissSignInError,
   emailSignInLink,
+  retrySync,
   signInWith,
   signOut,
   useAccount,
@@ -128,6 +129,12 @@ export function Account() {
               <p className={`account-status${acc.status === "error" ? " err" : ""}`} role="status">
                 {statusText}
               </p>
+              {acc.status === "error" && acc.errorDetail && <p className="account-fine">{acc.errorDetail}</p>}
+              {acc.status === "error" && (
+                <button type="button" className="chip" disabled={busy} onClick={() => run(retrySync)}>
+                  try again
+                </button>
+              )}
               <button type="button" className="chip" disabled={busy} onClick={() => run(signOut)}>
                 {busy ? "signing out…" : "sign out"}
               </button>
