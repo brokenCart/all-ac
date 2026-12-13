@@ -1100,6 +1100,23 @@ a.pname:hover {
 .finder-solve:active {
   background-color: var(--tint);
 }
+.btn-quiet {
+  border-color: transparent;
+  color: var(--dim);
+}
+.btn-quiet:hover {
+  color: var(--ink);
+}
+.link-btn {
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-underline-offset: 3px;
+  cursor: pointer;
+}
 .head-actions {
   margin-left: auto;
   display: flex;
@@ -2210,7 +2227,8 @@ html[data-booting] .boot-loader {
     padding: 0 12px;
   }
   /* key hints mean nothing without a keyboard */
-  .finder-foot {
+  .finder-foot,
+  .hint-kbd {
     display: none;
   }
   .tick::before {
@@ -2218,7 +2236,8 @@ html[data-booting] .boot-loader {
     position: absolute;
     inset: -11px;
   }
-  .seg button {
+  .seg button,
+  .check {
     min-height: 36px;
   }
   .chip {

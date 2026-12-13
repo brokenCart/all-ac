@@ -8,6 +8,7 @@ import {
   daysUntil,
   isDue,
   markForgot,
+  markManySolved,
   markRevised,
   REVISIT_DAYS,
   reviseNow,
@@ -157,11 +158,30 @@ export function ProblemTable({
   s: State;
   highlight?: number | null;
   showStep?: boolean;
-  emptyText: string;
+  emptyText: React.ReactNode;
 }) {
   const now = Date.now();
   const count = groups.reduce((n, g) => n + g.problems.length, 0);
+  // Shift+click on a second box ticks every unticked problem between it and the last box clicked. The
+  // rows are remembered as they were at that click: under "to do" the ticked row has since gone.
+  const lastTicked = useRef<{ key: string; order: string[] } | null>(null);
   if (count === 0) return <p className="empty">{emptyText}</p>;
+
+  function tick(p: Problem, shift: boolean) {
+    const order = groups.flatMap((g) => g.problems.map((q) => q.key));
+    const prev = lastTicked.current;
+    lastTicked.current = { key: p.key, order };
+    if (shift && prev && prev.key !== p.key && !s.solved[p.key]) {
+      const from = prev.order.indexOf(prev.key);
+      const to = prev.order.indexOf(p.key);
+      if (from >= 0 && to >= 0) {
+        const [a, b] = from < to ? [from, to] : [to, from];
+        markManySolved(prev.order.slice(a, b + 1));
+        return;
+      }
+    }
+    toggleSolved(p.key);
+  }
 
   return (
     <table className="ptable">
@@ -205,7 +225,7 @@ export function ProblemTable({
                       className="tick"
                       aria-pressed={done}
                       aria-label={done ? `Mark #${p.n} ${p.name} as not solved` : `Mark #${p.n} ${p.name} as solved`}
-                      onClick={() => toggleSolved(p.key)}
+                      onClick={(e) => tick(p, e.shiftKey)}
                     >
                       {done && <Check size={12} strokeWidth={2.5} aria-hidden />}
                     </button>

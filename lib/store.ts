@@ -255,6 +255,24 @@ export function toggleSolved(key: string) {
   }
 }
 
+/** Tick several problems at once (a range on the table); returns how many were newly solved. */
+export function markManySolved(keys: Iterable<string>): number {
+  load();
+  const s = state;
+  const t = Date.now();
+  const solved = { ...s.solved };
+  let log = s.log;
+  let n = 0;
+  for (const key of new Set(keys)) {
+    if (solved[key]) continue;
+    solved[key] = { solvedAt: t };
+    log = [{ t, kind: "solved" as const, key }, ...log];
+    n += 1;
+  }
+  if (n) setUndoable(`ticked ${n} problems`, { ...s, solved, log: log.slice(0, 2000) });
+  return n;
+}
+
 export function markSolved(key: string) {
   load();
   if (!state.solved[key]) toggleSolved(key);

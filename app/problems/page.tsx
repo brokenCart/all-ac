@@ -1,29 +1,74 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
+import { Suspense, useMemo, useState } from "react";
+import { X } from "lucide-react";
 import { useActiveSheet } from "@/lib/useSheet";
 import { isDue, useStore } from "@/lib/store";
 import { ProblemTable } from "@/components/ProblemTable";
 
 type Status = "all" | "todo" | "solved" | "due";
+const STATUSES: [Status, string][] = [
+  ["all", "any status"],
+  ["todo", "to do"],
+  ["solved", "solved"],
+  ["due", "revise due"],
+];
 
+const NO_PARAMS = new URLSearchParams();
+
+/** Static HTML renders with no filters; the client swaps in the ones from the URL. */
 export default function ProblemsPage() {
+  return (
+    <Suspense fallback={<Problems params={NO_PARAMS} />}>
+      <ProblemsWithParams />
+    </Suspense>
+  );
+}
+
+function ProblemsWithParams() {
+  return <Problems params={useSearchParams()} />;
+}
+
+/**
+ * Filters live in the address (?q=&level=&status=&linked=1), so leaving the page and coming back,
+ * reloading or sharing the link keeps them.
+ */
+function Problems({ params }: { params: Pick<URLSearchParams, "get" | "toString"> }) {
   const s = useStore();
   const sheet = useActiveSheet();
-  const [prevSheetId, setPrevSheetId] = useState(sheet.id);
-  const [q, setQ] = useState("");
-  const [band, setBand] = useState<string>("all");
-  const [status, setStatus] = useState<Status>("all");
-  const [hasPractice, setHasPractice] = useState(false);
+  const router = useRouter();
+  const path = usePathname();
+  // The text filter updates on every keystroke, so it is held here and mirrored to the URL.
+  const [q, setQState] = useState(() => params.get("q") ?? "");
 
+  const band = params.get("level") ?? "all";
+  const statusParam = params.get("status");
+  const status: Status = STATUSES.some(([id]) => id === statusParam) ? (statusParam as Status) : "all";
   const hasUnlinked = sheet.problems.some((p) => !p.practice);
-  if (prevSheetId !== sheet.id) {
-    setPrevSheetId(sheet.id);
-    if (band !== "all" && !sheet.bands.some((b) => b.id === band)) setBand("all");
-    if (!hasUnlinked && hasPractice) setHasPractice(false);
-  }
   const activeBand = sheet.bands.some((b) => b.id === band) ? band : "all";
-  const activeHasPractice = hasUnlinked && hasPractice;
+  const activeHasPractice = hasUnlinked && params.get("linked") === "1";
+  const filtered = !!q.trim() || activeBand !== "all" || status !== "all" || activeHasPractice;
+
+  function setParam(patch: Record<string, string | null>) {
+    const next = new URLSearchParams(params.toString());
+    for (const [k, v] of Object.entries(patch)) {
+      if (v === null) next.delete(k);
+      else next.set(k, v);
+    }
+    const qs = next.toString();
+    router.replace(qs ? `${path}?${qs}` : path, { scroll: false });
+  }
+
+  function setQ(v: string) {
+    setQState(v);
+    setParam({ q: v.trim() ? v : null });
+  }
+
+  function clearFilters() {
+    setQState("");
+    router.replace(path, { scroll: false });
+  }
 
   const now = Date.now();
   const groups = useMemo(() => {
@@ -55,6 +100,7 @@ export default function ProblemsPage() {
         <h1 className="page-title">problems · {sheet.short}</h1>
         <p className="detail-meta tnum">
           showing {shown} of {sheet.total}
+          <span className="hint-kbd"> · shift+click a second box to tick everything between</span>
         </p>
       </header>
       <div className="filters" role="search">
@@ -63,40 +109,59 @@ export default function ProblemsPage() {
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="filter by name, topic or #number" />
         </label>
         {sheet.bands.length > 0 && (
-        <div className="seg" role="group" aria-label="Level">
-          {[{ id: "all", label: "all" }, ...sheet.bands].map((b) => (
-            <button key={b.id} type="button" aria-pressed={activeBand === b.id} onClick={() => setBand(b.id)}>
-              {b.label}
-            </button>
-          ))}
-        </div>
+          <div className="seg" role="group" aria-label="Level">
+            {[{ id: "all", label: "all" }, ...sheet.bands].map((b) => (
+              <button
+                key={b.id}
+                type="button"
+                aria-pressed={activeBand === b.id}
+                onClick={() => setParam({ level: b.id === "all" ? null : b.id })}
+              >
+                {b.label}
+              </button>
+            ))}
+          </div>
         )}
         <div className="seg" role="group" aria-label="Status">
-          {(
-            [
-              ["all", "any status"],
-              ["todo", "to do"],
-              ["solved", "solved"],
-              ["due", "revise due"],
-            ] as [Status, string][]
-          ).map(([id, label]) => (
-            <button key={id} type="button" aria-pressed={status === id} onClick={() => setStatus(id)}>
+          {STATUSES.map(([id, label]) => (
+            <button
+              key={id}
+              type="button"
+              aria-pressed={status === id}
+              onClick={() => setParam({ status: id === "all" ? null : id })}
+            >
               {label}
             </button>
           ))}
         </div>
         {hasUnlinked && (
           <label className="check">
-            <input type="checkbox" checked={activeHasPractice} onChange={(e) => setHasPractice(e.target.checked)} />
+            <input
+              type="checkbox"
+              checked={activeHasPractice}
+              onChange={(e) => setParam({ linked: e.target.checked ? "1" : null })}
+            />
             has practice link
           </label>
+        )}
+        {filtered && (
+          <button type="button" className="btn btn-quiet" onClick={clearFilters}>
+            <X size={13} strokeWidth={1.75} aria-hidden /> clear filters
+          </button>
         )}
       </div>
       <ProblemTable
         groups={groups}
         s={s}
         showStep={false}
-        emptyText="No problems match these filters."
+        emptyText={
+          <>
+            No problems match these filters.{" "}
+            <button type="button" className="link-btn" onClick={clearFilters}>
+              clear filters
+            </button>
+          </>
+        }
       />
     </div>
   );
