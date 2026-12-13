@@ -5,6 +5,7 @@ import "./globals.css";
 import { TopBar } from "@/components/TopBar";
 import { Loader } from "@/components/Loader";
 import { FirstRunGate } from "@/components/FirstSheet";
+import { Footer } from "@/components/Footer";
 
 export const metadata: Metadata = {
   title: { default: "all-AC", template: "%s · all-AC" },
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main">
           <FirstRunGate>{children}</FirstRunGate>
         </main>
+        <Footer />
       </body>
     </html>
   );

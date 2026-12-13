@@ -179,7 +179,7 @@ A warm near-black ground with bone ink and one amber lamp; rust appears only for
 - **Dot Off / Dot Hover** (#3d3830 / #4a443a): unlit dots, and unlit dots inside a hovered map row.
 
 ### Named Rules
-**The One Lamp Rule.** Amber means solved, selected or "act here". If something is amber, it must be one of those three; decorative amber is forbidden, so that a glance at the field reads true.
+**The One Lamp Rule.** Amber means solved, selected or "act here". If something is amber, it must be one of those three; decorative amber is forbidden, so that a glance at the field reads true. The brand marks (the logo's lit dots and the footer's pixel heart) are the only exception.
 
 **The Rust Is Difficulty Rule.** Hard Rust marks hard problems only. Errors use Error Flare, and medium uses amber.
 
@@ -249,6 +249,9 @@ Lowercase text links in Bone Dim that turn Bone on hover. The active view is amb
 
 ### Popovers
 The sheet picker, finder results and account panel: Ember Panel with a Hairline Strong border and the popover lift. Rows are separated by Hairlines, the active option is Ember Tint, and a footer gives the keyboard hints in Small text.
+
+### Footer
+A quiet closing line on every page, above a Hairline rule: "made with [pixel heart] by brokenCart" on the left and the GitHub mark with "all-AC on GitHub" on the right, in 12px Bone Dim with Bone links that turn amber on hover. The heart is a 7×6 grid of 2px amber squares with a 1px bone glint, drawn like the logo; it stacks under 760px.
 
 ### Problem Table
 Uppercase Label headers over a Hairline Strong rule, with rows on Hairline rules. Rows are grouped by section with a solved/total count. Rows tint Ember Panel on hover, and a highlighted (jumped-to) row is Ember Tint. Under 760px each row becomes a stacked grid: tick, name, level and revisit, then links.

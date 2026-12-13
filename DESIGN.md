@@ -169,5 +169,5 @@ Do:
 - Do keep readable text at Bone Faint (#837c6f) or brighter, and use Ash Off (#5f594e) only for disabled controls.
 - Do show standing as lit dots in the field; a new view that summarizes progress should use dots, not a bar.
 - (+1 more)
-Components (17): Dot Map (signature), Buttons, Chips, Segmented Filters, Tick, Inputs, Navigation, Popovers, Problem Table, Dot Map Row, Button, Danger Button, Due Chip, Revisit Offer, Segmented Filter, Finder Input, Top Nav
+Components (18): Dot Map (signature), Buttons, Chips, Segmented Filters, Tick, Inputs, Navigation, Popovers, Footer, Problem Table, Dot Map Row, Button, Danger Button, Due Chip, Revisit Offer, Segmented Filter, Finder Input, Top Nav
 Full: .impeccable/design-full.md (read a section when you need its detail)

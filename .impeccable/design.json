@@ -1,6 +1,6 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-13T13:11:07+00:00",
+  "generatedAt": "2026-12-13T13:13:39+00:00",
   "title": "Design System: all-AC",
   "extensions": {
     "colorMeta": {
@@ -376,7 +376,7 @@
     "rules": [
       {
         "name": "The One Lamp Rule",
-        "body": "Amber means solved, selected or \"act here\". If something is amber, it must be one of those three; decorative amber is forbidden, so that a glance at the field reads true.",
+        "body": "Amber means solved, selected or \"act here\". If something is amber, it must be one of those three; decorative amber is forbidden, so that a glance at the field reads true. The brand marks (the logo's lit dots and the footer's pixel heart) are the only exception.",
         "section": "colors"
       },
       {
