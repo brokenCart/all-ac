@@ -347,7 +347,7 @@ kbd {
 }
 .finder-row {
   display: grid;
-  grid-template-columns: 64px 1fr auto;
+  grid-template-columns: minmax(64px, max-content) 1fr auto;
   gap: 12px;
   align-items: center;
   padding: 10px 14px;
@@ -368,6 +368,9 @@ kbd {
   font-weight: 400;
   font-size: 11px;
   color: var(--dim);
+}
+.finder-sub-num {
+  display: none;
 }
 .finder-act {
   display: inline-flex;
@@ -425,6 +428,9 @@ kbd {
   color: var(--ink);
 }
 .finder-said {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   position: absolute;
   top: calc(100% + 6px);
   right: 0;
@@ -561,6 +567,35 @@ main {
 }
 .kv-of {
   font-size: 14px;
+  color: var(--dim);
+}
+/* zero padding keeps columns steady; it's drawn unlit so the real number leads */
+.pad-lead {
+  color: var(--dot-off);
+}
+.kv-note {
+  margin-top: 4px;
+  font-size: 11px;
+}
+.kv-note a {
+  color: var(--dim);
+}
+.kv-note a:hover {
+  color: var(--ink);
+}
+.standing-kv .label a {
+  color: inherit;
+  text-decoration: underline dotted;
+  text-decoration-color: var(--line-strong);
+}
+.standing-foot {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 12px;
+}
+.today {
+  font-size: 12px;
   color: var(--dim);
 }
 .legend {
@@ -1229,6 +1264,20 @@ a.pname:hover {
   }
   .picker-button .picker-chev {
     margin-left: auto;
+  }
+  /* the number moves into the sub line, so the name gets the row's width */
+  .finder-row {
+    grid-template-columns: 1fr auto;
+    padding: 10px 12px;
+  }
+  .finder-num {
+    display: none;
+  }
+  .finder-sub-num {
+    display: inline;
+  }
+  .finder-go {
+    display: none;
   }
   .finder {
     width: auto;
@@ -1981,7 +2030,6 @@ html[data-booting] .site-foot {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 12px;
   padding: 0;
   background: none;
   border: 0;
@@ -2092,6 +2140,14 @@ html[data-booting] .boot-loader {
 /* ── touch ───────────────────────────────────────────── */
 /* fingers need ~40px targets; grow the hit area, not the drawing */
 @media (pointer: coarse) {
+  .finder-solve {
+    min-height: 40px;
+    padding: 0 12px;
+  }
+  /* key hints mean nothing without a keyboard */
+  .finder-foot {
+    display: none;
+  }
   .tick::before {
     content: "";
     position: absolute;

@@ -49,7 +49,11 @@ export function TopBar() {
             <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className="topnav-link">
               {n.label}
               {n.href === "/revise" && due > 0 && (
-                <span className="topnav-count" aria-label={`${due} due`}>
+                <span
+                  className="topnav-count"
+                  aria-label={`${due} due across all sheets`}
+                  title={`${due} revisits due across all your sheets`}
+                >
                   {String(due).padStart(2, "0")}
                 </span>
               )}

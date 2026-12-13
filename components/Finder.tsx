@@ -13,11 +13,18 @@ type Result = { kind: "problem"; p: Problem } | { kind: "extra"; link: ParsedLin
 /** Fired when search opens a problem, so the map can highlight it even without a URL change. */
 export const JUMP_EVENT = "all-ac:jump";
 
+/** The query is a pasted problem URL (not a name that happens to parse). */
+function linkIn(q: string): ParsedLink | null {
+  const query = q.trim();
+  const link = parseProblemLink(query);
+  return link && /^(https?:\/\/|www\.|(?:[a-z0-9-]+\.)+(com|org|jp|fi)\/)/i.test(query) ? link : null;
+}
+
 function search(q: string, sheet: Sheet): Result[] {
   const query = q.trim();
   if (!query) return [];
-  const link = parseProblemLink(query);
-  if (link && /^(https?:\/\/|www\.|(?:[a-z0-9-]+\.)+(com|org|jp|fi)\/)/i.test(query)) {
+  const link = linkIn(query);
+  if (link) {
     const onSheet = sheet.problems.find((p) => p.key === link.key) ?? PROBLEMS_BY_KEY.get(link.key);
     return onSheet ? [{ kind: "problem", p: onSheet }] : [{ kind: "extra", link }];
   }
@@ -55,9 +62,17 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
   const results = useMemo(() => search(q, sheet), [q, sheet]);
   const router = useRouter();
   const [mod, setMod] = useState("ctrl");
+  const [narrow, setNarrow] = useState(false);
   useEffect(() => {
     if (/Mac|iPhone|iPad/.test(navigator.platform)) setMod("⌘");
+    const mq = window.matchMedia("(max-width: 760px)");
+    const sync = () => setNarrow(mq.matches);
+    sync();
+    mq.addEventListener("change", sync);
+    return () => mq.removeEventListener("change", sync);
   }, []);
+  // A pasted link almost always means "I just solved this": Enter logs it, shift+enter opens it.
+  const linkMode = !!linkIn(q);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -100,13 +115,20 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
     const was = !!s.solved[p.key];
     markSolved(p.key);
     setSaid(was ? `#${p.n} ${p.name} was already solved` : `Solved #${p.n} ${p.name}`);
+    if (linkMode) {
+      setQ("");
+      setOpen(false);
+    }
   }
 
-  /** Enter or click opens a problem; with ctrl/⌘ (or the row's button) it marks it solved. Links log an off-sheet solve. */
-  function commit(r: Result | undefined, markInstead = false) {
+  /**
+   * Searching by name: Enter or click opens the problem, ctrl/⌘+enter (or the row's button) marks it
+   * solved. A pasted link: Enter or click marks it solved (or logs an off-sheet solve), shift+enter opens.
+   */
+  function commit(r: Result | undefined, mods: { mark?: boolean; open?: boolean } = {}) {
     if (!r) return;
     if (r.kind === "problem") {
-      if (markInstead) solve(r.p);
+      if (linkMode ? !mods.open : mods.mark) solve(r.p);
       else jump(r.p);
     } else {
       const was = s.extras.some((e) => e.key === r.link.key);
@@ -135,7 +157,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={showList && results[active] ? `${listId}-${active}` : undefined}
-          placeholder={disabled ? "pick a sheet first" : "find or log a problem"}
+          placeholder={disabled ? "pick a sheet first" : narrow ? "find or paste a link" : "find or log a problem"}
           disabled={disabled}
           value={q}
           onChange={(e) => {
@@ -154,7 +176,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
               setActive((a) => Math.max(a - 1, 0));
             } else if (e.key === "Enter") {
               e.preventDefault();
-              commit(results[active], e.metaKey || e.ctrlKey);
+              commit(results[active], { mark: e.metaKey || e.ctrlKey, open: e.shiftKey });
             } else if (e.key === "Escape") {
               if (q) setQ("");
               else inputRef.current?.blur();
@@ -192,7 +214,9 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
                     <span className="finder-num">{r.link.platform}</span>
                     <span className="finder-name">
                       {r.link.title}
-                      <span className="finder-sub">not on any sheet</span>
+                      <span className="finder-sub">
+                        <span className="finder-sub-num">{r.link.platform} · </span>not on any sheet
+                      </span>
                     </span>
                     <span className="finder-act">
                       {logged ? (
@@ -222,6 +246,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
                   <span className="finder-name">
                     {r.p.name}
                     <span className="finder-sub">
+                      <span className="finder-sub-num">#{r.p.n} · </span>
                       {SHEETS.length > 1 && <>{getSheet(r.p.sheetId).short} · </>}
                       {getSheet(r.p.sheetId).steps[r.p.step - 1].short}
                       {levelLabel(r.p) && (
@@ -242,7 +267,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
                         type="button"
                         className="finder-solve"
                         tabIndex={-1}
-                        title={`Mark solved (${mod}+enter)`}
+                        title={linkMode ? "Mark solved (enter)" : `Mark solved (${mod}+enter)`}
                         onClick={(e) => {
                           e.stopPropagation();
                           solve(r.p);
@@ -251,9 +276,11 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
                         mark solved
                       </button>
                     )}
-                    <span className="finder-go" aria-hidden>
-                      open <ArrowRight size={13} strokeWidth={1.75} />
-                    </span>
+                    {!linkMode && (
+                      <span className="finder-go" aria-hidden>
+                        open <ArrowRight size={13} strokeWidth={1.75} />
+                      </span>
+                    )}
                   </span>
                 </li>
               );
@@ -264,7 +291,9 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
               <span>
                 {results[active]?.kind === "extra"
                   ? "enter log solve"
-                  : `enter open · ${mod}+enter mark solved`}
+                  : linkMode
+                    ? "enter mark solved · shift+enter open"
+                    : `enter open · ${mod}+enter mark solved`}
               </span>
               <span>↑↓ move · esc close</span>
             </div>
@@ -274,7 +303,12 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
       <p className="sr-only" aria-live="polite">
         {said}
       </p>
-      {said && !showList && <p className="finder-said">{said}</p>}
+      {said && !showList && (
+        <p className="finder-said" key={said}>
+          <span className="dot" data-s="solved" data-new aria-hidden />
+          {said}
+        </p>
+      )}
     </div>
   );
 }
