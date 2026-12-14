@@ -960,11 +960,12 @@ a.pname:hover {
 .ilink-icon {
   margin-right: 10px;
 }
-/* a missing link keeps its slot so columns line up, but shows and says nothing */
+/* a missing link keeps its slot so columns line up, marked with a faint dash (screen readers skip it) */
 .ilink-none {
-  visibility: hidden;
+  color: var(--faint);
 }
 .ilink-icon.ilink-none {
+  justify-content: center;
   width: 13px;
   height: 13px;
 }

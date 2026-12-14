@@ -534,7 +534,12 @@ function LinkSlot({
   children: React.ReactNode;
 }) {
   const cls = `ilink${wide ? " ilink-wide" : " ilink-icon"}`;
-  if (!href) return <span className={`${cls} ilink-none`} aria-hidden />;
+  if (!href)
+    return (
+      <span className={`${cls} ilink-none`} aria-hidden>
+        —
+      </span>
+    );
   return (
     <a href={href} target="_blank" rel="noreferrer" className={cls} aria-label={label} title={title}>
       {children}
