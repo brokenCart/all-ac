@@ -40,7 +40,7 @@ Problems are the unit, sheets are views. One problem that appears in several she
 - Dedupe across sheets by canonical problem (platform + slug).
 - Per-problem state: unsolved / solved / needs revision; optional note; solved date.
 - Filter by sheet, platform, topic, difficulty, status; search by name.
-- Ships seven curated sheets: Striver A2Z (472 problems), NeetCode 150 (150 problems), CP-31 (372 problems), CSES Problem Set (400 problems), AtCoder Educational DP Contest (26 tasks), and the Codeforces EDU ITMO Academy (143 problems) and Community (58 problems) courses.
+- Ships nine curated sheets: Striver A2Z (472 problems), NeetCode 150 (150 problems), CP-31 (372 problems), A2OJ Ladders (11 Codeforces rating ladders of 100, 554 distinct problems), A2OJ Extra (11 ladders of 200, 763 distinct problems), CSES Problem Set (400 problems), AtCoder Educational DP Contest (26 tasks), and the Codeforces EDU ITMO Academy (143 problems) and Community (58 problems) courses.
 - Built to grow (user-confirmed direction, 2026-12-13): more sheets and more trackers will be added over time. Sheets register in `lib/sheet.ts` from JSON files in `data/sheets/`; progress is keyed by canonical problem so new sheets inherit existing solves. What "trackers" covers beyond sheets (e.g. platform profiles, contest ratings, custom lists) is undecided.
 
 ## Brand Commitments
