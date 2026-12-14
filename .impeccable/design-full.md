@@ -16,6 +16,7 @@ colors:
   control-edge: "#6b6458"
   flash: "#fff4d6"
   verdict-amber: "#f2a516"
+  easy-green: "#7fb069"
   medium-rust: "#ea7043"
   hard-red: "#ef4f4f"
   error-flare: "#ff7a59"
@@ -180,12 +181,13 @@ It rejects the category default of a grid of rounded cards with progress bars an
 
 ## Colors
 
-A warm near-black ground with bone ink and one amber lamp; rust and red appear only for medium and hard problems.
+A warm near-black ground with bone ink and one amber lamp; green, rust and red appear only for easy, medium and hard problems.
 
 ### Primary
 - **Verdict Amber** (#f2a516): solved dots and ticks, the selected filter, the active view, due counts, the "mark revised" call to action, focus rings, text selection and the caret. Text on an amber fill is always Night Ground.
 
 ### Secondary
+- **Easy Green** (#7fb069, 7.8:1 on Night Ground): the "easy" difficulty label and count, and nothing else.
 - **Medium Rust** (#ea7043): the "medium" difficulty label and count, and nothing else.
 - **Hard Red** (#ef4f4f, 5.6:1 on Night Ground): the "hard" difficulty label and count, and nothing else.
 - **Error Flare** (#ff7a59): destructive buttons (reset, erase), error notes, the remove-on-hover state and the sync-error dot.
@@ -197,7 +199,7 @@ A warm near-black ground with bone ink and one amber lamp; rust and red appear o
 - **Hairline** (#26221c): row rules and quiet borders.
 - **Hairline Strong** (#3a352c): table-header rules, input and button borders, popover borders and the scrollbar thumb.
 - **Bone** (#e9e3d5): primary text.
-- **Bone Dim** (#948d80): secondary text, labels, inactive nav and "easy" (6.0:1 on Night Ground).
+- **Bone Dim** (#948d80): secondary text, labels and inactive nav (6.0:1 on Night Ground).
 - **Bone Faint** (#837c6f): the smallest readable text: problem numbers, step indices, subtitles and revisit stages (4.8:1 on Night Ground; never go darker for text).
 - **Ash Off** (#5f594e): disabled controls only (dead links, disabled buttons and nav before a sheet is picked). Never for text the user must read.
 - **Dot Off / Dot Hover** (#3d3830 / #4a443a): unlit dots, and unlit dots inside a hovered or selected map row. Dot Off also draws the zero padding of counts ("022"), so the column keeps its width while the real number leads.
@@ -207,7 +209,7 @@ A warm near-black ground with bone ink and one amber lamp; rust and red appear o
 ### Named Rules
 **The One Lamp Rule.** Amber means solved, selected or "act here". If something is amber, it must be one of those three; decorative amber is forbidden, so that a glance at the field reads true. The brand marks (the logo's lit dots and the footer's pixel heart) are the only exception.
 
-**The Difficulty Color Rule.** Medium Rust marks medium problems and Hard Red marks hard ones, nothing else. Errors use Error Flare; easy is Bone Dim (Bone on the big standing counts), never amber, so a glance at amber reads as solved or "act here".
+**The Difficulty Color Rule.** Easy Green, Medium Rust and Hard Red mark easy, medium and hard problems, nothing else. Errors use Error Flare; difficulty is never amber, so a glance at amber reads as solved or "act here".
 
 ## Typography
 
@@ -298,7 +300,7 @@ Uppercase Label headers over a Hairline Strong rule, with rows on Hairline rules
 ### Don't:
 - **Don't** build a grid of rounded cards with progress bars, percentage rings or sparklines; that is the category default this product rejects.
 - **Don't** add a second accent color, gradient text or decorative amber.
-- **Don't** use Medium Rust (#ea7043) or Hard Red (#ef4f4f) for anything except difficulty.
+- **Don't** use Easy Green (#7fb069), Medium Rust (#ea7043) or Hard Red (#ef4f4f) for anything except difficulty.
 - **Don't** round corners or put a colored bar down one side of a box.
 - **Don't** use emoji or unicode glyphs as icons; icons are Lucide at 12 to 14px with a 1.75 stroke.
 - **Don't** animate for decoration; motion happens only when the user changes something (a dot lighting up, a chevron turning, a loader filling).

@@ -16,6 +16,7 @@ colors:
   control-edge: "#6b6458"
   flash: "#fff4d6"
   verdict-amber: "#f2a516"
+  easy-green: "#7fb069"
   medium-rust: "#ea7043"
   hard-red: "#ef4f4f"
   error-flare: "#ff7a59"
@@ -163,7 +164,7 @@ components:
 
 <!-- impeccable:design-map -->
 Name: all-AC
-Colors: primary: verdict-amber #f2a516; secondary: medium-rust #ea7043; secondary: hard-red #ef4f4f; neutral: night-ground #0b0a08; secondary: error-flare #ff7a59; neutral: ember-panel #12100c; neutral: ember-tint #1b170f (+10 more in the sidecar)
+Colors: primary: verdict-amber #f2a516; secondary: easy-green #7fb069; secondary: medium-rust #ea7043; secondary: hard-red #ef4f4f; neutral: night-ground #0b0a08; secondary: error-flare #ff7a59; neutral: ember-panel #12100c; neutral: ember-tint #1b170f (+10 more in the sidecar)
 Fonts: Departure Mono (display, stat, headline, title, label); Geist Mono (body, body-strong, small)
 Type sizes: display 77px (55px under 760px), stat 33px (22px under 760px), headline 22px, title 14px, body 13px, body-strong 13px, ui 12px, small 11px, label 11px
 Spacing: hair 3px, xs 6px, sm 8px, md 12px, lg 18px, xl 22px, 2xl 40px, gutter 40px, gutter-mobile 16px
@@ -171,7 +172,7 @@ Radius: none 0px
 North Star: "The Lit Field"
 Rules:
 - The One Lamp Rule. Amber means solved, selected or "act here".
-- The Difficulty Color Rule. Medium Rust marks medium problems and Hard Red marks hard ones, nothing else.
+- The Difficulty Color Rule. Easy Green, Medium Rust and Hard Red mark easy, medium and hard problems, nothing else.
 - The Pixel For Counts Rule. Departure Mono sets counts, headings and labels; rows of problems are always Geist Mono.
 - The Tabular Rule. Any number that changes or sits in a column uses tabular figures, and counts that sit side by side are zero-padded to the same width (05, 18).
 - The Flat Page Rule. Anything that sits in the page is flat; only things that float over it lift.
@@ -180,7 +181,7 @@ Elevation:
 Don't:
 - Don't build a grid of rounded cards with progress bars, percentage rings or sparklines; that is the category default this product rejects.
 - Don't add a second accent color, gradient text or decorative amber.
-- Don't use Medium Rust (#ea7043) or Hard Red (#ef4f4f) for anything except difficulty.
+- Don't use Easy Green (#7fb069), Medium Rust (#ea7043) or Hard Red (#ef4f4f) for anything except difficulty.
 - Don't round corners or put a colored bar down one side of a box.
 - Don't use emoji or unicode glyphs as icons; icons are Lucide at 12 to 14px with a 1.75 stroke.
 - Don't animate for decoration; motion happens only when the user changes something (a dot lighting up, a chevron turning, a loader filling).

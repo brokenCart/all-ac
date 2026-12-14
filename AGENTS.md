@@ -54,5 +54,5 @@ npm run build
   - Dark terminal aesthetic ("The Lit Field"): `0px` border radius everywhere, 1px hairlines, flat page surfaces (only floating popovers lift).
   - Typography: `Departure Mono` (`--font-pixel`) for counts, headings, and labels; `Geist Mono` (`--font-mono`, 13px) for problem rows and body copy. Use tabular figures (`tnum`) and zero-padded side-by-side counts (`components/Padded.tsx`).
   - Copy: lowercase and terse; uppercase is reserved for the 11px tracked label style.
-  - Color roles: Verdict Amber (`--amber`, `#f2a516`) only for solved, selected, or active action; Medium Rust (`--medium`, `#ea7043`) and Hard Red (`--hard`, `#ef4f4f`) only for medium and hard difficulty; readable text at `--faint` (`#837c6f`) or brighter (`--off` is for disabled controls only).
+  - Color roles: Verdict Amber (`--amber`, `#f2a516`) only for solved, selected, or active action; Easy Green (`--easy`, `#7fb069`), Medium Rust (`--medium`, `#ea7043`) and Hard Red (`--hard`, `#ef4f4f`) only for difficulty; readable text at `--faint` (`#837c6f`) or brighter (`--off` is for disabled controls only).
   - Icons & visuals: Lucide icons at 12–14px with `strokeWidth={1.75}` (no emoji or unicode glyphs as icons). Show progress as lit dot fields, never progress bars, percentage rings, or rounded card grids. No decorative animations.
