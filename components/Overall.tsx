@@ -39,14 +39,18 @@ function LitShape({ sheet, s }: { sheet: Sheet; s: State }) {
 }
 
 /**
- * Standing across everything: the unique count, where those solves happened, and every sheet's shape
- * lit at once, so one tick showing up in several sheets is visible in real use, not just the tutorial.
+ * Standing across everything: the unique count, where those solves happened, and the lit shape of
+ * every sheet with at least one solve, so one tick showing up in several sheets is visible in real use.
  */
 export function Overall({ s }: { s: State }) {
   const router = useRouter();
   const current = useActiveSheet();
   const total = uniqueSolved(s);
   const platforms = byPlatform(s);
+  const started = SHEETS.map((sh) => ({
+    sh,
+    n: sh.problems.filter((p) => s.solved[p.key]).length,
+  })).filter(({ n }) => n > 0);
 
   return (
     <section className="overall" aria-labelledby="overall-h">
@@ -68,33 +72,34 @@ export function Overall({ s }: { s: State }) {
           </ul>
         )}
       </div>
-      <ul className="overall-sheets">
-        {SHEETS.map((sh) => {
-          const n = sh.problems.filter((p) => s.solved[p.key]).length;
-          const isCurrent = sh.id === current.id;
-          return (
-            <li key={sh.id}>
-              <button
-                type="button"
-                className="overall-sheet"
-                data-current={isCurrent || undefined}
-                aria-label={`${sh.short}${isCurrent ? " (open now)" : ""}: ${n} of ${sh.total} solved. Open its map`}
-                onClick={() => {
-                  setActiveSheet(sh.id);
-                  router.push("/");
-                }}
-              >
-                <LitShape sheet={sh} s={s} />
-                <span className="overall-name">{sh.short}</span>
-                <span className="tnum">
-                  <span className={n ? "amber" : "dim"}>{n}</span>
-                  <span className="dim">/{sh.total}</span>
-                </span>
-              </button>
-            </li>
-          );
-        })}
-      </ul>
+      {started.length > 0 && (
+        <ul className="overall-sheets">
+          {started.map(({ sh, n }) => {
+            const isCurrent = sh.id === current.id;
+            return (
+              <li key={sh.id}>
+                <button
+                  type="button"
+                  className="overall-sheet"
+                  data-current={isCurrent || undefined}
+                  aria-label={`${sh.short}${isCurrent ? " (open now)" : ""}: ${n} of ${sh.total} solved. Open its map`}
+                  onClick={() => {
+                    setActiveSheet(sh.id);
+                    router.push("/");
+                  }}
+                >
+                  <LitShape sheet={sh} s={s} />
+                  <span className="overall-name">{sh.short}</span>
+                  <span className="tnum">
+                    <span className="amber">{n}</span>
+                    <span className="dim">/{sh.total}</span>
+                  </span>
+                </button>
+              </li>
+            );
+          })}
+        </ul>
+      )}
     </section>
   );
 }
