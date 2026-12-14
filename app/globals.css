@@ -14,7 +14,8 @@
   --flash: #fff4d6; /* the first frame of a dot lighting up */
   --amber: #f2a516;
   --amber-ink: #0b0a08;
-  --hard: #ea7043;
+  --medium: #ea7043;
+  --hard: #ef4f4f;
   --err: #ff7a59;
 
   --font-pixel: "Departure Mono", ui-monospace, monospace;
@@ -137,12 +138,12 @@ kbd {
 .amber {
   color: var(--amber);
 }
-/* difficulty steps up in brightness, then rust for hard; amber stays for solved and "act here" */
+/* difficulty: dim easy, rust medium, red hard; amber stays for solved and "act here" */
 .d-easy {
   color: var(--dim);
 }
 .d-medium {
-  color: var(--ink);
+  color: var(--medium);
 }
 .d-hard {
   color: var(--hard);
@@ -606,6 +607,7 @@ main {
   font-variant-numeric: tabular-nums;
 }
 .standing-kv .d-easy {
+  /* the big counts light easy fully, so its digit stands clear of the unlit zero padding */
   color: var(--ink);
 }
 .kv-of {

@@ -16,7 +16,8 @@ colors:
   control-edge: "#6b6458"
   flash: "#fff4d6"
   verdict-amber: "#f2a516"
-  hard-rust: "#ea7043"
+  medium-rust: "#ea7043"
+  hard-red: "#ef4f4f"
   error-flare: "#ff7a59"
 typography:
   display:
@@ -179,13 +180,14 @@ It rejects the category default of a grid of rounded cards with progress bars an
 
 ## Colors
 
-A warm near-black ground with bone ink and one amber lamp; rust appears only for hard problems.
+A warm near-black ground with bone ink and one amber lamp; rust and red appear only for medium and hard problems.
 
 ### Primary
 - **Verdict Amber** (#f2a516): solved dots and ticks, the selected filter, the active view, due counts, the "mark revised" call to action, focus rings, text selection and the caret. Text on an amber fill is always Night Ground.
 
 ### Secondary
-- **Hard Rust** (#ea7043): the "hard" difficulty label and count, and nothing else.
+- **Medium Rust** (#ea7043): the "medium" difficulty label and count, and nothing else.
+- **Hard Red** (#ef4f4f, 5.6:1 on Night Ground): the "hard" difficulty label and count, and nothing else.
 - **Error Flare** (#ff7a59): destructive buttons (reset, erase), error notes, the remove-on-hover state and the sync-error dot.
 
 ### Neutral
@@ -205,7 +207,7 @@ A warm near-black ground with bone ink and one amber lamp; rust appears only for
 ### Named Rules
 **The One Lamp Rule.** Amber means solved, selected or "act here". If something is amber, it must be one of those three; decorative amber is forbidden, so that a glance at the field reads true. The brand marks (the logo's lit dots and the footer's pixel heart) are the only exception.
 
-**The Rust Is Difficulty Rule.** Hard Rust marks hard problems only. Errors use Error Flare; easy and medium are Bone Dim and Bone, never amber, so a glance at amber reads as solved or "act here".
+**The Difficulty Color Rule.** Medium Rust marks medium problems and Hard Red marks hard ones, nothing else. Errors use Error Flare; easy is Bone Dim (Bone on the big standing counts), never amber, so a glance at amber reads as solved or "act here".
 
 ## Typography
 
@@ -296,7 +298,7 @@ Uppercase Label headers over a Hairline Strong rule, with rows on Hairline rules
 ### Don't:
 - **Don't** build a grid of rounded cards with progress bars, percentage rings or sparklines; that is the category default this product rejects.
 - **Don't** add a second accent color, gradient text or decorative amber.
-- **Don't** use Hard Rust (#ea7043) for anything except hard difficulty.
+- **Don't** use Medium Rust (#ea7043) or Hard Red (#ef4f4f) for anything except difficulty.
 - **Don't** round corners or put a colored bar down one side of a box.
 - **Don't** use emoji or unicode glyphs as icons; icons are Lucide at 12 to 14px with a 1.75 stroke.
 - **Don't** animate for decoration; motion happens only when the user changes something (a dot lighting up, a chevron turning, a loader filling).
