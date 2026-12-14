@@ -12,6 +12,7 @@ import {
   signInWith,
   signOut,
   useAccount,
+  warmAccounts,
 } from "@/lib/sync";
 
 const PROVIDER_LABEL = { github: "GitHub", google: "Google" } as const;
@@ -101,6 +102,7 @@ export function Account() {
         onClick={() => {
           setNote(null);
           if (open) dismissSignInError();
+          else if (!user) warmAccounts(); // fetch the sign-in code while they pick a method
           setOpen((o) => !o);
         }}
       >

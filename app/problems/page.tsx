@@ -17,7 +17,7 @@ const STATUSES: [Status, string][] = [
 
 const NO_PARAMS = new URLSearchParams();
 
-/** Static HTML renders with no filters; the client swaps in the ones from the URL. */
+/** Only ever rendered in the browser (FirstRunGate), where the params are there at once. */
 export default function ProblemsPage() {
   return (
     <Suspense fallback={<Problems params={NO_PARAMS} />}>

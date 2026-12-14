@@ -23,9 +23,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={GeistMono.variable} suppressHydrationWarning>
       <head>
-        {/* Pages are prebuilt with the default sheet and no progress. Until the app has read this
-            browser's progress, hide the content so a returning user never sees the wrong sheet first.
-            Without JavaScript the attribute is never set and the page shows as built. */}
+        {/* Pages are built in the browser once it has read this browser's progress (FirstRunGate);
+            until then the frame that depends on progress is hidden and a loader shows. */}
         <script dangerouslySetInnerHTML={{ __html: `document.documentElement.setAttribute("data-booting","")` }} />
       </head>
       <body>
@@ -39,6 +38,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         </div>
         <main id="main">
           <FirstRunGate>{children}</FirstRunGate>
+          <noscript>
+            <p className="page empty">all-AC keeps your progress in this browser and needs JavaScript to run.</p>
+          </noscript>
         </main>
         <Footer />
       </body>

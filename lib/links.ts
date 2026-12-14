@@ -1,0 +1,61 @@
+"use client";
+
+/**
+ * Article, archive and video links, fetched one sheet at a time (see lib/sheet.ts). A table asks for
+ * the sheets it shows; until a sheet's file arrives its rows show only the practice link, and the
+ * rest fill in when it lands. Each sheet is fetched once per page load.
+ */
+import { useEffect, useSyncExternalStore } from "react";
+import { getSheet, NO_LINKS, type Links, type Problem, type RawLinks } from "./sheet";
+
+const loaded = new Map<string, Map<number, Links>>();
+const loading = new Set<string>();
+const listeners = new Set<() => void>();
+let version = 0;
+
+/** Start fetching a sheet's links (no-op once fetched or on the way). */
+export function loadLinks(sheetId: string) {
+  if (loaded.has(sheetId) || loading.has(sheetId) || typeof window === "undefined") return;
+  loading.add(sheetId);
+  getSheet(sheetId)
+    .loadLinks()
+    .then(({ default: raw }) => {
+      const byN = new Map<number, Links>();
+      for (const [n, l] of Object.entries(raw as RawLinks)) {
+        byN.set(Number(n), {
+          ...NO_LINKS,
+          ...l,
+          articleKind: l.articleKind ?? (l.article ? "article" : null),
+        });
+      }
+      loaded.set(sheetId, byN);
+      version++;
+      listeners.forEach((cb) => cb());
+    })
+    .catch(() => {
+      // Offline or a stale deploy: leave the slots empty; the next table to mount tries again.
+    })
+    .finally(() => loading.delete(sheetId));
+}
+
+function subscribe(cb: () => void) {
+  listeners.add(cb);
+  return () => listeners.delete(cb);
+}
+
+/**
+ * Links for problems from the given sheets, loading any not yet here. Returns a lookup that gives
+ * NO_LINKS (all empty) for a problem whose sheet hasn't arrived.
+ */
+export function useLinks(sheetIds: string[]): (p: Problem) => Links {
+  useSyncExternalStore(
+    subscribe,
+    () => version,
+    () => 0,
+  );
+  const ids = sheetIds.join(",");
+  useEffect(() => {
+    for (const id of ids.split(",")) if (id) loadLinks(id);
+  }, [ids]);
+  return (p) => loaded.get(p.sheetId)?.get(p.n) ?? NO_LINKS;
+}

@@ -10,8 +10,12 @@
  * back. Every pull merges the two copies problem by problem (store.mergeStates): for each problem the
  * later change wins, tick or untick. With no Supabase env vars set, accounts are off and the app is
  * browser-only.
+ *
+ * The Supabase client is the largest single piece of the app's script (~65 KB gzipped), so it is
+ * fetched only when there is something for it to do: a session saved in this browser, a sign-in
+ * coming back, or the sign-in panel opened. Visitors who never sign in never download it.
  */
-import { createClient, type SupabaseClient, type User } from "@supabase/supabase-js";
+import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { useSyncExternalStore } from "react";
 import {
   clearState,
@@ -37,6 +41,8 @@ export const PROVIDERS: Provider[] = (process.env.NEXT_PUBLIC_AUTH_PROVIDERS ?? 
   .map((p) => p.trim())
   .filter((p): p is Provider => p === "github" || p === "google" || p === "email");
 
+/** Where Supabase keeps the session in localStorage (its `storageKey`). */
+const AUTH_KEY = "all-ac:auth";
 /** Which account this device's progress is already merged into. */
 const LINK_KEY = "all-ac:account";
 /** Left by an earlier version of sync; cleared on sign-out. */
@@ -72,12 +78,24 @@ const update = (patch: Partial<Account>) => {
   listeners.forEach((l) => l());
 };
 
-let client: SupabaseClient | null = null;
-function sb(): SupabaseClient {
-  client ??= createClient(SUPABASE_URL!, KEY!, {
-    auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true, storageKey: "all-ac:auth" },
-  });
+let client: Promise<SupabaseClient> | null = null;
+function sb(): Promise<SupabaseClient> {
+  client ??= import("@supabase/supabase-js").then(
+    ({ createClient }) =>
+      createClient(SUPABASE_URL!, KEY!, {
+        auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true, storageKey: AUTH_KEY },
+      }),
+    (e) => {
+      client = null; // offline or a stale deploy: the next call tries again
+      throw e;
+    },
+  );
   return client;
+}
+
+/** Start fetching the client ahead of a likely sign-in, so the click doesn't wait on it. */
+export function warmAccounts() {
+  if (accountsEnabled) sb().catch(() => {});
 }
 
 // ── sync ──────────────────────────────────────────────
@@ -109,7 +127,7 @@ function failed(e: unknown, saving: boolean): Partial<Account> {
 const ok = (): Partial<Account> => ({ status: "synced", syncedAt: Date.now(), error: null, errorDetail: null });
 
 async function fetchRemote(id: string): Promise<State | null> {
-  const { data, error } = await sb().from("progress").select("state").eq("user_id", id).maybeSingle();
+  const { data, error } = await (await sb()).from("progress").select("state").eq("user_id", id).maybeSingle();
   if (error) throw error;
   return (data?.state as State | undefined) ?? null;
 }
@@ -132,7 +150,7 @@ async function push(force = false): Promise<boolean> {
   }
   update({ status: "syncing" });
   try {
-    const { error } = await sb()
+    const { error } = await (await sb())
       .from("progress")
       .upsert({ user_id: userId, state: s, updated_at: new Date(at).toISOString() });
     if (error) throw error;
@@ -242,7 +260,11 @@ function callbackParams() {
   const url = new URL(window.location.href);
   const hash = new URLSearchParams(url.hash.slice(1));
   const get = (k: string) => url.searchParams.get(k) ?? hash.get(k);
-  return { code: get("code"), error: get("error_description") ?? get("error") };
+  return {
+    code: get("code"),
+    error: get("error_description") ?? get("error"),
+    token: hash.has("access_token"),
+  };
 }
 
 /** Drop sign-in leftovers from the address bar so a reload doesn't retry them. */
@@ -261,30 +283,58 @@ function cleanUrl() {
   if (changed) window.history.replaceState(window.history.state, "", url.toString());
 }
 
+function hasSavedSession() {
+  try {
+    return !!localStorage.getItem(AUTH_KEY);
+  } catch {
+    return true; // can't tell: ask Supabase
+  }
+}
+
 let started = false;
 function start() {
   if (started || !accountsEnabled || typeof window === "undefined") return;
   started = true;
   const returned = callbackParams();
-  sb().auth.onAuthStateChange((_event, session) => {
+  if (hasSavedSession() || returned.code || returned.error || returned.token) {
+    connect(returned);
+    return;
+  }
+  // Never signed in here: signed out is the answer, no client needed. If a sign-in finishes in another
+  // tab (an email link opens one), pick it up from there.
+  update({ ready: true });
+  const onStorage = (e: StorageEvent) => {
+    if (e.key !== AUTH_KEY || !e.newValue) return;
+    window.removeEventListener("storage", onStorage);
+    connect(callbackParams());
+  };
+  window.addEventListener("storage", onStorage);
+}
+
+async function connect(returned: ReturnType<typeof callbackParams>) {
+  let auth: SupabaseClient["auth"];
+  try {
+    auth = (await sb()).auth;
+  } catch (e) {
+    update({ ready: true, ...failed(e, false) });
+    return;
+  }
+  auth.onAuthStateChange((_event, session) => {
     // Supabase warns against awaiting its calls inside this callback; defer.
     setTimeout(() => setUser(session?.user ?? null), 0);
   });
-  sb()
-    .auth.initialize()
-    .then(async ({ error }) => {
-      const { data } = await sb().auth.getSession();
-      let signInError: string | null = null;
-      if (error || returned.error) {
-        signInError = `Sign-in didn't complete: ${returned.error ?? error?.message}. Try again.`;
-      } else if (returned.code && !data.session) {
-        // Supabase sends the user back to its Site URL when this address isn't an allowed redirect,
-        // and the half-finished sign-in can only be completed where it started.
-        signInError = `Sign-in returned to a different address and couldn't finish. Try again from this page. If it keeps happening, add ${window.location.origin}/** to the redirect URLs in Supabase.`;
-      }
-      if (signInError) update({ ready: true, signInError });
-      cleanUrl();
-    });
+  const { error } = await auth.initialize();
+  const { data } = await auth.getSession();
+  let signInError: string | null = null;
+  if (error || returned.error) {
+    signInError = `Sign-in didn't complete: ${returned.error ?? error?.message}. Try again.`;
+  } else if (returned.code && !data.session) {
+    // Supabase sends the user back to its Site URL when this address isn't an allowed redirect,
+    // and the half-finished sign-in can only be completed where it started.
+    signInError = `Sign-in returned to a different address and couldn't finish. Try again from this page. If it keeps happening, add ${window.location.origin}/** to the redirect URLs in Supabase.`;
+  }
+  if (signInError) update({ ready: true, signInError });
+  cleanUrl();
 }
 
 export function dismissSignInError() {
@@ -308,12 +358,12 @@ export function useAccount(): Account {
 const returnTo = () => window.location.origin + window.location.pathname;
 
 export async function signInWith(provider: "github" | "google") {
-  const { error } = await sb().auth.signInWithOAuth({ provider, options: { redirectTo: returnTo() } });
+  const { error } = await (await sb()).auth.signInWithOAuth({ provider, options: { redirectTo: returnTo() } });
   if (error) throw error;
 }
 
 export async function emailSignInLink(email: string) {
-  const { error } = await sb().auth.signInWithOtp({ email, options: { emailRedirectTo: returnTo() } });
+  const { error } = await (await sb()).auth.signInWithOtp({ email, options: { emailRedirectTo: returnTo() } });
   if (error) throw error;
 }
 
@@ -323,7 +373,7 @@ export async function signOut() {
   dismissUndo(); // signing out commits whatever was on offer to undo
   const saved = await push();
   if (!saved) throw new Error("Couldn't sign out: your latest changes aren't saved to your account yet. Try again.");
-  const { error } = await sb().auth.signOut();
+  const { error } = await (await sb()).auth.signOut();
   if (error) throw error;
   localStorage.removeItem(LINK_KEY);
   localStorage.removeItem(OLD_BASE_KEY);

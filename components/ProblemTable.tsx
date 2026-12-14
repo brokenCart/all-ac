@@ -1,8 +1,9 @@
 "use client";
 
-import { useEffect, useId, useRef, useState } from "react";
+import { startTransition, useEffect, useId, useRef, useState } from "react";
 import { Archive, BookOpen, Check, ChevronDown, ExternalLink, Play, RotateCcw } from "lucide-react";
 import { ENTRIES_BY_KEY, articleBackup, articleHref, getSheet, levelLabel, levelTone, type Problem } from "@/lib/sheet";
+import { useLinks } from "@/lib/links";
 import {
   cancelRevisit,
   daysUntil,
@@ -21,6 +22,14 @@ export interface Group {
   title: string;
   problems: Problem[];
 }
+
+/**
+ * A long table (A2Z is ~490 rows, ~28 elements each) takes a phone most of a second to build, so the
+ * first rows go up at once and the rest follow a batch per frame, at low priority so a tap or a
+ * keystroke never waits on them. Enough for a tall phone screen and then some.
+ */
+const FIRST_ROWS = 40;
+const ROWS_PER_BATCH = 120;
 
 const stageText = (stage: number) => `revisit ${stage + 1} of ${REVISIT_DAYS.length}`;
 
@@ -165,7 +174,40 @@ export function ProblemTable({
   // Shift+click on a second box ticks every unticked problem between it and the last box clicked. The
   // rows are remembered as they were at that click: under "to do" the ticked row has since gone.
   const lastTicked = useRef<{ key: string; order: string[] } | null>(null);
+  const linksOf = useLinks([...new Set(groups.flatMap((g) => g.problems.map((p) => p.sheetId)))]);
+
+  // How many rows are built so far; it only grows, so ticking or filtering never shrinks the page.
+  const [budget, setBudget] = useState(FIRST_ROWS);
+  const behind = budget < count;
+  useEffect(() => {
+    if (!behind) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    const frame = requestAnimationFrame(() => {
+      timer = setTimeout(() => startTransition(() => setBudget((b) => b + ROWS_PER_BATCH)));
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [behind, budget]);
+
   if (count === 0) return <p className="empty">{emptyText}</p>;
+
+  // A highlighted row (a jump from search, #p-<n>) is built straight away so it can be scrolled to.
+  let left = budget;
+  if (highlight != null) {
+    let i = 0;
+    for (const g of groups)
+      for (const p of g.problems) {
+        i++;
+        if (p.n === highlight) left = Math.max(left, i);
+      }
+  }
+  const visible = groups.map((g) => {
+    const take = Math.min(g.problems.length, left);
+    left -= take;
+    return take;
+  });
 
   function tick(p: Problem, shift: boolean) {
     const order = groups.flatMap((g) => g.problems.map((q) => q.key));
@@ -198,7 +240,7 @@ export function ProblemTable({
         </tr>
       </thead>
       {groups.map((g, gi) =>
-        g.problems.length === 0 ? null : (
+        visible[gi] === 0 ? null : (
           <tbody key={g.title || gi}>
             {g.title && (
               <tr className="group-row">
@@ -210,8 +252,9 @@ export function ProblemTable({
                 </th>
               </tr>
             )}
-            {g.problems.map((p) => {
+            {g.problems.slice(0, visible[gi]).map((p) => {
               const done = !!s.solved[p.key];
+              const l = linksOf(p);
               return (
                 <tr
                   key={`${p.sheetId}:${p.n}`}
@@ -239,8 +282,8 @@ export function ProblemTable({
                       <a href={p.practice} target="_blank" rel="noreferrer" className="pname">
                         {p.name}
                       </a>
-                    ) : articleHref(p) ? (
-                      <a href={articleHref(p)!} target="_blank" rel="noreferrer" className="pname">
+                    ) : articleHref(l) ? (
+                      <a href={articleHref(l)!} target="_blank" rel="noreferrer" className="pname">
                         {p.name}
                       </a>
                     ) : (
@@ -272,30 +315,30 @@ export function ProblemTable({
                       <span aria-hidden>{p.platform ?? "practice"}</span>
                     </LinkSlot>
                     <LinkSlot
-                      href={articleHref(p)}
-                      label={`${p.articleRelated ? "Related page" : p.articleKind === "practice" ? "Editorial page" : "Article"} for ${p.name}${p.article ? "" : " (Internet Archive copy)"}`}
+                      href={articleHref(l)}
+                      label={`${l.articleRelated ? "Related page" : l.articleKind === "practice" ? "Editorial page" : "Article"} for ${p.name}${l.article ? "" : " (Internet Archive copy)"}`}
                       title={
-                        p.articleRelated
+                        l.articleRelated
                           ? "Related page (the original article is gone)"
-                          : p.article
-                            ? p.articleKind === "practice"
+                          : l.article
+                            ? l.articleKind === "practice"
                               ? "Editorial / problem page on takeUforward"
                               : "Article"
                             : "Article, Internet Archive copy (gone from the original site)"
                       }
-                      text={p.articleKind === "practice" && !p.articleRelated ? "editorial" : "article"}
+                      text={l.articleKind === "practice" && !l.articleRelated ? "editorial" : "article"}
                     >
                       <BookOpen size={13} strokeWidth={1.75} aria-hidden />
                     </LinkSlot>
                     <LinkSlot
-                      href={articleBackup(p)}
-                      label={`Internet Archive copy of the ${p.articleRelated ? "related page" : "article"} for ${p.name}`}
+                      href={articleBackup(l)}
+                      label={`Internet Archive copy of the ${l.articleRelated ? "related page" : "article"} for ${p.name}`}
                       title="Internet Archive copy of the article"
                       text="archive"
                     >
                       <Archive size={13} strokeWidth={1.75} aria-hidden />
                     </LinkSlot>
-                    <LinkSlot href={p.video} label={`Video for ${p.name}`} title="Video" text="video">
+                    <LinkSlot href={l.video} label={`Video for ${p.name}`} title="Video" text="video">
                       <Play size={13} strokeWidth={1.75} aria-hidden />
                     </LinkSlot>
                   </td>

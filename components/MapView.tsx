@@ -4,7 +4,7 @@ import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
 import { ArrowUp } from "lucide-react";
 import { getSheet } from "@/lib/sheet";
-import { isDue, setActiveSheet, useHydrated, useStore } from "@/lib/store";
+import { isDue, setActiveSheet, useStore } from "@/lib/store";
 import { useActiveSheet } from "@/lib/useSheet";
 import { DotMap } from "./DotMap";
 import { JUMP_EVENT } from "./Finder";
@@ -22,7 +22,7 @@ const FILTERS: { id: Filter; label: string }[] = [
 
 const NO_PARAMS = new URLSearchParams();
 
-/** Static HTML renders the map with default params; the client swaps in the real URL params. */
+/** Only ever rendered in the browser (FirstRunGate), where the params are there at once. */
 export function MapView() {
   return (
     <Suspense fallback={<MapViewInner params={NO_PARAMS} />}>
@@ -37,7 +37,6 @@ function MapViewWithParams() {
 
 function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
   const s = useStore();
-  const hydrated = useHydrated();
   const router = useRouter();
   const [filter, setFilter] = useState<Filter>("all");
   const [highlight, setHighlight] = useState<number | null>(null);
@@ -157,12 +156,12 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
           {said}
         </p>
       )}
-      {hydrated && !anySolved && !said && (
+      {!anySolved && !said && (
         <p className="onboard">
           Each dot is one problem. Tick it in the table below when you solve it, or press <kbd>/</kbd> to search.
         </p>
       )}
-      <DotMap sheet={sheet} s={s} hydrated={hydrated} selected={selected} onSelect={select} />
+      <DotMap sheet={sheet} s={s} selected={selected} onSelect={select} />
 
       <section className="detail" aria-labelledby="step-title">
         <div className="detail-head">

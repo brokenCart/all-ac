@@ -64,3 +64,8 @@ file holding the Cookie header of a signed-in codeforces.com session. Problem li
 sign-in, and the course must be joined at codeforces.com/edu/courses.
 
 `scripts/check-articles.py` checks Striver A2Z article links and saves Internet Archive copies.
+
+The app doesn't import these files directly. `node scripts/split-sheets.mjs` (run by `npm run dev`
+and `npm run build`) splits each into `data/sheets/core/`, bundled with every page, and
+`data/sheets/links/` (article, archive and video links), which loads one sheet at a time when a
+problem table needs it. Commit the split files along with the sheet.

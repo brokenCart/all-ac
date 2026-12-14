@@ -44,6 +44,10 @@ export function FirstRunGate({ children }: { children: React.ReactNode }) {
     document.documentElement.removeAttribute("data-booting");
   }, [hydrated, path]);
 
+  // The page itself depends on saved progress (the sheet, what's ticked), so it is built once, here on
+  // the client, after progress is read. The static HTML is just the frame and the loader, which keeps
+  // React from building a page and then throwing it away (a newcomer gets the tutorial instead).
+  if (!hydrated) return null;
   return ask ? (
     <Welcome
       onPick={(id) => {

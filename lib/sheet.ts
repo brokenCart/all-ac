@@ -5,16 +5,21 @@
  * `codeforces:<contest><index>`, … from its practice link), so the same problem in two sheets, or
  * logged by pasting its link, shares one progress entry: tick it once, it counts everywhere.
  *
- * To add a sheet: drop a JSON file in data/sheets/ in the shape below (scripts/parse-striver.py
- * produces it from an xlsx), import it here and add one `buildSheet` call to SHEETS.
+ * To add a sheet: drop a JSON file in data/sheets/ (scripts/parse-striver.py produces one from an
+ * xlsx), run `node scripts/split-sheets.mjs` (dev and build run it too), import its core/ file here
+ * and add one `buildSheet` call to SHEETS, with a loader for its links/ file.
+ *
+ * Every page bundles the core of every sheet: names, levels, tags and practice links, which keys,
+ * search, standing and the log need. The article, archive and video links are most of the bytes and
+ * only the problem tables show them, so they load per sheet when a table needs them (lib/links.ts).
  */
-import striverA2Z from "@/data/sheets/striver-a2z.json";
-import neetcode150 from "@/data/sheets/neetcode-150.json";
-import cp31 from "@/data/sheets/cp-31.json";
-import cses from "@/data/sheets/cses.json";
-import atcoderDp from "@/data/sheets/atcoder-dp.json";
-import cfEduItmo from "@/data/sheets/cf-edu-itmo.json";
-import cfEduCommunity from "@/data/sheets/cf-edu-community.json";
+import striverA2Z from "@/data/sheets/core/striver-a2z.json";
+import neetcode150 from "@/data/sheets/core/neetcode-150.json";
+import cp31 from "@/data/sheets/core/cp-31.json";
+import cses from "@/data/sheets/core/cses.json";
+import atcoderDp from "@/data/sheets/core/atcoder-dp.json";
+import cfEduItmo from "@/data/sheets/core/cf-edu-itmo.json";
+import cfEduCommunity from "@/data/sheets/core/cf-edu-community.json";
 import { parseProblemLink } from "./platforms";
 
 export { leetcodeSlug } from "./platforms";
@@ -49,17 +54,25 @@ export interface Problem {
   /** Platform of the practice link ("leetcode", "codeforces", …), or null when there is none. */
   platform: string | null;
   practice: string | null;
+}
+
+/** A problem's reading and watching links, loaded per sheet (lib/links.ts). */
+export interface Links {
   /** A working URL for the write-up (checked by scripts/check-articles.py), or null. */
   article: string | null;
   /** "practice" when the only live page is takeUforward's problem page rather than a write-up. */
   articleKind: "article" | "practice" | null;
   /** Internet Archive snapshot of the sheet's original article; survives the source moving. */
   articleArchive: string | null;
-  articleChecked: string | null;
   /** The original article is gone; `article` is the closest current page. */
   articleRelated: boolean;
   video: string | null;
 }
+
+export const NO_LINKS: Links = { article: null, articleKind: null, articleArchive: null, articleRelated: false, video: null };
+
+/** data/sheets/links/<file>.json: each problem's links by number, null and false fields left out. */
+export type RawLinks = Record<string, Partial<Links>>;
 
 export interface Step {
   n: number;
@@ -84,9 +97,11 @@ export interface Sheet {
   byNumber: Map<number, Problem>;
   /** Empty for unlevelled sheets (no difficulty or rating in the source). */
   bands: Band[];
+  /** Fetches this sheet's article, archive and video links (data/sheets/links/, a RawLinks). */
+  loadLinks: () => Promise<{ default: unknown }>;
 }
 
-/** On-disk sheet format (data/sheets/*.json). */
+/** Bundled sheet format (data/sheets/core/*.json, made by scripts/split-sheets.mjs). */
 export interface RawSheet {
   steps: {
     n: number;
@@ -96,23 +111,17 @@ export interface RawSheet {
       problems: {
         n: number;
         name: string;
-        difficulty: string;
+        difficulty?: string;
         rating?: number;
         tags?: string[];
-        article: string | null;
-        articleKind?: "article" | "practice" | null;
-        articleArchive?: string | null;
-        articleChecked?: string | null;
-        articleRelated?: boolean;
-        video: string | null;
         practice: string | null;
       }[];
     }[];
   }[];
 }
 
-function normDifficulty(d: string): Difficulty | null {
-  const s = d.trim().toLowerCase();
+function normDifficulty(d: string | undefined): Difficulty | null {
+  const s = (d ?? "").trim().toLowerCase();
   if (!s) return null;
   if (s.startsWith("h")) return "Hard";
   if (s.startsWith("m")) return "Medium";
@@ -195,9 +204,10 @@ function buildSheet(opts: {
   name: string;
   about: string;
   raw: RawSheet;
+  loadLinks: Sheet["loadLinks"];
   stepNames?: Record<number, string>;
 }): Sheet {
-  const { id, name, about, raw, stepNames = {} } = opts;
+  const { id, name, about, raw, loadLinks, stepNames = {} } = opts;
   const rawProblems = raw.steps.flatMap((st) => st.sections.flatMap((sec) => sec.problems));
   const levelled = rawProblems.some((p) => p.rating != null || !!normDifficulty(p.difficulty));
   const keys = assignKeys(id, raw);
@@ -221,12 +231,6 @@ function buildSheet(opts: {
           section: sec.title,
           platform: link ? link.platform : null,
           practice: p.practice,
-          article: p.article,
-          articleKind: p.articleKind ?? (p.article ? "article" : null),
-          articleArchive: p.articleArchive ?? null,
-          articleChecked: p.articleChecked ?? null,
-          articleRelated: !!p.articleRelated,
-          video: p.video,
         };
       }),
     }));
@@ -260,6 +264,7 @@ function buildSheet(opts: {
     total: problems.length,
     byNumber: new Map(problems.map((p) => [p.n, p])),
     bands,
+    loadLinks,
   };
 }
 
@@ -269,6 +274,7 @@ export const SHEETS: Sheet[] = [
     name: "Striver A2Z",
     about: "interview dsa from the basics up, by striver (takeuforward)",
     raw: striverA2Z as RawSheet,
+    loadLinks: () => import("@/data/sheets/links/striver-a2z.json"),
     stepNames: {
       1: "learn the basics",
       2: "sorting",
@@ -295,18 +301,21 @@ export const SHEETS: Sheet[] = [
     name: "NeetCode 150",
     about: "the leetcode problems behind neetcode's interview patterns",
     raw: neetcode150 as RawSheet,
+    loadLinks: () => import("@/data/sheets/links/neetcode-150.json"),
   }),
   buildSheet({
     id: "cp31",
     name: "CP-31",
     about: "tle eliminators' codeforces ladder, 31 problems per rating",
     raw: cp31 as RawSheet,
+    loadLinks: () => import("@/data/sheets/links/cp-31.json"),
   }),
   buildSheet({
     id: "cses",
     name: "CSES",
     about: "the classic competitive programming problem set, by technique",
     raw: cses as RawSheet,
+    loadLinks: () => import("@/data/sheets/links/cses.json"),
     stepNames: {
       1: "introductory",
       2: "sorting & searching",
@@ -333,6 +342,7 @@ export const SHEETS: Sheet[] = [
     name: "AtCoder DP",
     about: "atcoder's educational dp contest, tasks a to z",
     raw: atcoderDp as RawSheet,
+    loadLinks: () => import("@/data/sheets/links/atcoder-dp.json"),
     stepNames: { 1: "tasks a–z" },
   }),
   buildSheet({
@@ -340,6 +350,7 @@ export const SHEETS: Sheet[] = [
     name: "CF EDU · ITMO",
     about: "codeforces edu's itmo academy course: lessons with theory, then practice",
     raw: cfEduItmo as RawSheet,
+    loadLinks: () => import("@/data/sheets/links/cf-edu-itmo.json"),
     stepNames: {
       1: "z-function",
       2: "suffix array",
@@ -356,6 +367,7 @@ export const SHEETS: Sheet[] = [
     name: "CF EDU · Community",
     about: "codeforces edu's community course: lessons by community authors",
     raw: cfEduCommunity as RawSheet,
+    loadLinks: () => import("@/data/sheets/links/cf-edu-community.json"),
     stepNames: { 1: "prefix sums & difference arrays", 2: "sparse tables", 3: "dynamic programming" },
   }),
 ];
@@ -387,13 +399,13 @@ for (const p of ALL_ENTRIES) {
 }
 
 /** Where the article icon goes: the live page (fast), else the Internet Archive copy once the original is gone. */
-export function articleHref(p: Problem): string | null {
-  return p.article ?? p.articleArchive;
+export function articleHref(l: Links): string | null {
+  return l.article ?? l.articleArchive;
 }
 
 /** A second, archived copy worth offering: only when the icon already points at a live page. */
-export function articleBackup(p: Problem): string | null {
-  return p.article && p.articleArchive ? p.articleArchive : null;
+export function articleBackup(l: Links): string | null {
+  return l.article && l.articleArchive ? l.articleArchive : null;
 }
 
 export function pad(n: number, width = 3) {

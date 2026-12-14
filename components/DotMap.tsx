@@ -7,19 +7,18 @@ import { isDue, type State } from "@/lib/store";
 export function DotMap({
   sheet,
   s,
-  hydrated,
   selected,
   onSelect,
 }: {
   sheet: Sheet;
   s: State;
-  hydrated: boolean;
   selected: number;
   onSelect: (step: number, problem?: number) => void;
 }) {
-  // Problems solved before this view mounted don't animate; ones lit during the session do.
+  // Problems solved before this view mounted don't animate; ones lit during the session do. The map
+  // only mounts once saved progress is read (FirstRunGate), so the first render sees the real state.
   const initial = useRef<Set<string> | null>(null);
-  if (hydrated && initial.current === null) initial.current = new Set(Object.keys(s.solved));
+  if (initial.current === null) initial.current = new Set(Object.keys(s.solved));
   const now = Date.now();
 
   return (
