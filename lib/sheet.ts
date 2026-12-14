@@ -432,14 +432,9 @@ for (const p of ALL_ENTRIES) {
   else if (!list.includes(p.sheetId)) list.push(p.sheetId);
 }
 
-/** Where the article icon goes: the live page (fast), else the Internet Archive copy once the original is gone. */
+/** Where a problem's name links when it has no practice page: the live article, else its Internet Archive copy. */
 export function articleHref(l: Links): string | null {
   return l.article ?? l.articleArchive;
-}
-
-/** A second, archived copy worth offering: only when the icon already points at a live page. */
-export function articleBackup(l: Links): string | null {
-  return l.article && l.articleArchive ? l.articleArchive : null;
 }
 
 export function pad(n: number, width = 3) {

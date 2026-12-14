@@ -2,7 +2,7 @@
 
 import { startTransition, useEffect, useId, useRef, useState } from "react";
 import { Archive, BookOpen, Check, ChevronDown, ExternalLink, Play, RotateCcw, X } from "lucide-react";
-import { ENTRIES_BY_KEY, articleBackup, articleHref, getSheet, levelLabel, levelTone, type Problem } from "@/lib/sheet";
+import { ENTRIES_BY_KEY, articleHref, getSheet, levelLabel, levelTone, type Problem } from "@/lib/sheet";
 import { useLinks } from "@/lib/links";
 import {
   cancelRevisit,
@@ -448,25 +448,23 @@ export function ProblemTable({
                         <span aria-hidden>{p.platform ?? "practice"}</span>
                       </LinkSlot>
                       <LinkSlot
-                        href={articleHref(l)}
-                        label={`${l.articleRelated ? "Related page" : l.articleKind === "practice" ? "Editorial page" : "Article"} for ${p.name}${l.article ? "" : " (Internet Archive copy)"}`}
+                        href={l.article}
+                        label={`${l.articleRelated ? "Related page" : l.articleKind === "practice" ? "Editorial page" : "Article"} for ${p.name}`}
                         title={
                           l.articleRelated
                             ? "Related page (the original article is gone)"
-                            : l.article
-                              ? l.articleKind === "practice"
-                                ? "Editorial / problem page on takeUforward"
-                                : "Article"
-                              : "Article, Internet Archive copy (gone from the original site)"
+                            : l.articleKind === "practice"
+                              ? "Editorial / problem page on takeUforward"
+                              : "Article"
                         }
                         text={l.articleKind === "practice" && !l.articleRelated ? "editorial" : "article"}
                       >
                         <BookOpen size={13} strokeWidth={1.75} aria-hidden />
                       </LinkSlot>
                       <LinkSlot
-                        href={articleBackup(l)}
-                        label={`Internet Archive copy of the ${l.articleRelated ? "related page" : "article"} for ${p.name}`}
-                        title="Internet Archive copy of the article"
+                        href={l.articleArchive}
+                        label={`Internet Archive copy of the article for ${p.name}`}
+                        title={l.article ? "Internet Archive copy of the article" : "Internet Archive copy of the article (gone from the original site)"}
                         text="archive"
                       >
                         <Archive size={13} strokeWidth={1.75} aria-hidden />
