@@ -150,8 +150,9 @@ export function Account() {
                     Delete your account and the progress saved in it?
                   </p>
                   <p id="delete-d" className="reset-d">
-                    This can&apos;t be undone. Other signed-in devices stop syncing. This browser keeps its copy, so
-                    you can carry on without an account or erase it from the log page.
+                    This can&apos;t be undone. Copies already in a browser, on this device or others you signed in
+                    on, stay until you erase them from the log page. Signing in again on one uploads its copy to a
+                    new account.
                   </p>
                   <div className="reset-actions">
                     <button type="button" className="btn" autoFocus disabled={busy} onClick={() => setConfirmDelete(false)}>
