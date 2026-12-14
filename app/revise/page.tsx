@@ -4,6 +4,7 @@ import { ENTRIES_BY_KEY, UNIQUE_PROBLEMS } from "@/lib/sheet";
 import { useActiveSheet } from "@/lib/useSheet";
 import { daysUntil, isDue, REVISIT_DAYS, useStore } from "@/lib/store";
 import { ProblemTable } from "@/components/ProblemTable";
+import { Padded } from "@/components/Padded";
 
 export default function RevisePage() {
   const s = useStore();
@@ -27,7 +28,10 @@ export default function RevisePage() {
       </header>
       <section className="revise-block" aria-labelledby="due-h">
         <h2 id="due-h" className="section-h">
-          due now <span className="amber tnum">{String(due.length).padStart(2, "0")}</span>
+          due now{" "}
+          <span className={due.length ? "amber" : "dim"}>
+            <Padded n={due.length} width={2} />
+          </span>
         </h2>
         <ProblemTable
           groups={[{ title: "", problems: due }]}
@@ -42,7 +46,10 @@ export default function RevisePage() {
       </section>
       <section className="revise-block" aria-labelledby="later-h">
         <h2 id="later-h" className="section-h">
-          coming up <span className="dim tnum">{String(later.length).padStart(2, "0")}</span>
+          coming up{" "}
+          <span className="dim">
+            <Padded n={later.length} width={2} />
+          </span>
         </h2>
         <ProblemTable
           groups={[{ title: "", problems: later }]}

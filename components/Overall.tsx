@@ -3,6 +3,7 @@
 import { useRouter } from "next/navigation";
 import { SHEETS, UNIQUE_PROBLEMS, type Sheet } from "@/lib/sheet";
 import { setActiveSheet, type State } from "@/lib/store";
+import { useActiveSheet } from "@/lib/useSheet";
 import { Padded } from "./Padded";
 
 /** Unique problems solved anywhere: each problem once however many sheets list it, plus off-sheet solves. */
@@ -43,6 +44,7 @@ function LitShape({ sheet, s }: { sheet: Sheet; s: State }) {
  */
 export function Overall({ s }: { s: State }) {
   const router = useRouter();
+  const current = useActiveSheet();
   const total = uniqueSolved(s);
   const platforms = byPlatform(s);
 
@@ -69,12 +71,14 @@ export function Overall({ s }: { s: State }) {
       <ul className="overall-sheets">
         {SHEETS.map((sh) => {
           const n = sh.problems.filter((p) => s.solved[p.key]).length;
+          const isCurrent = sh.id === current.id;
           return (
             <li key={sh.id}>
               <button
                 type="button"
                 className="overall-sheet"
-                aria-label={`${sh.short}: ${n} of ${sh.total} solved. Open its map`}
+                data-current={isCurrent || undefined}
+                aria-label={`${sh.short}${isCurrent ? " (open now)" : ""}: ${n} of ${sh.total} solved. Open its map`}
                 onClick={() => {
                   setActiveSheet(sh.id);
                   router.push("/");

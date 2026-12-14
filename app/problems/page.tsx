@@ -1,7 +1,7 @@
 "use client";
 
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useMemo, useState } from "react";
+import { Suspense, useMemo, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useActiveSheet } from "@/lib/useSheet";
 import { isDue, useStore } from "@/lib/store";
@@ -40,7 +40,14 @@ function Problems({ params }: { params: Pick<URLSearchParams, "get" | "toString"
   const router = useRouter();
   const path = usePathname();
   // The text filter updates on every keystroke, so it is held here and mirrored to the URL.
-  const [q, setQState] = useState(() => params.get("q") ?? "");
+  const urlQ = params.get("q") ?? "";
+  const [q, setQState] = useState(urlQ);
+  const [prevUrlQ, setPrevUrlQ] = useState(urlQ);
+  if (urlQ !== prevUrlQ) {
+    setPrevUrlQ(urlQ);
+    if (urlQ !== q && urlQ !== q.trim()) setQState(urlQ);
+  }
+  const inputRef = useRef<HTMLInputElement>(null);
 
   const band = params.get("level") ?? "all";
   const statusParam = params.get("status");
@@ -106,7 +113,31 @@ function Problems({ params }: { params: Pick<URLSearchParams, "get" | "toString"
       <div className="filters" role="search">
         <label className="field">
           <span className="sr-only">Filter by name or number</span>
-          <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="filter by name, topic or #number" />
+          <input
+            ref={inputRef}
+            value={q}
+            onChange={(e) => setQ(e.target.value)}
+            onKeyDown={(e) => {
+              if (e.key === "Escape") {
+                if (q) setQ("");
+                else inputRef.current?.blur();
+              }
+            }}
+            placeholder="filter by name, topic or #number"
+          />
+          {q && (
+            <button
+              type="button"
+              className="input-clear"
+              aria-label="Clear filter text"
+              onClick={() => {
+                setQ("");
+                inputRef.current?.focus();
+              }}
+            >
+              <X size={13} strokeWidth={1.75} aria-hidden />
+            </button>
+          )}
         </label>
         {sheet.bands.length > 0 && (
           <div className="seg" role="group" aria-label="Level">

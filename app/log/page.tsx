@@ -7,6 +7,7 @@ import { ENTRIES_BY_KEY, PROBLEMS_BY_KEY, getSheet, levelLabel, levelTone } from
 import { useActiveSheet } from "@/lib/useSheet";
 import { useFirstRun } from "@/components/FirstSheet";
 import { Overall } from "@/components/Overall";
+import { Padded } from "@/components/Padded";
 import { ResetConfirm, useReturnFocus } from "@/components/ResetProgress";
 import {
   applyBackup,
@@ -44,6 +45,15 @@ function dayLabel(t: number) {
   if (same(d, today)) return `today · ${base}`;
   if (same(d, y)) return `yesterday · ${base}`;
   return base;
+}
+
+function daySummary(evs: LogEvent[]) {
+  const solved = evs.filter((e) => e.kind === "solved" || e.kind === "extra").length;
+  const revised = evs.filter((e) => e.kind === "revised").length;
+  if (solved > 0 && revised > 0) return `${solved} solved · ${revised} revised`;
+  if (solved > 0) return `${solved} solved`;
+  if (revised > 0) return `${revised} revised`;
+  return `${evs.length} ${evs.length === 1 ? "entry" : "entries"}`;
 }
 
 export default function LogPage() {
@@ -163,7 +173,7 @@ export default function LogPage() {
             <div key={k} className="log-day">
               <h3 className="log-day-h">
                 <span>{dayLabel(evs[0].t)}</span>
-                <span className="tnum">{evs.filter((e) => e.kind === "solved" || e.kind === "extra").length} solved</span>
+                <span className="tnum">{daySummary(evs)}</span>
               </h3>
               <ol className="log-list">
                 {evs.map((ev, i) => {
@@ -193,7 +203,7 @@ export default function LogPage() {
                           ev.key
                         )}
                       </span>
-                      <span className={p && levelLabel(p) ? `d-${levelTone(p)}` : "dim"}>
+                      <span className={`log-meta ${p && levelLabel(p) ? `d-${levelTone(p)}` : "dim"}`}>
                         {(p && levelLabel(p)) || (p?.platform ?? x?.platform ?? ev.key.split(":")[0])}
                       </span>
                     </li>
@@ -206,7 +216,10 @@ export default function LogPage() {
 
         <aside className="extras" aria-labelledby="extras-h">
           <h2 id="extras-h" className="section-h">
-            off-sheet solves <span className="dim tnum">{String(s.extras.length).padStart(2, "0")}</span>
+            off-sheet solves{" "}
+            <span className={s.extras.length ? undefined : "dim"}>
+              <Padded n={s.extras.length} width={2} />
+            </span>
           </h2>
           {s.extras.length === 0 ? (
             <p className="empty">

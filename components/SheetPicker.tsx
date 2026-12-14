@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
-import { Check, ChevronDown } from "lucide-react";
+import { Check, ChevronDown, X } from "lucide-react";
 import { SHEETS, type Sheet } from "@/lib/sheet";
 import { setActiveSheet, useStore } from "@/lib/store";
 import { useActiveSheet } from "@/lib/useSheet";
@@ -36,12 +36,18 @@ export function SheetPicker() {
   useEffect(() => {
     if (!open) return;
     inputRef.current?.focus();
+    const cur = SHEETS.find((sh) => sh.id === current.id);
+    if (cur) {
+      requestAnimationFrame(() =>
+        document.getElementById(`${listId}-${cur.id}`)?.scrollIntoView({ block: "nearest" }),
+      );
+    }
     const onDown = (e: PointerEvent) => {
       if (!wrapRef.current?.contains(e.target as Node)) setOpen(false);
     };
     window.addEventListener("pointerdown", onDown);
     return () => window.removeEventListener("pointerdown", onDown);
-  }, [open]);
+  }, [open, current.id, listId]);
 
   function show() {
     setQ("");
@@ -109,21 +115,44 @@ export function SheetPicker() {
               onKeyDown={(e) => {
                 if (e.key === "ArrowDown") {
                   e.preventDefault();
-                  setActive((a) => Math.min(a + 1, results.length - 1));
+                  if (!results.length) return;
+                  const next = Math.min(active + 1, results.length - 1);
+                  setActive(next);
+                  document.getElementById(`${listId}-${results[next].id}`)?.scrollIntoView({ block: "nearest" });
                 } else if (e.key === "ArrowUp") {
                   e.preventDefault();
-                  setActive((a) => Math.max(a - 1, 0));
+                  if (!results.length) return;
+                  const next = Math.max(active - 1, 0);
+                  setActive(next);
+                  document.getElementById(`${listId}-${results[next].id}`)?.scrollIntoView({ block: "nearest" });
                 } else if (e.key === "Enter") {
                   e.preventDefault();
                   pick(results[active]);
                 } else if (e.key === "Escape") {
                   e.preventDefault();
-                  close();
+                  if (q) {
+                    setQ("");
+                    setActive(0);
+                  } else close();
                 } else if (e.key === "Tab") {
                   close(false);
                 }
               }}
             />
+            {q && (
+              <button
+                type="button"
+                className="input-clear"
+                aria-label="Clear sheet filter"
+                onClick={() => {
+                  setQ("");
+                  setActive(0);
+                  inputRef.current?.focus();
+                }}
+              >
+                <X size={13} strokeWidth={1.75} aria-hidden />
+              </button>
+            )}
           </label>
           <ul id={listId} role="listbox" aria-label="Sheets" className="picker-list">
             {results.length === 0 && <li className="finder-empty">No sheet matches “{q.trim()}”.</li>}

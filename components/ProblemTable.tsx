@@ -85,8 +85,10 @@ function RevisitCell({ p, s, now }: { p: Problem; s: State; now: number }) {
 /** A queued revisit reads as a label; its menu holds "revise now" and "cancel", so a stray click changes nothing. */
 function ScheduledRevisit({ p, stage, days }: { p: Problem; stage: number; days: number }) {
   const [open, setOpen] = useState(false);
+  const [openUp, setOpenUp] = useState(false);
   const wrapRef = useRef<HTMLSpanElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
+  const actRefs = useRef<(HTMLButtonElement | null)[]>([]);
   const menuId = useId();
 
   useEffect(() => {
@@ -108,6 +110,24 @@ function ScheduledRevisit({ p, stage, days }: { p: Problem; stage: number; days:
     };
   }, [open]);
 
+  function toggle() {
+    setOpen((o) => {
+      if (!o && buttonRef.current) {
+        const rect = buttonRef.current.getBoundingClientRect();
+        setOpenUp(window.innerHeight - rect.bottom < 170);
+      }
+      return !o;
+    });
+  }
+
+  function onMenuKey(e: React.KeyboardEvent, idx: number) {
+    if (e.key === "ArrowDown" || e.key === "ArrowUp") {
+      e.preventDefault();
+      const next = (idx + (e.key === "ArrowDown" ? 1 : -1) + 2) % 2;
+      actRefs.current[next]?.focus();
+    }
+  }
+
   const when = `in ${days} ${days === 1 ? "day" : "days"}`;
   return (
     <span className="rev-menu" ref={wrapRef}>
@@ -119,20 +139,30 @@ function ScheduledRevisit({ p, stage, days }: { p: Problem; stage: number; days:
         aria-expanded={open}
         aria-controls={open ? menuId : undefined}
         aria-label={`${stageText(stage)} for ${p.name}, due ${when}. Options`}
-        onClick={() => setOpen((o) => !o)}
+        onClick={toggle}
       >
         in {days}d <span className="chip-meta">{stage + 1}/{REVISIT_DAYS.length}</span>
         <ChevronDown size={12} strokeWidth={1.75} aria-hidden className="picker-chev" />
       </button>
       {open && (
-        <span className="rev-pop" id={menuId} role="group" aria-label={`${stageText(stage)}, due ${when}`}>
+        <span
+          className="rev-pop"
+          id={menuId}
+          data-up={openUp || undefined}
+          role="group"
+          aria-label={`${stageText(stage)}, due ${when}`}
+        >
           <span className="rev-pop-head">
             {stageText(stage)} · due {when}
           </span>
           <button
+            ref={(el) => {
+              actRefs.current[0] = el;
+            }}
             type="button"
             className="rev-pop-act"
             autoFocus
+            onKeyDown={(e) => onMenuKey(e, 0)}
             onClick={() => {
               reviseNow(p.key);
               setOpen(false);
@@ -141,8 +171,12 @@ function ScheduledRevisit({ p, stage, days }: { p: Problem; stage: number; days:
             revise now
           </button>
           <button
+            ref={(el) => {
+              actRefs.current[1] = el;
+            }}
             type="button"
             className="rev-pop-act rev-pop-cancel"
+            onKeyDown={(e) => onMenuKey(e, 1)}
             onClick={() => {
               cancelRevisit(p.key);
               setOpen(false);
@@ -268,6 +302,9 @@ export function ProblemTable({
                       className="tick"
                       aria-pressed={done}
                       aria-label={done ? `Mark #${p.n} ${p.name} as not solved` : `Mark #${p.n} ${p.name} as solved`}
+                      onMouseDown={(e) => {
+                        if (e.shiftKey) e.preventDefault();
+                      }}
                       onClick={(e) => tick(p, e.shiftKey)}
                     >
                       {done && <Check size={12} strokeWidth={2.5} aria-hidden />}

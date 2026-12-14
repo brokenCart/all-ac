@@ -161,7 +161,7 @@ kbd {
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: 40px;
+  gap: clamp(16px, 2.5vw, 40px);
   padding: 14px var(--gutter);
   background: var(--bg);
   border-bottom: 1px solid var(--line);
@@ -249,15 +249,31 @@ kbd {
   background: var(--panel);
   border: 1px solid var(--line-strong);
   box-shadow: 0 16px 40px rgb(0 0 0 / 0.55);
+  animation: pop-in 140ms var(--ease);
   z-index: 30;
 }
+@keyframes pop-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+}
+@keyframes pop-in-up {
+  from {
+    opacity: 0;
+    transform: translateY(4px);
+  }
+}
 .picker-search {
-  display: block;
+  display: flex;
+  align-items: center;
+  gap: 8px;
   padding: 0 14px;
   border-bottom: 1px solid var(--line-strong);
 }
 .picker-search input {
-  width: 100%;
+  flex: 1;
+  min-width: 0;
   background: none;
   border: 0;
   outline: 0;
@@ -306,7 +322,26 @@ kbd {
 /* ── finder ──────────────────────────────────────────── */
 .finder {
   position: relative;
+  flex: 0 1 340px;
+  min-width: 210px;
   width: 340px;
+}
+.input-clear {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-right: -4px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 150ms var(--ease);
+}
+.input-clear:hover {
+  color: var(--ink);
 }
 .finder-box {
   display: flex;
@@ -342,6 +377,7 @@ kbd {
   background: var(--panel);
   border: 1px solid var(--line-strong);
   box-shadow: 0 16px 40px rgb(0 0 0 / 0.55);
+  animation: pop-in 140ms var(--ease);
   z-index: 30;
 }
 .finder-list {
@@ -438,7 +474,7 @@ kbd {
   top: calc(100% + 6px);
   right: 0;
   width: max-content;
-  max-width: 420px;
+  max-width: min(420px, calc(100vw - 2 * var(--gutter)));
   font-size: 12px;
   color: var(--amber);
   background: var(--panel);
@@ -446,6 +482,7 @@ kbd {
   padding: 6px 10px;
   animation: said 2.6s var(--ease) forwards;
   pointer-events: none;
+  z-index: 30;
 }
 @keyframes said {
   0%,
@@ -593,6 +630,19 @@ main {
   color: inherit;
   text-decoration: underline dotted;
   text-decoration-color: var(--line-strong);
+  transition: color 150ms var(--ease), text-decoration-color 150ms var(--ease);
+}
+.standing-kv .label a:hover {
+  color: var(--ink);
+  text-decoration-color: var(--amber);
+}
+.kv-link {
+  text-decoration: none;
+}
+.kv-link:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--amber);
+  text-underline-offset: 4px;
 }
 .standing-foot {
   display: flex;
@@ -692,6 +742,12 @@ main {
 }
 .map-row:hover .dot:not([data-s]) {
   background: var(--dot-hover);
+}
+@media (hover: hover) {
+  .map-dots .dot:hover {
+    outline: 1px solid var(--ink);
+    outline-offset: 1px;
+  }
 }
 .dot[data-s="solved"] {
   background: var(--amber);
@@ -994,6 +1050,12 @@ a.pname:hover {
   background: var(--panel);
   border: 1px solid var(--line-strong);
   box-shadow: 0 16px 40px rgb(0 0 0 / 0.55);
+  animation: pop-in 140ms var(--ease);
+}
+.rev-pop[data-up] {
+  top: auto;
+  bottom: calc(100% + 4px);
+  animation: pop-in-up 140ms var(--ease);
 }
 .rev-pop-head {
   padding: 8px 12px;
@@ -1030,6 +1092,34 @@ a.pname:hover {
   color: var(--dim);
   padding: 18px 0;
   max-width: 70ch;
+}
+.step-pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px 24px;
+  margin-top: 22px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+}
+.step-pager-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 0;
+  background: none;
+  border: 0;
+  font-size: 12px;
+  color: var(--dim);
+  cursor: pointer;
+  transition: color 150ms var(--ease);
+}
+.step-pager-btn:hover {
+  color: var(--amber);
+}
+.step-pager-next {
+  margin-left: auto;
 }
 
 /* ── pages ───────────────────────────────────────────── */
@@ -1076,16 +1166,26 @@ a.pname:hover {
   align-items: center;
   padding-bottom: 6px;
 }
-.field input {
+.field {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   width: 320px;
   max-width: 100%;
-  background: none;
   border: 1px solid var(--control);
-  padding: 6px 10px;
-  outline: 0;
+  padding: 0 8px 0 10px;
+  transition: border-color 150ms var(--ease);
 }
-.field input:focus {
+.field:focus-within {
   border-color: var(--amber);
+}
+.field input {
+  flex: 1;
+  min-width: 0;
+  background: none;
+  border: 0;
+  padding: 6px 0;
+  outline: 0;
 }
 .field input::placeholder {
   color: var(--dim);
@@ -1214,8 +1314,21 @@ a.pname:hover {
 .overall-sheet:hover {
   background: var(--panel);
 }
+.overall-sheet:hover .lshape-row span:not([data-on]) {
+  background: var(--dot-hover);
+}
 .overall-name {
   color: var(--ink);
+  transition: color 150ms var(--ease);
+}
+.overall-sheet:hover .overall-name {
+  color: var(--amber);
+}
+.overall-sheet[data-current] .overall-name {
+  color: var(--amber);
+}
+.overall-sheet[data-current] .overall-name::before {
+  content: "> ";
 }
 .lshape {
   display: flex;
@@ -1269,10 +1382,18 @@ a.pname:hover {
 }
 .log-row {
   display: grid;
-  grid-template-columns: 56px 130px 1fr 80px;
+  grid-template-columns: 56px 130px 1fr minmax(80px, auto);
   gap: 12px;
-  padding: 9px 0;
+  padding: 9px 8px;
+  margin: 0 -8px;
   border-bottom: 1px solid var(--line);
+  transition: background-color 150ms var(--ease);
+}
+.log-row:hover {
+  background: var(--panel);
+}
+.log-meta {
+  text-align: right;
 }
 .log-row[data-kind="unsolved"],
 .log-row[data-kind="forgot"],
@@ -1322,6 +1443,7 @@ a.pname:hover {
   background: none;
   color: var(--dim);
   cursor: pointer;
+  transition: color 150ms var(--ease);
 }
 .icon-btn:hover {
   color: var(--err);
@@ -1361,6 +1483,7 @@ a.pname:hover {
     top: 67px;
     z-index: 2;
     background: var(--bg);
+    box-shadow: inset 0 -1px 0 var(--line-strong);
   }
 }
 @media (max-width: 760px) {
@@ -1528,10 +1651,18 @@ a.pname:hover {
     width: 100%;
   }
   .log-row {
-    grid-template-columns: 48px 1fr;
+    grid-template-columns: 48px 1fr auto;
+    padding: 9px 0;
+    margin: 0;
   }
   .log-row .log-what {
     grid-column: 1 / -1;
+    grid-row: 2;
+  }
+  .log-row .log-meta {
+    grid-column: 3;
+    grid-row: 1;
+    text-align: right;
   }
   .head-actions {
     margin-left: 0;
@@ -1989,6 +2120,19 @@ html[data-booting] .site-foot {
     justify-content: center;
   }
 }
+@media (max-width: 420px) {
+  .wel-days {
+    --pitch: 8px;
+    padding: 14px 12px;
+  }
+  .wel-days-track {
+    gap: calc(var(--pitch) - 6px);
+  }
+  .wel-days-track .dot {
+    width: 6px;
+    height: 6px;
+  }
+}
 
 /* ── account ─────────────────────────────────────────── */
 .account {
@@ -2377,6 +2521,14 @@ html[data-booting] .boot-loader {
   .icon-btn {
     width: 36px;
     height: 36px;
+  }
+  .input-clear {
+    width: 32px;
+    height: 32px;
+    margin-right: -8px;
+  }
+  .step-pager-btn {
+    min-height: 40px;
   }
   .extras-list li {
     grid-template-columns: 1fr auto 36px;

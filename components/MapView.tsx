@@ -2,7 +2,7 @@
 
 import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect, useMemo, useState } from "react";
-import { ArrowUp } from "lucide-react";
+import { ArrowLeft, ArrowRight, ArrowUp } from "lucide-react";
 import { getSheet } from "@/lib/sheet";
 import { isDue, setActiveSheet, useStore } from "@/lib/store";
 import { useActiveSheet } from "@/lib/useSheet";
@@ -67,42 +67,52 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
   const selected = fromUrl >= 1 && fromUrl <= sheet.steps.length ? fromUrl : nextStep;
   const step = sheet.steps[selected - 1];
 
-  // #p-<n> in the URL (or a jump from search) highlights that problem and scrolls to it once it renders.
+  const motion = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
+
+  // #p-<n> in the URL (or a jump from search) highlights that problem, scrolls to it and focuses its tick.
   useEffect(() => {
-    const go = (n: number) => {
+    const go = (n: number, focusTick: boolean) => {
       setFilter("all");
       setHighlight(n);
       let tries = 0;
       const tick = () => {
         const el = document.getElementById(`p-${n}`);
-        if (el) el.scrollIntoView({ block: "center", behavior: "smooth" });
-        else if (tries++ < 30) requestAnimationFrame(tick);
+        if (el) {
+          el.scrollIntoView({ block: "center", behavior: motion() });
+          if (focusTick) el.querySelector<HTMLButtonElement>(".tick")?.focus({ preventScroll: true });
+        } else if (tries++ < 30) requestAnimationFrame(tick);
       };
       requestAnimationFrame(tick);
     };
     const m = window.location.hash.match(/^#p-(\d+)$/);
-    if (m) go(Number(m[1]));
-    const onJump = (e: Event) => go((e as CustomEvent<number>).detail);
+    if (m) go(Number(m[1]), false);
+    const onJump = (e: Event) => go((e as CustomEvent<number>).detail, true);
     window.addEventListener(JUMP_EVENT, onJump);
     return () => window.removeEventListener(JUMP_EVENT, onJump);
   }, [params]);
 
-  const motion = () => (window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth");
-
-  function select(n: number, problem?: number) {
+  function select(n: number, problem?: number, focusDetail = false) {
     setFilter("all");
     setHighlight(problem ?? null);
     router.replace(problem ? `/?step=${n}#p-${problem}` : `/?step=${n}`, { scroll: false });
     if (problem) {
-      requestAnimationFrame(() =>
-        document.getElementById(`p-${problem}`)?.scrollIntoView({ block: "center", behavior: motion() }),
-      );
+      requestAnimationFrame(() => {
+        const el = document.getElementById(`p-${problem}`);
+        if (el) {
+          el.scrollIntoView({ block: "center", behavior: motion() });
+          el.querySelector<HTMLButtonElement>(".tick")?.focus({ preventScroll: true });
+        }
+      });
       return;
     }
-    // On a phone the step's table sits below the whole map: bring it up so the tap visibly did something.
+    // On a phone the step's table sits below the whole map, or when stepping from the bottom pager:
+    // bring the step header into view so the change is immediately visible.
     requestAnimationFrame(() => {
       const detail = document.querySelector<HTMLElement>(".detail");
-      if (detail && detail.getBoundingClientRect().top > window.innerHeight - 160) {
+      if (
+        detail &&
+        (focusDetail || detail.getBoundingClientRect().top > window.innerHeight - 160)
+      ) {
         detail.scrollIntoView({ block: "start", behavior: motion() });
       }
     });
@@ -189,7 +199,10 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
                 </a>
               </>
             ) : (
-              " · step complete"
+              <>
+                {" · "}
+                <span className="amber">step complete</span>
+              </>
             )}
           </p>
           <div className="seg" role="group" aria-label="Filter problems">
@@ -206,13 +219,58 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
           s={s}
           highlight={highlight}
           emptyText={
-            filter === "due"
-              ? "No revisions due in this step."
-              : filter === "solved"
-                ? "Nothing solved in this step yet."
-                : "Every problem in this step is solved."
+            filter === "due" ? (
+              <>
+                No revisions due in this step.{" "}
+                <button type="button" className="link-btn" onClick={() => setFilter("all")}>
+                  show all
+                </button>
+              </>
+            ) : filter === "solved" ? (
+              <>
+                Nothing solved in this step yet.{" "}
+                <button type="button" className="link-btn" onClick={() => setFilter("all")}>
+                  show all
+                </button>
+              </>
+            ) : (
+              <>
+                Every problem in this step is solved.{" "}
+                <button type="button" className="link-btn" onClick={() => setFilter("all")}>
+                  show all
+                </button>
+              </>
+            )
           }
         />
+        {sheet.steps.length > 1 && (
+          <nav className="step-pager" aria-label="Adjacent steps">
+            {selected > 1 ? (
+              <button
+                type="button"
+                className="step-pager-btn"
+                onClick={() => select(selected - 1, undefined, true)}
+              >
+                <ArrowLeft size={13} strokeWidth={1.75} aria-hidden />
+                <span className="faint tnum">{String(selected - 1).padStart(2, "0")}</span>{" "}
+                {sheet.steps[selected - 2].short}
+              </button>
+            ) : (
+              <span />
+            )}
+            {selected < sheet.steps.length && (
+              <button
+                type="button"
+                className="step-pager-btn step-pager-next"
+                onClick={() => select(selected + 1, undefined, true)}
+              >
+                <span className="faint tnum">{String(selected + 1).padStart(2, "0")}</span>{" "}
+                {sheet.steps[selected].short}
+                <ArrowRight size={13} strokeWidth={1.75} aria-hidden />
+              </button>
+            )}
+          </nav>
+        )}
       </section>
     </div>
   );

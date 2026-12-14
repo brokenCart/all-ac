@@ -72,8 +72,26 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
       moved.current = true;
       setStep(last);
     };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.metaKey || e.ctrlKey || e.altKey) return;
+      const t = e.target as HTMLElement | null;
+      if (t && (/input|textarea|select/i.test(t.tagName) || t.isContentEditable)) return;
+      if (e.key === "ArrowRight") {
+        e.preventDefault();
+        moved.current = true;
+        setStep((cur) => Math.min(last, cur + 1));
+      } else if (e.key === "ArrowLeft") {
+        e.preventDefault();
+        moved.current = true;
+        setStep((cur) => Math.max(0, cur - 1));
+      }
+    };
     window.addEventListener(PICK_SHEET_EVENT, toSheets);
-    return () => window.removeEventListener(PICK_SHEET_EVENT, toSheets);
+    window.addEventListener("keydown", onKey);
+    return () => {
+      window.removeEventListener(PICK_SHEET_EVENT, toSheets);
+      window.removeEventListener("keydown", onKey);
+    };
   }, [last]);
 
   const head = (title: string) => (

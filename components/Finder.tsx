@@ -2,7 +2,7 @@
 
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
-import { ArrowRight, Check, Search } from "lucide-react";
+import { ArrowRight, Check, Search, X } from "lucide-react";
 import { PROBLEMS_BY_KEY, SHEETS, UNIQUE_PROBLEMS, getSheet, levelLabel, levelTone, type Problem, type Sheet } from "@/lib/sheet";
 import { useActiveSheet } from "@/lib/useSheet";
 import { parseProblemLink, type ParsedLink } from "@/lib/platforms";
@@ -55,7 +55,8 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
   const [q, setQ] = useState("");
   const [open, setOpen] = useState(false);
   const [active, setActive] = useState(0);
-  const [said, setSaid] = useState("");
+  const [said, setSaid] = useState<{ id: number; text: string } | null>(null);
+  const saidSeq = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
   const listId = useId();
@@ -101,20 +102,31 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
     };
   }, [disabled]);
 
+  // Auto-clear the transient confirmation once its fade animation finishes.
+  useEffect(() => {
+    if (!said) return;
+    const t = setTimeout(() => setSaid(null), 2800);
+    return () => clearTimeout(t);
+  }, [said]);
+
+  function announce(text: string) {
+    setSaid({ id: ++saidSeq.current, text });
+  }
+
   /** Open the problem's step on the map, scrolled to and highlighted (switching sheet if it lives elsewhere). */
   function jump(p: Problem) {
     router.push(`/?sheet=${p.sheetId}&step=${p.step}#p-${p.n}`, { scroll: false });
     window.dispatchEvent(new CustomEvent(JUMP_EVENT, { detail: p.n }));
     setOpen(false);
     setQ("");
-    setSaid("");
+    setSaid(null);
     inputRef.current?.blur();
   }
 
   function solve(p: Problem) {
     const was = !!s.solved[p.key];
     markSolved(p.key);
-    setSaid(was ? `#${p.n} ${p.name} was already solved` : `Solved #${p.n} ${p.name}`);
+    announce(was ? `#${p.n} ${p.name} was already solved` : `Solved #${p.n} ${p.name}`);
     if (linkMode) {
       setQ("");
       setOpen(false);
@@ -133,7 +145,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
     } else {
       const was = s.extras.some((e) => e.key === r.link.key);
       if (!was) addExtra({ key: r.link.key, url: r.link.url, title: r.link.title, platform: r.link.platform });
-      setSaid(
+      announce(
         was
           ? `${r.link.title} (${r.link.platform}) was already logged`
           : `Logged ${r.link.title} (${r.link.platform}) as an off-sheet solve`,
@@ -164,16 +176,22 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
             setQ(e.target.value);
             setActive(0);
             setOpen(true);
-            setSaid("");
+            setSaid(null);
           }}
           onFocus={() => setOpen(true)}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") {
               e.preventDefault();
-              setActive((a) => Math.min(a + 1, results.length - 1));
+              if (!results.length) return;
+              const next = Math.min(active + 1, results.length - 1);
+              setActive(next);
+              document.getElementById(`${listId}-${next}`)?.scrollIntoView({ block: "nearest" });
             } else if (e.key === "ArrowUp") {
               e.preventDefault();
-              setActive((a) => Math.max(a - 1, 0));
+              if (!results.length) return;
+              const next = Math.max(active - 1, 0);
+              setActive(next);
+              document.getElementById(`${listId}-${next}`)?.scrollIntoView({ block: "nearest" });
             } else if (e.key === "Enter") {
               e.preventDefault();
               commit(results[active], { mark: e.metaKey || e.ctrlKey, open: e.shiftKey });
@@ -184,9 +202,25 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
             }
           }}
         />
-        <kbd className="finder-kbd" aria-hidden>
-          /
-        </kbd>
+        {q ? (
+          <button
+            type="button"
+            className="input-clear"
+            aria-label="Clear search"
+            onClick={() => {
+              setQ("");
+              setActive(0);
+              setOpen(false);
+              inputRef.current?.focus();
+            }}
+          >
+            <X size={13} strokeWidth={1.75} aria-hidden />
+          </button>
+        ) : (
+          <kbd className="finder-kbd" aria-hidden>
+            /
+          </kbd>
+        )}
       </label>
       {showList && (
         <div className="finder-pop">
@@ -301,12 +335,12 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
         </div>
       )}
       <p className="sr-only" aria-live="polite">
-        {said}
+        {said?.text ?? ""}
       </p>
       {said && !showList && (
-        <p className="finder-said" key={said}>
+        <p className="finder-said" key={said.id}>
           <span className="dot" data-s="solved" data-new aria-hidden />
-          {said}
+          {said.text}
         </p>
       )}
     </div>

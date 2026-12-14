@@ -73,7 +73,11 @@ export function Standing({ s, sheet, onReset }: { s: State; sheet: Sheet; onRese
       <dl className="standing-kv">
         {sheet.bands.map((b) => (
           <div key={b.id}>
-            <dt className="label">{b.label}</dt>
+            <dt className="label">
+              <Link href={`/problems?level=${b.id}`} title={`Filter ${sheet.short} to ${b.label} problems`}>
+                {b.label}
+              </Link>
+            </dt>
             <dd className={`kv-num d-${b.tone}`}>
               <Padded n={solved[b.id] ?? 0} width={String(b.total).length} />
               <span className="kv-of">/{b.total}</span>
@@ -81,9 +85,17 @@ export function Standing({ s, sheet, onReset }: { s: State; sheet: Sheet; onRese
           </div>
         ))}
         <div>
-          <dt className="label">revise due</dt>
+          <dt className="label">
+            {due > 0 ? <Link href="/revise">revise due</Link> : "revise due"}
+          </dt>
           <dd className={`kv-num ${due ? "amber" : "dim"}`}>
-            <Padded n={due} width={2} />
+            {due > 0 ? (
+              <Link href="/revise" className="kv-link" aria-label={`${due} revisits due, open revise`}>
+                <Padded n={due} width={2} />
+              </Link>
+            ) : (
+              <Padded n={due} width={2} />
+            )}
           </dd>
           {dueElsewhere > 0 && (
             <dd className="kv-note">
