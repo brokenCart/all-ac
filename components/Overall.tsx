@@ -25,7 +25,7 @@ function byPlatform(s: State): [string, number][] {
 /** A sheet's silhouette (one row per step, one dot per problem) with the solved problems lit. */
 function LitShape({ sheet, s }: { sheet: Sheet; s: State }) {
   return (
-    <span className="lshape" aria-hidden>
+    <span className="lshape" data-wrap={sheet.steps.some((st) => st.problems.length > 60) || undefined} aria-hidden>
       {sheet.steps.map((st) => (
         <span key={st.n} className="lshape-row">
           {st.problems.map((p) => (

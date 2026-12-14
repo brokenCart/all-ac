@@ -1223,6 +1223,10 @@ a.pname:hover {
   gap: 2px;
   margin-bottom: 4px;
 }
+/* a step longer than 60 dots wraps; the steps then sit further apart so each still reads as one */
+.lshape[data-wrap] {
+  gap: 5px;
+}
 .lshape-row {
   display: flex;
   flex-wrap: wrap;
@@ -1617,10 +1621,14 @@ html[data-booting] .site-foot {
 }
 
 /* a sheet's dot map in miniature; on hover its dots light row by row */
-.shape {
+.shape,
+.shape-step {
   display: flex;
   flex-direction: column;
   gap: 2px;
+}
+.shape[data-wrap] {
+  gap: 5px;
 }
 .shape-row {
   position: relative;
