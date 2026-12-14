@@ -34,12 +34,12 @@ const SUPABASE_URL = process.env.NEXT_PUBLIC_SUPABASE_URL;
 const KEY = process.env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY ?? process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
 export const accountsEnabled = !!(SUPABASE_URL && KEY);
 
-export type Provider = "github" | "google" | "email";
+export type Provider = "github" | "google";
 /** Sign-in methods to offer; each must also be enabled in the Supabase dashboard. */
-export const PROVIDERS: Provider[] = (process.env.NEXT_PUBLIC_AUTH_PROVIDERS ?? "github,email")
+export const PROVIDERS: Provider[] = (process.env.NEXT_PUBLIC_AUTH_PROVIDERS ?? "github,google")
   .split(",")
   .map((p) => p.trim())
-  .filter((p): p is Provider => p === "github" || p === "google" || p === "email");
+  .filter((p): p is Provider => p === "github" || p === "google");
 
 /** Where Supabase keeps the session in localStorage (its `storageKey`). */
 const AUTH_KEY = "all-ac:auth";
@@ -301,7 +301,7 @@ function start() {
     return;
   }
   // Never signed in here: signed out is the answer, no client needed. If a sign-in finishes in another
-  // tab (an email link opens one), pick it up from there.
+  // tab, pick it up from there.
   update({ ready: true });
   const onStorage = (e: StorageEvent) => {
     if (e.key !== AUTH_KEY || !e.newValue) return;
@@ -357,13 +357,8 @@ export function useAccount(): Account {
 
 const returnTo = () => window.location.origin + window.location.pathname;
 
-export async function signInWith(provider: "github" | "google") {
+export async function signInWith(provider: Provider) {
   const { error } = await (await sb()).auth.signInWithOAuth({ provider, options: { redirectTo: returnTo() } });
-  if (error) throw error;
-}
-
-export async function emailSignInLink(email: string) {
-  const { error } = await (await sb()).auth.signInWithOtp({ email, options: { emailRedirectTo: returnTo() } });
   if (error) throw error;
 }
 

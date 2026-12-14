@@ -1,14 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown, Mail } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { GithubMark, GoogleMark } from "./BrandIcons";
 import {
   PROVIDERS,
   accountsEnabled,
   deleteAccount,
   dismissSignInError,
-  emailSignInLink,
   retrySync,
   signInWith,
   signOut,
@@ -31,7 +30,6 @@ function ago(t: number | null, now: number) {
 export function Account() {
   const acc = useAccount();
   const [open, setOpen] = useState(false);
-  const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
   const [confirmDelete, setConfirmDelete] = useState(false);
@@ -194,45 +192,19 @@ export function Account() {
                 Sign in to sync across devices. What&apos;s saved in this browser is kept.
               </p>
               <div className="account-providers">
-                {PROVIDERS.filter((p) => p !== "email").map((p) => (
+                {PROVIDERS.map((p) => (
                   <button
                     key={p}
                     type="button"
                     className="chip"
                     disabled={busy}
-                    onClick={() => run(() => signInWith(p as "github" | "google"))}
+                    onClick={() => run(() => signInWith(p))}
                   >
                     {p === "github" ? <GithubMark /> : <GoogleMark />}
-                    continue with {PROVIDER_LABEL[p as "github" | "google"]}
+                    continue with {PROVIDER_LABEL[p]}
                   </button>
                 ))}
               </div>
-              {PROVIDERS.includes("email") && (
-                <form
-                  className="account-email"
-                  onSubmit={(e) => {
-                    e.preventDefault();
-                    const to = email.trim();
-                    if (to) run(() => emailSignInLink(to), `Check ${to} for a sign-in link.`);
-                  }}
-                >
-                  <label className="finder-box">
-                    <Mail size={14} strokeWidth={1.75} aria-hidden className="finder-icon" />
-                    <span className="sr-only">Email address</span>
-                    <input
-                      type="email"
-                      required
-                      autoComplete="email"
-                      placeholder="or your email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
-                  </label>
-                  <button type="submit" className="chip" disabled={busy}>
-                    email me a link
-                  </button>
-                </form>
-              )}
             </div>
           )}
           {note && (

@@ -2172,17 +2172,6 @@ html[data-booting] .site-foot {
   padding: 7px 12px;
   color: var(--ink);
 }
-.account-email {
-  display: flex;
-  gap: 8px;
-}
-.account-email .finder-box {
-  flex: 1;
-  min-width: 0;
-}
-.account-email .finder-box input {
-  padding: 6px 0;
-}
 .account-note {
   padding: 10px 14px;
   border-top: 1px solid var(--line);

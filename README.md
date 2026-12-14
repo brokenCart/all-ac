@@ -32,12 +32,10 @@ your phone and an untick on your laptop both land, whichever device syncs first.
 4. **Authentication → URL Configuration**: set Site URL to your deployed URL and add
    `http://localhost:3000/**` and `https://<your-domain>/**` to Redirect URLs.
 5. **Authentication → Sign In / Providers**:
-   - Email is on by default. The built-in mailer sends only a few emails an hour; add your own SMTP
-     for real use.
    - GitHub: create an OAuth app at GitHub → Settings → Developer settings → OAuth Apps, with the
      callback URL Supabase shows you, then paste its client id and secret into Supabase.
-   - Google (optional): same idea with a Google Cloud OAuth client; then add `google` to
-     `NEXT_PUBLIC_AUTH_PROVIDERS`.
+   - Google: same idea with a Google Cloud OAuth client. Both `github` and `google` are enabled by
+     default via `NEXT_PUBLIC_AUTH_PROVIDERS`.
 
 ## Deploy (Vercel, free Hobby plan)
 
