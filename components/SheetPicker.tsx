@@ -17,6 +17,14 @@ function matches(sh: Sheet, q: string) {
     .every((t) => hay.includes(t));
 }
 
+function scrollIntoList(list: HTMLElement | null, row: HTMLElement | null) {
+  if (!list || !row) return;
+  const lr = list.getBoundingClientRect();
+  const rr = row.getBoundingClientRect();
+  if (rr.top < lr.top) list.scrollTop -= lr.top - rr.top;
+  else if (rr.bottom > lr.bottom) list.scrollTop += rr.bottom - lr.bottom;
+}
+
 /** Top-bar sheet switcher: a button that opens a searchable list of sheets with your progress in each. */
 export function SheetPicker() {
   const s = useStore();
@@ -30,6 +38,9 @@ export function SheetPicker() {
   const wrapRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const lastPointer = useRef<{ x: number; y: number } | null>(null);
+  const keyNav = useRef(false);
   const listId = useId();
   const results = useMemo(() => SHEETS.filter((sh) => matches(sh, q)), [q]);
 
@@ -39,7 +50,7 @@ export function SheetPicker() {
     const cur = SHEETS.find((sh) => sh.id === current.id);
     if (cur) {
       requestAnimationFrame(() =>
-        document.getElementById(`${listId}-${cur.id}`)?.scrollIntoView({ block: "nearest" }),
+        scrollIntoList(listRef.current, document.getElementById(`${listId}-${cur.id}`)),
       );
     }
     const onDown = (e: PointerEvent) => {
@@ -49,10 +60,22 @@ export function SheetPicker() {
     return () => window.removeEventListener("pointerdown", onDown);
   }, [open, current.id, listId]);
 
-  function show() {
+  function show(byKey = false) {
     setQ("");
     setActive(Math.max(0, SHEETS.findIndex((sh) => sh.id === current.id)));
+    lastPointer.current = null;
+    keyNav.current = byKey;
     setOpen(true);
+  }
+
+  function onRowPointerMove(e: React.PointerEvent, i: number) {
+    if (e.pointerType !== "mouse") return;
+    const prev = lastPointer.current;
+    if (prev && prev.x === e.clientX && prev.y === e.clientY) return;
+    lastPointer.current = { x: e.clientX, y: e.clientY };
+    if (keyNav.current && !prev) return;
+    keyNav.current = false;
+    setActive(i);
   }
 
   function close(refocus = true) {
@@ -77,11 +100,11 @@ export function SheetPicker() {
         className="sheet-chip picker-button"
         aria-haspopup="dialog"
         aria-expanded={open}
-        onClick={() => (open ? close() : show())}
+        onClick={(e) => (open ? close() : show(e.detail === 0))}
         onKeyDown={(e) => {
           if (e.key === "ArrowDown" && !open) {
             e.preventDefault();
-            show();
+            show(true);
           }
         }}
       >
@@ -111,20 +134,24 @@ export function SheetPicker() {
               onChange={(e) => {
                 setQ(e.target.value);
                 setActive(0);
+                keyNav.current = true;
+                if (listRef.current) listRef.current.scrollTop = 0;
               }}
               onKeyDown={(e) => {
                 if (e.key === "ArrowDown") {
                   e.preventDefault();
                   if (!results.length) return;
+                  keyNav.current = true;
                   const next = Math.min(active + 1, results.length - 1);
                   setActive(next);
-                  document.getElementById(`${listId}-${results[next].id}`)?.scrollIntoView({ block: "nearest" });
+                  scrollIntoList(listRef.current, document.getElementById(`${listId}-${results[next].id}`));
                 } else if (e.key === "ArrowUp") {
                   e.preventDefault();
                   if (!results.length) return;
+                  keyNav.current = true;
                   const next = Math.max(active - 1, 0);
                   setActive(next);
-                  document.getElementById(`${listId}-${results[next].id}`)?.scrollIntoView({ block: "nearest" });
+                  scrollIntoList(listRef.current, document.getElementById(`${listId}-${results[next].id}`));
                 } else if (e.key === "Enter") {
                   e.preventDefault();
                   pick(results[active]);
@@ -133,6 +160,8 @@ export function SheetPicker() {
                   if (q) {
                     setQ("");
                     setActive(0);
+                    keyNav.current = true;
+                    if (listRef.current) listRef.current.scrollTop = 0;
                   } else close();
                 } else if (e.key === "Tab") {
                   close(false);
@@ -147,6 +176,8 @@ export function SheetPicker() {
                 onClick={() => {
                   setQ("");
                   setActive(0);
+                  keyNav.current = true;
+                  if (listRef.current) listRef.current.scrollTop = 0;
                   inputRef.current?.focus();
                 }}
               >
@@ -154,7 +185,7 @@ export function SheetPicker() {
               </button>
             )}
           </label>
-          <ul id={listId} role="listbox" aria-label="Sheets" className="picker-list">
+          <ul ref={listRef} id={listId} role="listbox" aria-label="Sheets" className="picker-list">
             {results.length === 0 && <li className="finder-empty">No sheet matches “{q.trim()}”.</li>}
             {results.map((sh, i) => {
               const isCurrent = !unpicked && sh.id === current.id;
@@ -167,7 +198,7 @@ export function SheetPicker() {
                   aria-selected={i === active}
                   data-current={isCurrent || undefined}
                   className="picker-row"
-                  onMouseEnter={() => setActive(i)}
+                  onPointerMove={(e) => onRowPointerMove(e, i)}
                   onClick={() => pick(sh)}
                 >
                   <span className="picker-check" aria-hidden>

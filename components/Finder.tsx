@@ -49,6 +49,14 @@ function search(q: string, sheet: Sheet): Result[] {
   return out.map((p) => ({ kind: "problem", p }));
 }
 
+function scrollIntoList(list: HTMLElement | null, row: HTMLElement | null) {
+  if (!list || !row) return;
+  const lr = list.getBoundingClientRect();
+  const rr = row.getBoundingClientRect();
+  if (rr.top < lr.top) list.scrollTop -= lr.top - rr.top;
+  else if (rr.bottom > lr.bottom) list.scrollTop += rr.bottom - lr.bottom;
+}
+
 export function Finder({ disabled = false }: { disabled?: boolean }) {
   const s = useStore();
   const sheet = useActiveSheet();
@@ -59,6 +67,9 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
   const saidSeq = useRef(0);
   const inputRef = useRef<HTMLInputElement>(null);
   const wrapRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLUListElement>(null);
+  const lastPointer = useRef<{ x: number; y: number } | null>(null);
+  const keyNav = useRef(false);
   const listId = useId();
   const results = useMemo(() => search(q, sheet), [q, sheet]);
   const router = useRouter();
@@ -155,6 +166,16 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
     }
   }
 
+  function onRowPointerMove(e: React.PointerEvent, i: number) {
+    if (e.pointerType !== "mouse") return;
+    const prev = lastPointer.current;
+    if (prev && prev.x === e.clientX && prev.y === e.clientY) return;
+    lastPointer.current = { x: e.clientX, y: e.clientY };
+    if (keyNav.current && !prev) return;
+    keyNav.current = false;
+    setActive(i);
+  }
+
   const showList = open && q.trim().length > 0;
 
   return (
@@ -175,23 +196,33 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
           onChange={(e) => {
             setQ(e.target.value);
             setActive(0);
+            keyNav.current = true;
+            if (listRef.current) listRef.current.scrollTop = 0;
             setOpen(true);
             setSaid(null);
           }}
-          onFocus={() => setOpen(true)}
+          onFocus={() => {
+            if (!open) {
+              lastPointer.current = null;
+              keyNav.current = false;
+            }
+            setOpen(true);
+          }}
           onKeyDown={(e) => {
             if (e.key === "ArrowDown") {
               e.preventDefault();
               if (!results.length) return;
+              keyNav.current = true;
               const next = Math.min(active + 1, results.length - 1);
               setActive(next);
-              document.getElementById(`${listId}-${next}`)?.scrollIntoView({ block: "nearest" });
+              scrollIntoList(listRef.current, document.getElementById(`${listId}-${next}`));
             } else if (e.key === "ArrowUp") {
               e.preventDefault();
               if (!results.length) return;
+              keyNav.current = true;
               const next = Math.max(active - 1, 0);
               setActive(next);
-              document.getElementById(`${listId}-${next}`)?.scrollIntoView({ block: "nearest" });
+              scrollIntoList(listRef.current, document.getElementById(`${listId}-${next}`));
             } else if (e.key === "Enter") {
               e.preventDefault();
               commit(results[active], { mark: e.metaKey || e.ctrlKey, open: e.shiftKey });
@@ -224,7 +255,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
       </label>
       {showList && (
         <div className="finder-pop">
-          <ul id={listId} role="listbox" aria-label="Matching problems" className="finder-list">
+          <ul ref={listRef} id={listId} role="listbox" aria-label="Matching problems" className="finder-list">
             {results.length === 0 && (
               <li className="finder-empty">
                 No match for “{q.trim()}”. Search by name or #number, or paste a problem link.
@@ -242,7 +273,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
                     aria-selected={i === active}
                     className="finder-row"
                     data-done={logged || undefined}
-                    onMouseEnter={() => setActive(i)}
+                    onPointerMove={(e) => onRowPointerMove(e, i)}
                     onClick={() => commit(r)}
                   >
                     <span className="finder-num">{r.link.platform}</span>
@@ -273,7 +304,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
                   aria-selected={i === active}
                   className="finder-row"
                   data-done={done || undefined}
-                  onMouseEnter={() => setActive(i)}
+                  onPointerMove={(e) => onRowPointerMove(e, i)}
                   onClick={() => commit(r)}
                 >
                   <span className="finder-num">#{r.p.n}</span>
