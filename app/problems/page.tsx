@@ -107,7 +107,7 @@ function Problems({ params }: { params: Pick<URLSearchParams, "get" | "toString"
         <h1 className="page-title">problems · {sheet.short}</h1>
         <p className="detail-meta tnum">
           showing {shown} of {sheet.total}
-          <span className="hint-kbd"> · shift+click a second box to tick everything between</span>
+          <span className="hint-kbd"> · ctrl/⌘ or shift+click to select several, then mark them at once</span>
         </p>
       </header>
       <div className="filters" role="search">

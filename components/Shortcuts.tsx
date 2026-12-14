@@ -36,11 +36,18 @@ function groups(mod: string): { title: string; rows: Row[] }[] {
       ],
     },
     {
-      title: "map and problems",
+      title: "map",
       rows: [
         { keys: [["↑"], ["↓"]], what: "move between steps" },
         { keys: [["home"], ["end"]], what: "first or last step" },
-        { keys: [["shift", "click"]], what: "tick a range of problems" },
+      ],
+    },
+    {
+      title: "problem tables",
+      rows: [
+        { keys: [[mod, "click"]], what: "select a problem" },
+        { keys: [["shift", "click"]], what: "select a range" },
+        { keys: [["esc"]], what: "clear the selection" },
       ],
     },
   ];

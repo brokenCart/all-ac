@@ -1,7 +1,7 @@
 "use client";
 
 import { startTransition, useEffect, useId, useRef, useState } from "react";
-import { Archive, BookOpen, Check, ChevronDown, ExternalLink, Play, RotateCcw } from "lucide-react";
+import { Archive, BookOpen, Check, ChevronDown, ExternalLink, Play, RotateCcw, X } from "lucide-react";
 import { ENTRIES_BY_KEY, articleBackup, articleHref, getSheet, levelLabel, levelTone, type Problem } from "@/lib/sheet";
 import { useLinks } from "@/lib/links";
 import {
@@ -10,6 +10,7 @@ import {
   isDue,
   markForgot,
   markManySolved,
+  markManyUnsolved,
   markRevised,
   REVISIT_DAYS,
   reviseNow,
@@ -17,6 +18,7 @@ import {
   toggleSolved,
   type State,
 } from "@/lib/store";
+import { Padded } from "./Padded";
 
 export interface Group {
   title: string;
@@ -30,6 +32,16 @@ export interface Group {
  */
 const FIRST_ROWS = 40;
 const ROWS_PER_BATCH = 120;
+
+/** A table taking a selection tells the others to drop theirs, so only one selection bar shows. */
+const PICK_EVENT = "ptable:pick";
+
+const rowId = (p: Problem) => `${p.sheetId}:${p.n}`;
+
+function editable(t: EventTarget | null) {
+  const el = t as HTMLElement | null;
+  return !!el && (/input|textarea|select/i.test(el.tagName) || el.isContentEditable);
+}
 
 const stageText = (stage: number) => `revisit ${stage + 1} of ${REVISIT_DAYS.length}`;
 
@@ -205,9 +217,13 @@ export function ProblemTable({
 }) {
   const now = Date.now();
   const count = groups.reduce((n, g) => n + g.problems.length, 0);
-  // Shift+click on a second box ticks every unticked problem between it and the last box clicked. The
-  // rows are remembered as they were at that click: under "to do" the ticked row has since gone.
-  const lastTicked = useRef<{ key: string; order: string[] } | null>(null);
+  // Ctrl/⌘+click picks a problem, shift+click picks the run from the last box clicked (as in a file
+  // manager); nothing changes until an action on the selection bar. `base` is the selection before
+  // the current shift-run, so a second shift+click moves the run's end instead of only growing it.
+  const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set());
+  const anchor = useRef<string | null>(null);
+  const base = useRef<ReadonlySet<string>>(new Set());
+  const tableId = useId();
   const linksOf = useLinks([...new Set(groups.flatMap((g) => g.problems.map((p) => p.sheetId)))]);
 
   // How many rows are built so far; it only grows, so ticking or filtering never shrinks the page.
@@ -224,6 +240,29 @@ export function ProblemTable({
       clearTimeout(timer);
     };
   }, [behind, budget]);
+
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      if ((e as CustomEvent<string>).detail !== tableId) clearPicked();
+    };
+    window.addEventListener(PICK_EVENT, onPick);
+    return () => window.removeEventListener(PICK_EVENT, onPick);
+  }, [tableId]);
+
+  useEffect(() => {
+    if (!picked.size) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && !editable(e.target)) clearPicked();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [picked]);
+
+  // Only problems still on the table count: a filter that hides a picked row drops it from the action.
+  const rows = groups.flatMap((g) => g.problems);
+  const live = rows.length && picked.size ? [...new Set(rows.map((p) => p.key))].filter((k) => picked.has(k)) : [];
+  const toSolve = live.filter((k) => !s.solved[k]).length;
+  const toUnsolve = live.length - toSolve;
 
   if (count === 0) return <p className="empty">{emptyText}</p>;
 
@@ -243,152 +282,201 @@ export function ProblemTable({
     return take;
   });
 
-  function tick(p: Problem, shift: boolean) {
-    const order = groups.flatMap((g) => g.problems.map((q) => q.key));
-    const prev = lastTicked.current;
-    lastTicked.current = { key: p.key, order };
-    if (shift && prev && prev.key !== p.key && !s.solved[p.key]) {
-      const from = prev.order.indexOf(prev.key);
-      const to = prev.order.indexOf(p.key);
-      if (from >= 0 && to >= 0) {
-        const [a, b] = from < to ? [from, to] : [to, from];
-        markManySolved(prev.order.slice(a, b + 1));
-        return;
-      }
+  function clearPicked() {
+    setPicked(new Set());
+    base.current = new Set();
+  }
+
+  /** A plain click ticks the box; with shift or ctrl/⌘ it picks rows for the selection bar instead. */
+  function onBox(p: Problem, e: React.MouseEvent) {
+    const id = rowId(p);
+    if (!e.shiftKey && !e.metaKey && !e.ctrlKey) {
+      anchor.current = id;
+      base.current = picked;
+      toggleSolved(p.key);
+      return;
     }
-    toggleSolved(p.key);
+    const from = anchor.current ? rows.findIndex((q) => rowId(q) === anchor.current) : -1;
+    let next: Set<string>;
+    if (e.shiftKey && from >= 0) {
+      const to = rows.findIndex((q) => rowId(q) === id);
+      const [a, b] = from < to ? [from, to] : [to, from];
+      next = new Set(base.current);
+      for (const q of rows.slice(a, b + 1)) next.add(q.key);
+    } else {
+      next = new Set(picked);
+      if (next.has(p.key)) next.delete(p.key);
+      else next.add(p.key);
+      anchor.current = id;
+      base.current = next;
+    }
+    setPicked(next);
+    if (next.size) window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: tableId }));
+  }
+
+  function act(fn: (keys: string[]) => number) {
+    fn(live);
+    clearPicked();
   }
 
   return (
-    <table className="ptable">
-      <thead>
-        <tr>
-          <th scope="col" className="c-status">
-            <span className="sr-only">solved</span>
-          </th>
-          <th scope="col" className="c-num">no.</th>
-          <th scope="col">problem</th>
-          <th scope="col" className="c-diff">level</th>
-          <th scope="col" className="c-links">links</th>
-          <th scope="col" className="c-rev">revisit</th>
-        </tr>
-      </thead>
-      {groups.map((g, gi) =>
-        visible[gi] === 0 ? null : (
-          <tbody key={g.title || gi}>
-            {g.title && (
-              <tr className="group-row">
-                <th scope="rowgroup" colSpan={6}>
-                  {g.title.toLowerCase()}
-                  <span className="group-count">
-                    {g.problems.filter((p) => s.solved[p.key]).length}/{g.problems.length}
-                  </span>
-                </th>
-              </tr>
-            )}
-            {g.problems.slice(0, visible[gi]).map((p) => {
-              const done = !!s.solved[p.key];
-              const l = linksOf(p);
-              return (
-                <tr
-                  key={`${p.sheetId}:${p.n}`}
-                  id={showStep ? `p-${p.sheetId}-${p.n}` : `p-${p.n}`}
-                  data-done={done || undefined}
-                  data-hl={highlight === p.n || undefined}
-                >
-                  <td className="c-status">
-                    <button
-                      type="button"
-                      className="tick"
-                      aria-pressed={done}
-                      aria-label={done ? `Mark #${p.n} ${p.name} as not solved` : `Mark #${p.n} ${p.name} as solved`}
-                      onMouseDown={(e) => {
-                        if (e.shiftKey) e.preventDefault();
-                      }}
-                      onClick={(e) => tick(p, e.shiftKey)}
-                    >
-                      {done && <Check size={12} strokeWidth={2.5} aria-hidden />}
-                    </button>
-                  </td>
-                  <td className="c-num">#{p.n}</td>
-                  <td className="c-name">
-                    <span className="pnum" aria-hidden>
-                      #{p.n}{" "}
+    <>
+      <table className="ptable">
+        <thead>
+          <tr>
+            <th scope="col" className="c-status">
+              <span className="sr-only">solved</span>
+            </th>
+            <th scope="col" className="c-num">no.</th>
+            <th scope="col">problem</th>
+            <th scope="col" className="c-diff">level</th>
+            <th scope="col" className="c-links">links</th>
+            <th scope="col" className="c-rev">revisit</th>
+          </tr>
+        </thead>
+        {groups.map((g, gi) =>
+          visible[gi] === 0 ? null : (
+            <tbody key={g.title || gi}>
+              {g.title && (
+                <tr className="group-row">
+                  <th scope="rowgroup" colSpan={6}>
+                    {g.title.toLowerCase()}
+                    <span className="group-count">
+                      {g.problems.filter((p) => s.solved[p.key]).length}/{g.problems.length}
                     </span>
-                    {p.practice ? (
-                      <a href={p.practice} target="_blank" rel="noreferrer" className="pname">
-                        {p.name}
-                      </a>
-                    ) : articleHref(l) ? (
-                      <a href={articleHref(l)!} target="_blank" rel="noreferrer" className="pname">
-                        {p.name}
-                      </a>
-                    ) : (
-                      <span className="pname">{p.name}</span>
-                    )}
-                    <AlsoIn p={p} />
-                    {showStep && (
-                      <span className="psub">
-                        {getSheet(p.sheetId).short} · step {String(p.step).padStart(2, "0")} · {p.section.toLowerCase()}
-                      </span>
-                    )}
-                  </td>
-                  <td className={`c-diff ${levelLabel(p) ? `d-${levelTone(p)}` : "faint"}`}>
-                    {levelLabel(p) || (
-                      <>
-                        <span aria-hidden>—</span>
-                        <span className="sr-only">no level</span>
-                      </>
-                    )}
-                  </td>
-                  <td className="c-links">
-                    <LinkSlot
-                      href={p.practice}
-                      wide
-                      label={`Practice ${p.name} on ${p.platform ?? "the platform"}`}
-                      title={`Practice on ${p.platform ?? "the platform"}`}
-                    >
-                      <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
-                      <span aria-hidden>{p.platform ?? "practice"}</span>
-                    </LinkSlot>
-                    <LinkSlot
-                      href={articleHref(l)}
-                      label={`${l.articleRelated ? "Related page" : l.articleKind === "practice" ? "Editorial page" : "Article"} for ${p.name}${l.article ? "" : " (Internet Archive copy)"}`}
-                      title={
-                        l.articleRelated
-                          ? "Related page (the original article is gone)"
-                          : l.article
-                            ? l.articleKind === "practice"
-                              ? "Editorial / problem page on takeUforward"
-                              : "Article"
-                            : "Article, Internet Archive copy (gone from the original site)"
-                      }
-                      text={l.articleKind === "practice" && !l.articleRelated ? "editorial" : "article"}
-                    >
-                      <BookOpen size={13} strokeWidth={1.75} aria-hidden />
-                    </LinkSlot>
-                    <LinkSlot
-                      href={articleBackup(l)}
-                      label={`Internet Archive copy of the ${l.articleRelated ? "related page" : "article"} for ${p.name}`}
-                      title="Internet Archive copy of the article"
-                      text="archive"
-                    >
-                      <Archive size={13} strokeWidth={1.75} aria-hidden />
-                    </LinkSlot>
-                    <LinkSlot href={l.video} label={`Video for ${p.name}`} title="Video" text="video">
-                      <Play size={13} strokeWidth={1.75} aria-hidden />
-                    </LinkSlot>
-                  </td>
-                  <td className="c-rev">
-                    <RevisitCell p={p} s={s} now={now} />
-                  </td>
+                  </th>
                 </tr>
-              );
-            })}
-          </tbody>
-        ),
+              )}
+              {g.problems.slice(0, visible[gi]).map((p) => {
+                const done = !!s.solved[p.key];
+                const isPicked = picked.has(p.key);
+                const l = linksOf(p);
+                return (
+                  <tr
+                    key={rowId(p)}
+                    id={showStep ? `p-${p.sheetId}-${p.n}` : `p-${p.n}`}
+                    data-done={done || undefined}
+                    data-hl={highlight === p.n || undefined}
+                    data-picked={isPicked || undefined}
+                    onMouseDown={(e) => {
+                      // keep shift+click from selecting the text between two rows
+                      if (e.shiftKey) e.preventDefault();
+                    }}
+                    onClick={(e) => {
+                      // a modified click anywhere on the row picks it, except on its links and buttons
+                      if (!(e.shiftKey || e.metaKey || e.ctrlKey)) return;
+                      if ((e.target as HTMLElement).closest("a, button")) return;
+                      onBox(p, e);
+                    }}
+                  >
+                    <td className="c-status">
+                      <button
+                        type="button"
+                        className="tick"
+                        aria-pressed={done}
+                        aria-label={`${done ? `Mark #${p.n} ${p.name} as not solved` : `Mark #${p.n} ${p.name} as solved`}${isPicked ? " (selected)" : ""}`}
+                        title={isPicked ? "Selected. Shift or ctrl+click to change the selection" : undefined}
+                        onClick={(e) => onBox(p, e)}
+                      >
+                        {done && <Check size={12} strokeWidth={2.5} aria-hidden />}
+                      </button>
+                    </td>
+                    <td className="c-num">#{p.n}</td>
+                    <td className="c-name">
+                      <span className="pnum" aria-hidden>
+                        #{p.n}{" "}
+                      </span>
+                      {p.practice ? (
+                        <a href={p.practice} target="_blank" rel="noreferrer" className="pname">
+                          {p.name}
+                        </a>
+                      ) : articleHref(l) ? (
+                        <a href={articleHref(l)!} target="_blank" rel="noreferrer" className="pname">
+                          {p.name}
+                        </a>
+                      ) : (
+                        <span className="pname">{p.name}</span>
+                      )}
+                      <AlsoIn p={p} />
+                      {showStep && (
+                        <span className="psub">
+                          {getSheet(p.sheetId).short} · step {String(p.step).padStart(2, "0")} · {p.section.toLowerCase()}
+                        </span>
+                      )}
+                    </td>
+                    <td className={`c-diff ${levelLabel(p) ? `d-${levelTone(p)}` : "faint"}`}>
+                      {levelLabel(p) || (
+                        <>
+                          <span aria-hidden>—</span>
+                          <span className="sr-only">no level</span>
+                        </>
+                      )}
+                    </td>
+                    <td className="c-links">
+                      <LinkSlot
+                        href={p.practice}
+                        wide
+                        label={`Practice ${p.name} on ${p.platform ?? "the platform"}`}
+                        title={`Practice on ${p.platform ?? "the platform"}`}
+                      >
+                        <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
+                        <span aria-hidden>{p.platform ?? "practice"}</span>
+                      </LinkSlot>
+                      <LinkSlot
+                        href={articleHref(l)}
+                        label={`${l.articleRelated ? "Related page" : l.articleKind === "practice" ? "Editorial page" : "Article"} for ${p.name}${l.article ? "" : " (Internet Archive copy)"}`}
+                        title={
+                          l.articleRelated
+                            ? "Related page (the original article is gone)"
+                            : l.article
+                              ? l.articleKind === "practice"
+                                ? "Editorial / problem page on takeUforward"
+                                : "Article"
+                              : "Article, Internet Archive copy (gone from the original site)"
+                        }
+                        text={l.articleKind === "practice" && !l.articleRelated ? "editorial" : "article"}
+                      >
+                        <BookOpen size={13} strokeWidth={1.75} aria-hidden />
+                      </LinkSlot>
+                      <LinkSlot
+                        href={articleBackup(l)}
+                        label={`Internet Archive copy of the ${l.articleRelated ? "related page" : "article"} for ${p.name}`}
+                        title="Internet Archive copy of the article"
+                        text="archive"
+                      >
+                        <Archive size={13} strokeWidth={1.75} aria-hidden />
+                      </LinkSlot>
+                      <LinkSlot href={l.video} label={`Video for ${p.name}`} title="Video" text="video">
+                        <Play size={13} strokeWidth={1.75} aria-hidden />
+                      </LinkSlot>
+                    </td>
+                    <td className="c-rev">
+                      <RevisitCell p={p} s={s} now={now} />
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          ),
+        )}
+      </table>
+      {live.length > 0 && (
+        <div className="select-bar" role="region" aria-label="Selected problems">
+          <span className="select-count">
+            <Padded n={live.length} width={2} /> selected
+          </span>
+          <button type="button" className="toast-act" disabled={!toSolve} onClick={() => act(markManySolved)}>
+            <Check size={13} strokeWidth={2} aria-hidden /> mark {toSolve} solved
+          </button>
+          <button type="button" className="toast-act select-untick" disabled={!toUnsolve} onClick={() => act(markManyUnsolved)}>
+            untick {toUnsolve}
+          </button>
+          <button type="button" className="icon-btn" aria-label="Clear selection" title="Clear selection (esc)" onClick={clearPicked}>
+            <X size={13} strokeWidth={1.75} aria-hidden />
+          </button>
+        </div>
       )}
-    </table>
+    </>
   );
 }
 

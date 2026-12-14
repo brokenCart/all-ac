@@ -312,7 +312,7 @@ export function toggleSolved(key: string) {
   }
 }
 
-/** Tick several problems at once (a range on the table); returns how many were newly solved. */
+/** Tick several problems at once (a selection on the table); returns how many were newly solved. */
 export function markManySolved(keys: Iterable<string>): number {
   load();
   const s = state;
@@ -328,7 +328,27 @@ export function markManySolved(keys: Iterable<string>): number {
     log = [{ t, kind: "solved" as const, key }, ...log];
     n += 1;
   }
-  if (n) setUndoable(`ticked ${n} problems`, { ...s, solved, removed, log: log.slice(0, 2000) });
+  if (n) setUndoable(`ticked ${n} ${n === 1 ? "problem" : "problems"}`, { ...s, solved, removed, log: log.slice(0, 2000) });
+  return n;
+}
+
+/** Untick several problems at once (a selection on the table); returns how many were solved before. */
+export function markManyUnsolved(keys: Iterable<string>): number {
+  load();
+  const s = state;
+  const t = Date.now();
+  const solved = { ...s.solved };
+  const removed = { ...s.removed };
+  let log = s.log;
+  let n = 0;
+  for (const key of new Set(keys)) {
+    if (!solved[key]) continue;
+    delete solved[key];
+    removed[key] = t;
+    log = [{ t, kind: "unsolved" as const, key }, ...log];
+    n += 1;
+  }
+  if (n) setUndoable(`unticked ${n} ${n === 1 ? "problem" : "problems"}`, { ...s, solved, removed, log: log.slice(0, 2000) });
   return n;
 }
 
