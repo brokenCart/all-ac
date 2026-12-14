@@ -226,6 +226,7 @@ export function ProblemTable({
   const anchor = useRef<string | null>(null);
   const base = useRef<ReadonlySet<string>>(new Set());
   const tableId = useId();
+  const barRef = useRef<HTMLDivElement>(null);
   const linksOf = useLinks([...new Set(groups.flatMap((g) => g.problems.map((p) => p.sheetId)))]);
 
   // How many rows are built so far; it only grows, so ticking or filtering never shrinks the page.
@@ -256,8 +257,20 @@ export function ProblemTable({
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && !editable(e.target)) clearPicked();
     };
+    // As in a file manager, a plain click anywhere else drops the selection (a plain click on a box
+    // also ticks it). Shift and ctrl/⌘ clicks change the selection instead, the bar acts on it, and a
+    // right click leaves it be.
+    const onDown = (e: PointerEvent) => {
+      if (e.button !== 0 || e.shiftKey || e.ctrlKey || e.metaKey) return;
+      if (barRef.current?.contains(e.target as Node)) return;
+      clearPicked();
+    };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    window.addEventListener("pointerdown", onDown);
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      window.removeEventListener("pointerdown", onDown);
+    };
   }, [picked]);
 
   // Only problems still on the table count: a filter that hides a picked row drops it from the action.
@@ -473,7 +486,7 @@ export function ProblemTable({
         )}
       </table>
       {live.length > 0 && (
-        <div className="select-bar" role="region" aria-label="Selected problems">
+        <div ref={barRef} className="select-bar" role="region" aria-label="Selected problems">
           <span className="select-count">
             <Padded n={live.length} width={2} /> selected
           </span>
