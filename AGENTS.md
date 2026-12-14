@@ -1,0 +1,58 @@
+# AGENTS.md
+
+**all-AC** is a Next.js (App Router) DSA problem tracker built around one rule: problems are the unit, sheets are views — tick a problem once and it counts in every sheet that lists it.
+
+Before making product or UI changes, read:
+- `PRODUCT.md` — product scope, users, positioning, and principles
+- `DESIGN.md` — visual tokens and hard UI rules (see `.impeccable/design-full.md` for component detail)
+- `README.md` — local setup, Supabase configuration, and sheet rebuild commands
+
+## Commands & Verification
+
+There is no test suite or linter configured. Verify changes with:
+
+```sh
+npx tsc --noEmit
+node scripts/split-sheets.mjs --check
+npm run build
+```
+
+- `npm run dev` and `npm run build` both run `node scripts/split-sheets.mjs` before Next.js.
+- Data rebuild scripts in `scripts/` use Python in isolated mode (`python3 -I ...`; see `README.md`).
+
+## Architecture & Invariants
+
+### Sheet Data Pipeline
+- Source sheets live in `data/sheets/*.json` and are **not** imported directly by the app.
+- `node scripts/split-sheets.mjs` splits each sheet into:
+  - `data/sheets/core/<id>.json` — names, levels, tags, and practice links (bundled on every page)
+  - `data/sheets/links/<id>.json` — article, archive, and video links (lazy-loaded per sheet by `lib/links.ts`)
+- Whenever you add or edit a sheet JSON, run `node scripts/split-sheets.mjs` and **commit the updated `core/` and `links/` files** along with the source JSON.
+- Keep `CORE_FIELDS` and `LINK_FIELDS` in `scripts/split-sheets.mjs` aligned with `RawSheet` and `Links` in `lib/sheet.ts`.
+- To add a sheet: place `data/sheets/<file>.json`, run `node scripts/split-sheets.mjs`, import its `core/` file in `lib/sheet.ts`, and register it in `SHEETS` with a dynamic `import()` for its `links/` file.
+
+### Persisted Keys (Do Not Break User Data)
+- Never rename `STORAGE_KEY` (`"dsa-tracker:v1"` in `lib/storageKey.ts`) or existing sheet `id`s in `lib/sheet.ts` (`a2z`, `nc150`, `cses`, `cp31`, `atcoder-dp`, `cf-edu-itmo`, `a2oj`, `cf-edu-community`, `a2oj-extra`).
+- Progress is keyed by canonical problem key (`<platform>:<slug>` from `lib/platforms.ts`, with intra-sheet duplicate-link disambiguation in `assignKeys` in `lib/sheet.ts`, falling back to `<sheetId>:<n>`). Do not change key derivation without preserving migration support (`LEGACY_KEYS` in `lib/store.ts`).
+
+### Client State, Undo & Sync
+- Progress lives in `lib/store.ts` (`useSyncExternalStore` backed by `localStorage`). Do not add Redux, Zustand, or React Context state layers.
+- Cross-device sync (`lib/sync.ts`) merges problem by problem via `mergeStates` (last-write-wins using `changedAt`, `removed`, `cut`, and `clearedAt`). Any new state mutation must stamp `changedAt` / removal markers through the existing helpers (`withEntry`, `withoutEntry`, `restamp`) and keep `fingerprint()` accurate.
+- Destructive changes use `setUndoable` (`UNDO_MS = 8000`); sync intentionally holds pushes until the undo window lapses so undone removals are never uploaded.
+- **Keep `@supabase/supabase-js` dynamically imported** inside `lib/sync.ts`. Never add a static top-level import — visitors without accounts must not download it.
+- Accounts are optional: when `NEXT_PUBLIC_SUPABASE_URL` or `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` / `NEXT_PUBLIC_SUPABASE_ANON_KEY` are unset (`accountsEnabled === false`), the app must run cleanly browser-only with no sign-in UI.
+- Database tables, RLS policies, and RPCs (such as `delete_my_account`) live in `supabase/schema.sql`.
+
+### Routing & Hydration Gate
+- `app/layout.tsx` sets `data-booting` inline and `FirstRunGate` (`components/FirstSheet.tsx`) hides progress-dependent views until client hydration reads `localStorage` (showing `Welcome` on first run unless a `?sheet=<id>` param is present).
+- If you add a new route under `app/`, check whether it belongs in `SHEETLESS_PATHS` (accessible before picking a sheet) or `STATIC_PATHS` (statically rendered for crawlers without reading progress, like `/privacy` and `/terms`).
+
+## UI & Styling Conventions
+
+- Styling is plain CSS in `app/globals.css` using `:root` custom properties (`--bg`, `--ink`, `--amber`, `--hard`, etc.). Do **not** add Tailwind, CSS modules, or a UI component library.
+- Enforce `DESIGN.md` strictly:
+  - Dark terminal aesthetic ("The Lit Field"): `0px` border radius everywhere, 1px hairlines, flat page surfaces (only floating popovers lift).
+  - Typography: `Departure Mono` (`--font-pixel`) for counts, headings, and labels; `Geist Mono` (`--font-mono`, 13px) for problem rows and body copy. Use tabular figures (`tnum`) and zero-padded side-by-side counts (`components/Padded.tsx`).
+  - Copy: lowercase and terse; uppercase is reserved for the 11px tracked label style.
+  - Color roles: Verdict Amber (`--amber`, `#f2a516`) only for solved, selected, or active action; Hard Rust (`--hard`, `#ea7043`) only for hard difficulty; readable text at `--faint` (`#837c6f`) or brighter (`--off` is for disabled controls only).
+  - Icons & visuals: Lucide icons at 12–14px with `strokeWidth={1.75}` (no emoji or unicode glyphs as icons). Show progress as lit dot fields, never progress bars, percentage rings, or rounded card grids. No decorative animations.
