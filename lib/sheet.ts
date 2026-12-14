@@ -15,13 +15,13 @@
  */
 import striverA2Z from "@/data/sheets/core/striver-a2z.json";
 import neetcode150 from "@/data/sheets/core/neetcode-150.json";
-import cp31 from "@/data/sheets/core/cp-31.json";
-import a2ojLadders from "@/data/sheets/core/a2oj-ladders.json";
-import a2ojExtra from "@/data/sheets/core/a2oj-extra.json";
 import cses from "@/data/sheets/core/cses.json";
+import cp31 from "@/data/sheets/core/cp-31.json";
 import atcoderDp from "@/data/sheets/core/atcoder-dp.json";
 import cfEduItmo from "@/data/sheets/core/cf-edu-itmo.json";
+import a2ojLadders from "@/data/sheets/core/a2oj-ladders.json";
 import cfEduCommunity from "@/data/sheets/core/cf-edu-community.json";
+import a2ojExtra from "@/data/sheets/core/a2oj-extra.json";
 import { parseProblemLink } from "./platforms";
 
 export { leetcodeSlug } from "./platforms";
@@ -285,6 +285,7 @@ const A2OJ_RANGES: Record<number, string> = {
   11: "2200+",
 };
 
+/** Ordered from most popular & broadly useful to most niche. */
 export const SHEETS: Sheet[] = [
   buildSheet({
     id: "a2z", // short id keeps pre-existing progress keys (`a2z:<n>`) valid
@@ -321,29 +322,6 @@ export const SHEETS: Sheet[] = [
     loadLinks: () => import("@/data/sheets/links/neetcode-150.json"),
   }),
   buildSheet({
-    id: "cp31",
-    name: "CP-31",
-    about: "tle eliminators' codeforces ladder, 31 problems per rating",
-    raw: cp31 as RawSheet,
-    loadLinks: () => import("@/data/sheets/links/cp-31.json"),
-  }),
-  buildSheet({
-    id: "a2oj",
-    name: "A2OJ Ladders",
-    about: "a2oj's codeforces ladders, 100 problems for each rating range",
-    raw: a2ojLadders as RawSheet,
-    loadLinks: () => import("@/data/sheets/links/a2oj-ladders.json"),
-    stepNames: A2OJ_RANGES,
-  }),
-  buildSheet({
-    id: "a2oj-extra",
-    name: "A2OJ Extra",
-    about: "a2oj's extra ladders: 200 more codeforces problems for each rating range",
-    raw: a2ojExtra as RawSheet,
-    loadLinks: () => import("@/data/sheets/links/a2oj-extra.json"),
-    stepNames: A2OJ_RANGES,
-  }),
-  buildSheet({
     id: "cses",
     name: "CSES",
     about: "the classic competitive programming problem set, by technique",
@@ -371,6 +349,13 @@ export const SHEETS: Sheet[] = [
     },
   }),
   buildSheet({
+    id: "cp31",
+    name: "CP-31",
+    about: "tle eliminators' codeforces ladder, 31 problems per rating",
+    raw: cp31 as RawSheet,
+    loadLinks: () => import("@/data/sheets/links/cp-31.json"),
+  }),
+  buildSheet({
     id: "atcoder-dp",
     name: "AtCoder DP",
     about: "atcoder's educational dp contest, tasks a to z",
@@ -396,12 +381,28 @@ export const SHEETS: Sheet[] = [
     },
   }),
   buildSheet({
+    id: "a2oj",
+    name: "A2OJ Ladders",
+    about: "a2oj's codeforces ladders, 100 problems for each rating range",
+    raw: a2ojLadders as RawSheet,
+    loadLinks: () => import("@/data/sheets/links/a2oj-ladders.json"),
+    stepNames: A2OJ_RANGES,
+  }),
+  buildSheet({
     id: "cf-edu-community",
     name: "CF EDU · Community",
     about: "codeforces edu's community course: lessons by community authors",
     raw: cfEduCommunity as RawSheet,
     loadLinks: () => import("@/data/sheets/links/cf-edu-community.json"),
     stepNames: { 1: "prefix sums & difference arrays", 2: "sparse tables", 3: "dynamic programming" },
+  }),
+  buildSheet({
+    id: "a2oj-extra",
+    name: "A2OJ Extra",
+    about: "a2oj's extra ladders: 200 more codeforces problems for each rating range",
+    raw: a2ojExtra as RawSheet,
+    loadLinks: () => import("@/data/sheets/links/a2oj-extra.json"),
+    stepNames: A2OJ_RANGES,
   }),
 ];
 

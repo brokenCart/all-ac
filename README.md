@@ -3,8 +3,8 @@
 Track the DSA problems you've solved across sheets and platforms. Tick a problem once and it counts in
 every sheet that lists it.
 
-Sheets: Striver A2Z, NeetCode 150, CP-31, A2OJ Ladders (and their Extra ladders), CSES Problem Set, AtCoder Educational DP Contest,
-Codeforces EDU (ITMO Academy and Community courses).
+Sheets: Striver A2Z, NeetCode 150, CSES Problem Set, CP-31, AtCoder Educational DP Contest, Codeforces EDU
+(ITMO Academy and Community courses), A2OJ Ladders and A2OJ Extra.
 
 ## Run locally
 
@@ -55,13 +55,13 @@ rebuild them from their sources:
 |---|---|
 | Striver A2Z | `python3 -I scripts/parse-striver.py <sheet.xlsx> data/sheets/striver-a2z.json` |
 | NeetCode 150 | `python3 -I scripts/build-neetcode.py data/sheets/neetcode-150.json` |
-| CP-31 | `python3 -I scripts/build-cp31.py data/sheets/cp-31.source.txt data/sheets/cp-31.json` |
-| A2OJ Ladders | `python3 -I scripts/build-a2oj.py <ladder-pages-dir> main data/sheets/a2oj-ladders.json` |
-| A2OJ Extra | `python3 -I scripts/build-a2oj.py <ladder-pages-dir> extra data/sheets/a2oj-extra.json` |
 | CSES | `python3 -I scripts/build-cses.py data/sheets/cses.json` |
+| CP-31 | `python3 -I scripts/build-cp31.py data/sheets/cp-31.source.txt data/sheets/cp-31.json` |
 | AtCoder DP | `python3 -I scripts/build-atcoder-dp.py data/sheets/atcoder-dp.json` |
 | CF EDU · ITMO | `python3 -I scripts/build-cf-edu.py <cookie-file> 2 data/sheets/cf-edu-itmo.json` |
+| A2OJ Ladders | `python3 -I scripts/build-a2oj.py <ladder-pages-dir> main data/sheets/a2oj-ladders.json` |
 | CF EDU · Community | `python3 -I scripts/build-cf-edu.py <cookie-file> 3 data/sheets/cf-edu-community.json` |
+| A2OJ Extra | `python3 -I scripts/build-a2oj.py <ladder-pages-dir> extra data/sheets/a2oj-extra.json` |
 
 Codeforces shows EDU lessons only to signed-in members of the course, so `build-cf-edu.py` takes a
 file holding the Cookie header of a signed-in codeforces.com session. Problem links need the same
