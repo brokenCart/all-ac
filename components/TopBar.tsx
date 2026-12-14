@@ -8,6 +8,7 @@ import { Account } from "./Account";
 import { Finder } from "./Finder";
 import { SHEETLESS_PATHS, useFirstRun } from "./FirstSheet";
 import { SheetPicker } from "./SheetPicker";
+import { Shortcuts } from "./Shortcuts";
 import { LogoMark } from "./Logo";
 import { askForSheetList } from "./Welcome";
 
@@ -73,6 +74,7 @@ export function TopBar() {
       </nav>
       <SheetPicker />
       <Finder disabled={firstRun} />
+      <Shortcuts />
       <Account />
     </header>
   );
