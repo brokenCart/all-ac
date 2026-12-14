@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from "react";
 import { Undo2, X } from "lucide-react";
-import { dismissUndo, undoLast, useStorageOk, useUndo } from "@/lib/store";
+import { dismissUndo, undoLast, useStorageOk, useUndo, type Undo } from "@/lib/store";
 import { accountsEnabled, retrySync, useAccount } from "@/lib/sync";
 
 /**
@@ -13,22 +13,6 @@ import { accountsEnabled, retrySync, useAccount } from "@/lib/sync";
 export function Notices() {
   const storageOk = useStorageOk();
   const undo = useUndo();
-  const [paused, setPaused] = useState(false);
-
-  // Reset hover/focus pause whenever a new undo offer appears.
-  const [lastUndoId, setLastUndoId] = useState<number | null>(null);
-  if ((undo?.id ?? null) !== lastUndoId) {
-    setLastUndoId(undo?.id ?? null);
-    if (paused) setPaused(false);
-  }
-
-  // The undo offer goes after a few seconds (pausing while hovered or focused), or on any new change.
-  useEffect(() => {
-    if (!undo || paused) return;
-    const remaining = Math.max(2000, undo.until - Date.now());
-    const t = setTimeout(dismissUndo, remaining);
-    return () => clearTimeout(t);
-  }, [undo, paused]);
 
   // Ctrl/⌘+Z triggers the active undo offer (outside text inputs); Escape dismisses it.
   useEffect(() => {
@@ -57,28 +41,30 @@ export function Notices() {
       )}
       {accountsEnabled && <SyncNotice />}
       <div className="toast-slot" aria-live="polite">
-        {undo && (
-          <div
-            className="toast"
-            key={undo.id}
-            onMouseEnter={() => setPaused(true)}
-            onMouseLeave={() => setPaused(false)}
-            onFocus={() => setPaused(true)}
-            onBlur={(e) => {
-              if (!e.currentTarget.contains(e.relatedTarget as Node | null)) setPaused(false);
-            }}
-          >
-            <span className="toast-text">{undo.label}</span>
-            <button type="button" className="toast-act" onClick={undoLast}>
-              <Undo2 size={13} strokeWidth={1.75} aria-hidden /> undo
-            </button>
-            <button type="button" className="icon-btn" aria-label="Dismiss" onClick={dismissUndo}>
-              <X size={13} strokeWidth={1.75} aria-hidden />
-            </button>
-          </div>
-        )}
+        {undo && <UndoToast key={undo.id} undo={undo} />}
       </div>
     </>
+  );
+}
+
+/**
+ * The undo offer, with a line along its foot that runs down over the time left. The line's animation is
+ * the clock: the toast goes when it ends, and it holds while the toast is hovered or focused (CSS).
+ */
+function UndoToast({ undo }: { undo: Undo }) {
+  // fixed at the offer's start, so a re-render never restarts or jumps the line
+  const [life] = useState(() => Math.max(1000, undo.until - Date.now()));
+  return (
+    <div className="toast" style={{ "--life": `${life}ms` } as React.CSSProperties}>
+      <span className="toast-text">{undo.label}</span>
+      <button type="button" className="toast-act" onClick={undoLast}>
+        <Undo2 size={13} strokeWidth={1.75} aria-hidden /> undo
+      </button>
+      <button type="button" className="icon-btn" aria-label="Dismiss" onClick={dismissUndo}>
+        <X size={13} strokeWidth={1.75} aria-hidden />
+      </button>
+      <span className="toast-timer" aria-hidden onAnimationEnd={dismissUndo} />
+    </div>
   );
 }
 

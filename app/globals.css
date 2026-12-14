@@ -2334,6 +2334,36 @@ html[data-booting] .site-foot {
     transform: translateY(8px);
   }
 }
+/* time left to undo: a hairline along the foot that runs down, held while the toast is in use */
+.toast {
+  position: relative;
+}
+.toast-timer {
+  position: absolute;
+  left: -1px;
+  right: -1px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--dim);
+  transform-origin: left;
+  animation: toast-life var(--life, 8000ms) linear forwards;
+}
+.toast:hover .toast-timer,
+.toast:focus-within .toast-timer {
+  animation-play-state: paused;
+}
+@keyframes toast-life {
+  to {
+    transform: scaleX(0);
+  }
+}
+/* the countdown is the clock, not decoration: under reduced motion it steps down once a second */
+@media (prefers-reduced-motion: reduce) {
+  .toast-timer {
+    animation-duration: var(--life, 8000ms) !important;
+    animation-timing-function: steps(8) !important;
+  }
+}
 .toast-text {
   min-width: 0;
   overflow: hidden;
