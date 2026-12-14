@@ -217,9 +217,11 @@ export function ProblemTable({
 }) {
   const now = Date.now();
   const count = groups.reduce((n, g) => n + g.problems.length, 0);
-  // Ctrl/⌘+click picks a problem, shift+click picks the run from the last box clicked (as in a file
-  // manager); nothing changes until an action on the selection bar. `base` is the selection before
-  // the current shift-run, so a second shift+click moves the run's end instead of only growing it.
+  // Selecting works as in a file manager: ctrl/⌘+click adds or drops one problem and sets the anchor,
+  // shift+click selects the run from the anchor (replacing the selection), ctrl/⌘+shift+click adds that
+  // run to it. A plain click only ticks a box: it neither selects nor moves the anchor. Nothing changes
+  // until an action on the selection bar. `base` is the selection before the current shift-run, so a
+  // second shift+click moves the run's end instead of only growing it.
   const [picked, setPicked] = useState<ReadonlySet<string>>(() => new Set());
   const anchor = useRef<string | null>(null);
   const base = useRef<ReadonlySet<string>>(new Set());
@@ -284,25 +286,31 @@ export function ProblemTable({
 
   function clearPicked() {
     setPicked(new Set());
+    anchor.current = null;
     base.current = new Set();
   }
 
-  /** A plain click ticks the box; with shift or ctrl/⌘ it picks rows for the selection bar instead. */
+  /** A plain click ticks the box; with shift or ctrl/⌘ it selects rows for the selection bar instead. */
   function onBox(p: Problem, e: React.MouseEvent) {
-    const id = rowId(p);
     if (!e.shiftKey && !e.metaKey && !e.ctrlKey) {
-      anchor.current = id;
-      base.current = picked;
       toggleSolved(p.key);
       return;
     }
+    window.getSelection()?.removeAllRanges(); // drop any text or cell highlight the browser started
+    const id = rowId(p);
+    const add = e.metaKey || e.ctrlKey;
     const from = anchor.current ? rows.findIndex((q) => rowId(q) === anchor.current) : -1;
     let next: Set<string>;
     if (e.shiftKey && from >= 0) {
       const to = rows.findIndex((q) => rowId(q) === id);
       const [a, b] = from < to ? [from, to] : [to, from];
-      next = new Set(base.current);
+      next = new Set(add ? base.current : []);
       for (const q of rows.slice(a, b + 1)) next.add(q.key);
+    } else if (e.shiftKey) {
+      // no anchor yet: shift+click selects just this one and starts the run here
+      next = new Set([p.key]);
+      anchor.current = id;
+      base.current = new Set();
     } else {
       next = new Set(picked);
       if (next.has(p.key)) next.delete(p.key);
@@ -310,6 +318,7 @@ export function ProblemTable({
       anchor.current = id;
       base.current = next;
     }
+    if (!next.size) anchor.current = null;
     setPicked(next);
     if (next.size) window.dispatchEvent(new CustomEvent(PICK_EVENT, { detail: tableId }));
   }
@@ -359,8 +368,11 @@ export function ProblemTable({
                     data-hl={highlight === p.n || undefined}
                     data-picked={isPicked || undefined}
                     onMouseDown={(e) => {
-                      // keep shift+click from selecting the text between two rows
-                      if (e.shiftKey) e.preventDefault();
+                      // stop the browser's own selection: shift+click selects text between rows, and
+                      // ctrl+click selects table cells in Firefox. Ctrl/⌘ on a link still opens a tab.
+                      if (!(e.shiftKey || e.metaKey || e.ctrlKey)) return;
+                      if (!e.shiftKey && (e.target as HTMLElement).closest("a")) return;
+                      e.preventDefault();
                     }}
                     onClick={(e) => {
                       // a modified click anywhere on the row picks it, except on its links and buttons

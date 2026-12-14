@@ -45,8 +45,9 @@ function groups(mod: string): { title: string; rows: Row[] }[] {
     {
       title: "problem tables",
       rows: [
-        { keys: [[mod, "click"]], what: "select a problem" },
+        { keys: [[mod, "click"]], what: "add or drop a problem" },
         { keys: [["shift", "click"]], what: "select a range" },
+        { keys: [[mod, "shift", "click"]], what: "add a range" },
         { keys: [["esc"]], what: "clear the selection" },
       ],
     },
