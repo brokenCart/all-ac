@@ -379,3 +379,28 @@ export async function signOut() {
   localStorage.removeItem(OLD_BASE_KEY);
   clearState();
 }
+
+/**
+ * Delete the account and the progress saved in it (supabase/schema.sql: delete_my_account), then
+ * sign out here. This browser keeps its copy of the progress, so all-AC carries on without an account.
+ */
+export async function deleteAccount() {
+  if (pushTimer) clearTimeout(pushTimer);
+  stopWatching?.(); // no more saves to an account that is going away
+  stopWatching = null;
+  const client = await sb();
+  const { error } = await client.rpc("delete_my_account");
+  if (error) {
+    if (userId) watch(); // still signed in: keep syncing
+    const missing = error.code === "PGRST202" || /could not find the function/i.test(error.message);
+    throw new Error(
+      missing
+        ? "Couldn't delete your account: deletion isn't set up on the server yet. Ask the site owner to run the latest supabase/schema.sql."
+        : `Couldn't delete your account: ${error.message}. Nothing was deleted. Try again.`,
+    );
+  }
+  // The account is gone, so its sessions are already void; just forget this one locally.
+  await client.auth.signOut({ scope: "local" });
+  localStorage.removeItem(LINK_KEY);
+  localStorage.removeItem(OLD_BASE_KEY);
+}

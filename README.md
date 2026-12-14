@@ -24,7 +24,9 @@ The two copies are merged problem by problem: for each problem the later change 
 your phone and an untick on your laptop both land, whichever device syncs first.
 
 1. Create a project at [supabase.com](https://supabase.com).
-2. **SQL Editor → New query**: paste [`supabase/schema.sql`](supabase/schema.sql) and run it.
+2. **SQL Editor → New query**: paste [`supabase/schema.sql`](supabase/schema.sql) and run it. It
+   includes `delete_my_account`, which backs "delete account" in the account menu. On a project set
+   up before that existed, run just its block (at the end of the file).
 3. **Project Settings → API**: copy the project URL and the publishable (or anon) key into
    `.env.local` (see [`.env.example`](.env.example)).
 4. **Authentication → URL Configuration**: set Site URL to your deployed URL and add
@@ -69,3 +71,7 @@ The app doesn't import these files directly. `node scripts/split-sheets.mjs` (ru
 and `npm run build`) splits each into `data/sheets/core/`, bundled with every page, and
 `data/sheets/links/` (article, archive and video links), which loads one sheet at a time when a
 problem table needs it. Commit the split files along with the sheet.
+
+## License
+
+[MIT](LICENSE). The license covers the code; problem sheets and the problems they link to belong to their authors and platforms.

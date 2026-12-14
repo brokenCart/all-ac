@@ -49,6 +49,8 @@ export function Footer() {
       </p>
       <span className="foot-links">
         <Link href="/welcome">tutorial</Link>
+        <Link href="/privacy">privacy</Link>
+        <Link href="/terms">terms</Link>
         <a className="foot-repo" href={REPO_URL} target="_blank" rel="noreferrer">
           <GithubMark size={14} />
           <span className="foot-repo-text">all-AC on GitHub</span>

@@ -15,7 +15,13 @@ import { Welcome } from "./Welcome";
  * Pages that work without a sheet. The log page holds import (restore a backup) and has no sheet of
  * its own, so a newcomer can reach it before picking; /welcome is the tutorial itself.
  */
-export const SHEETLESS_PATHS = ["/log", "/welcome"];
+export const SHEETLESS_PATHS = ["/log", "/welcome", "/privacy", "/terms"];
+
+/**
+ * Pages that don't read progress at all, so they are rendered into the static HTML instead of waiting
+ * for the browser: the privacy policy and terms must be readable by anyone, crawlers included.
+ */
+const STATIC_PATHS = ["/privacy", "/terms"];
 
 function validUrlSheet(): string | null {
   if (typeof window === "undefined") return null;
@@ -47,6 +53,7 @@ export function FirstRunGate({ children }: { children: React.ReactNode }) {
   // The page itself depends on saved progress (the sheet, what's ticked), so it is built once, here on
   // the client, after progress is read. The static HTML is just the frame and the loader, which keeps
   // React from building a page and then throwing it away (a newcomer gets the tutorial instead).
+  if (STATIC_PATHS.includes(path)) return children;
   if (!hydrated) return null;
   return ask ? (
     <Welcome

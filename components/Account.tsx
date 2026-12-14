@@ -6,6 +6,7 @@ import { GithubMark, GoogleMark } from "./BrandIcons";
 import {
   PROVIDERS,
   accountsEnabled,
+  deleteAccount,
   dismissSignInError,
   emailSignInLink,
   retrySync,
@@ -33,6 +34,7 @@ export function Account() {
   const [email, setEmail] = useState("");
   const [busy, setBusy] = useState(false);
   const [note, setNote] = useState<{ tone: "ok" | "err"; text: string } | null>(null);
+  const [confirmDelete, setConfirmDelete] = useState(false);
   const wrapRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
 
@@ -101,6 +103,7 @@ export function Account() {
         aria-expanded={open}
         onClick={() => {
           setNote(null);
+          setConfirmDelete(false);
           if (open) dismissSignInError();
           else if (!user) warmAccounts(); // fetch the sign-in code while they pick a method
           setOpen((o) => !o);
@@ -138,9 +141,50 @@ export function Account() {
                 </button>
               )}
               <button type="button" className="chip" disabled={busy} onClick={() => run(signOut)}>
-                {busy ? "signing out…" : "sign out"}
+                {busy && !confirmDelete ? "signing out…" : "sign out"}
               </button>
               <p className="account-fine">Signing out clears progress from this browser. It stays in your account.</p>
+              {confirmDelete ? (
+                <div className="reset account-delete" role="alertdialog" aria-labelledby="delete-q" aria-describedby="delete-d">
+                  <p id="delete-q" className="reset-q">
+                    Delete your account and the progress saved in it?
+                  </p>
+                  <p id="delete-d" className="reset-d">
+                    This can&apos;t be undone. Other signed-in devices stop syncing. This browser keeps its copy, so
+                    you can carry on without an account or erase it from the log page.
+                  </p>
+                  <div className="reset-actions">
+                    <button type="button" className="btn" autoFocus disabled={busy} onClick={() => setConfirmDelete(false)}>
+                      cancel
+                    </button>
+                    <button
+                      type="button"
+                      className="btn btn-danger"
+                      disabled={busy}
+                      onClick={() =>
+                        run(async () => {
+                          await deleteAccount();
+                          setConfirmDelete(false);
+                        }, "Account deleted. Your progress is still in this browser.")
+                      }
+                    >
+                      {busy ? "deleting…" : "yes, delete account"}
+                    </button>
+                  </div>
+                </div>
+              ) : (
+                <button
+                  type="button"
+                  className="reset-sheet account-delete-open"
+                  disabled={busy}
+                  onClick={() => {
+                    setNote(null);
+                    setConfirmDelete(true);
+                  }}
+                >
+                  delete account
+                </button>
+              )}
             </div>
           ) : (
             <div className="account-body">

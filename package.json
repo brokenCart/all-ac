@@ -2,6 +2,7 @@
   "name": "all-ac",
   "version": "0.1.0",
   "private": true,
+  "license": "MIT",
   "scripts": {
     "dev": "node scripts/split-sheets.mjs && next dev",
     "build": "node scripts/split-sheets.mjs && next build",

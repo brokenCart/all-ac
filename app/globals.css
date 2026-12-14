@@ -1033,6 +1033,36 @@ a.pname:hover {
 }
 
 /* ── pages ───────────────────────────────────────────── */
+/* privacy and terms: plain reading text at a comfortable measure */
+.legal {
+  max-width: calc(68ch + 2 * var(--gutter));
+  padding-bottom: 56px;
+}
+.legal > p,
+.legal > ul {
+  margin-bottom: 12px;
+}
+.legal h2 {
+  margin: 28px 0 8px;
+  font: 400 15px/1.3 var(--font-pixel);
+  color: var(--ink);
+}
+.legal ul li {
+  position: relative;
+  padding-left: 18px;
+  margin-bottom: 4px;
+}
+.legal ul li::before {
+  content: "–";
+  position: absolute;
+  left: 0;
+  color: var(--faint);
+}
+.legal a {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+}
+
 .page-head {
   margin-bottom: 18px;
 }
@@ -2198,6 +2228,15 @@ html[data-booting] .site-foot {
   .reset {
     max-width: none;
   }
+}
+/* delete account: a quiet link under sign out, opening the same confirm as a reset */
+.account-delete-open {
+  justify-self: start;
+  margin-top: 4px;
+}
+.account-delete {
+  padding: 12px 14px;
+  margin-top: 4px;
 }
 .account-alert {
   border-top: 0;
