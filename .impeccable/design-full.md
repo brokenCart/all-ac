@@ -16,9 +16,9 @@ colors:
   control-edge: "#6b6458"
   flash: "#fff4d6"
   verdict-amber: "#f2a516"
-  easy-green: "#7fb069"
+  easy-green: "#8f9e6a"
   medium-rust: "#ea7043"
-  hard-red: "#ef4f4f"
+  hard-red: "#d6505a"
   error-flare: "#ff7a59"
 typography:
   display:
@@ -187,9 +187,9 @@ A warm near-black ground with bone ink and one amber lamp; green, rust and red a
 - **Verdict Amber** (#f2a516): solved dots and ticks, the selected filter, the active view, due counts, the "mark revised" call to action, focus rings, text selection and the caret. Text on an amber fill is always Night Ground.
 
 ### Secondary
-- **Easy Green** (#7fb069, 7.8:1 on Night Ground): the "easy" difficulty label and count, and nothing else.
+- **Easy Green** (#8f9e6a, 6.9:1 on Night Ground): the "easy" difficulty label and count, and nothing else.
 - **Medium Rust** (#ea7043): the "medium" difficulty label and count, and nothing else.
-- **Hard Red** (#ef4f4f, 5.6:1 on Night Ground): the "hard" difficulty label and count, and nothing else.
+- **Hard Red** (#d6505a, 4.9:1 on Night Ground): the "hard" difficulty label and count, and nothing else.
 - **Error Flare** (#ff7a59): destructive buttons (reset, erase), error notes, the remove-on-hover state and the sync-error dot.
 
 ### Neutral
@@ -300,7 +300,7 @@ Uppercase Label headers over a Hairline Strong rule, with rows on Hairline rules
 ### Don't:
 - **Don't** build a grid of rounded cards with progress bars, percentage rings or sparklines; that is the category default this product rejects.
 - **Don't** add a second accent color, gradient text or decorative amber.
-- **Don't** use Easy Green (#7fb069), Medium Rust (#ea7043) or Hard Red (#ef4f4f) for anything except difficulty.
+- **Don't** use Easy Green (#8f9e6a), Medium Rust (#ea7043) or Hard Red (#d6505a) for anything except difficulty.
 - **Don't** round corners or put a colored bar down one side of a box.
 - **Don't** use emoji or unicode glyphs as icons; icons are Lucide at 12 to 14px with a 1.75 stroke.
 - **Don't** animate for decoration; motion happens only when the user changes something (a dot lighting up, a chevron turning, a loader filling).
