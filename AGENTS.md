@@ -56,3 +56,21 @@ npm run build
   - Copy: lowercase and terse; uppercase is reserved for the 11px tracked label style.
   - Color roles: Verdict Amber (`--amber`, `#f2a516`) only for solved, selected, or active action; Easy Green (`--easy`, `#8f9e6a`), Medium Rust (`--medium`, `#ea7043`) and Hard Red (`--hard`, `#d6505a`) only for difficulty; readable text at `--faint` (`#837c6f`) or brighter (`--off` is for disabled controls only).
   - Icons & visuals: Lucide icons at 12–14px with `strokeWidth={1.75}` (no emoji or unicode glyphs as icons). Show progress as lit dot fields, never progress bars, percentage rings, or rounded card grids. No decorative animations.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

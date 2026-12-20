@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Check, NotebookPen, RotateCcw } from "lucide-rea
 import { ENTRIES_BY_KEY, SHEETS, SHEETS_BY_KEY, UNIQUE_PROBLEMS, getSheet, levelLabel, pad, type Problem } from "@/lib/sheet";
 import { NOTE_MAX, REVISIT_DAYS } from "@/lib/store";
 import { accountsEnabled } from "@/lib/sync";
+import { NotePreview } from "./ProblemTable";
 import { SheetShape } from "./SheetShape";
 
 /**
@@ -394,17 +395,19 @@ function Notes({ head }: { head: Head }) {
           </span>
           <span className="wel-row-name">
             {p.name}
-            <button
-              type="button"
-              className="note-btn"
-              data-has={!!note || undefined}
-              aria-expanded={open}
-              aria-label={`${note ? "Edit" : "Add a"} note on ${p.name}`}
-              title={note ? "Edit note" : "Add a note"}
-              onClick={() => setOpen((o) => !o)}
-            >
-              <NotebookPen size={12} strokeWidth={1.75} aria-hidden />
-            </button>
+            {(!note || open) && (
+              <button
+                type="button"
+                className="note-btn"
+                aria-expanded={open}
+                aria-label={`${note ? "Close the" : "Add a"} note on ${p.name}`}
+                title={note ? "Close note" : "Add a note"}
+                onClick={() => setOpen((o) => !o)}
+              >
+                <NotebookPen size={12} strokeWidth={1.75} aria-hidden />
+              </button>
+            )}
+            {note && !open && <NotePreview text={note} name={p.name} onClick={() => setOpen(true)} />}
           </span>
           {!open && !note && <span className="wel-hint amber">add a note</span>}
         </div>
@@ -436,16 +439,7 @@ function Notes({ head }: { head: Head }) {
               </button>
             </div>
           </div>
-        ) : (
-          note && (
-            <div className="wel-note">
-              <button type="button" className="pnote" title="Edit note" onClick={() => setOpen(true)}>
-                <span className="sr-only">Note: </span>
-                {note}
-              </button>
-            </div>
-          )
-        )}
+        ) : null}
       </div>
       <p className="wel-aside" role="status">
         {note && !open

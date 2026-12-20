@@ -433,18 +433,19 @@ export function ProblemTable({
                         ) : (
                           <span className="pname">{p.name}</span>
                         )}
-                        <button
-                          type="button"
-                          className="note-btn"
-                          data-has={!!note || undefined}
-                          aria-expanded={noteOpen}
-                          aria-controls={noteOpen ? editorId : undefined}
-                          aria-label={`${note ? "Edit" : "Add a"} note on ${p.name}`}
-                          title={note ? "Edit note" : "Add a note"}
-                          onClick={toggleNote}
-                        >
-                          <NotebookPen size={12} strokeWidth={1.75} aria-hidden />
-                        </button>
+                        {(!note || noteOpen) && (
+                          <button
+                            type="button"
+                            className="note-btn"
+                            aria-expanded={noteOpen}
+                            aria-controls={noteOpen ? editorId : undefined}
+                            aria-label={`${note ? "Close the" : "Add a"} note on ${p.name}`}
+                            title={note ? "Close note" : "Add a note"}
+                            onClick={toggleNote}
+                          >
+                            <NotebookPen size={12} strokeWidth={1.75} aria-hidden />
+                          </button>
+                        )}
                         <AlsoIn p={p} />
                         {showStep && (
                           <span className="psub">
@@ -452,10 +453,7 @@ export function ProblemTable({
                           </span>
                         )}
                         {note && !noteOpen && (
-                          <button type="button" className="pnote" title="Edit note" onClick={toggleNote}>
-                            <span className="sr-only">Note: </span>
-                            {note}
-                          </button>
+                          <NotePreview text={note} name={p.name} onClick={toggleNote} />
                         )}
                       </td>
                       <td className={`c-diff ${levelLabel(p) ? `d-${levelTone(p)}` : "faint"}`}>
@@ -537,6 +535,16 @@ export function ProblemTable({
         </div>
       )}
     </>
+  );
+}
+
+/** A note in one line under the problem's name; the whole line opens it. */
+export function NotePreview({ text, name, onClick }: { text: string; name: string; onClick: () => void }) {
+  return (
+    <button type="button" className="pnote" title="Edit note" aria-label={`Edit note on ${name}: ${text}`} onClick={onClick}>
+      <NotebookPen size={12} strokeWidth={1.75} aria-hidden />
+      <span className="pnote-text">{text}</span>
+    </button>
   );
 }
 
