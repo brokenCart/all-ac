@@ -1,19 +1,19 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ArrowLeft, ArrowRight, Check, RotateCcw } from "lucide-react";
+import { ArrowLeft, ArrowRight, Check, NotebookPen, RotateCcw } from "lucide-react";
 import { ENTRIES_BY_KEY, SHEETS, SHEETS_BY_KEY, UNIQUE_PROBLEMS, getSheet, levelLabel, pad, type Problem } from "@/lib/sheet";
-import { REVISIT_DAYS } from "@/lib/store";
+import { NOTE_MAX, REVISIT_DAYS } from "@/lib/store";
 import { accountsEnabled } from "@/lib/sync";
 import { SheetShape } from "./SheetShape";
 
 /**
- * The first-run tutorial: what all-AC is, two hands-on sandboxes (tick once, revisit), a map of the
+ * The first-run tutorial: what all-AC is, three hands-on sandboxes (tick once, revisit, notes), a map of the
  * views, then the sheet list. The sandboxes keep their own state and never touch saved progress.
  * Shown on a first visit (FirstRunGate) and replayable at /welcome.
  */
 
-const STEPS = ["what it is", "tick once", "revisit", "getting around", "pick a sheet"] as const;
+const STEPS = ["what it is", "tick once", "revisit", "notes", "getting around", "pick a sheet"] as const;
 
 const PICK_SHEET_EVENT = "all-ac:pick-sheet";
 let sheetListWanted = false;
@@ -39,6 +39,7 @@ function entriesOf(preferred: string): Problem[] {
 
 const DEDUPE = entriesOf("leetcode:two-sum");
 const REVISIT = (ENTRIES_BY_KEY.get("leetcode:maximum-subarray") ?? [UNIQUE_PROBLEMS[0]])[0];
+const NOTED = (ENTRIES_BY_KEY.get("leetcode:longest-substring-without-repeating-characters") ?? [UNIQUE_PROBLEMS[1]])[0];
 const PLATFORMS = [...new Set(SHEETS.flatMap((s) => s.platforms))];
 
 /** Days on which each revisit comes due, counted from the solve: 3, 3+7, 3+7+21. */
@@ -161,8 +162,9 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
 
         {step === 1 && <TickOnce head={head} />}
         {step === 2 && <Revisit head={head} />}
+        {step === 3 && <Notes head={head} />}
 
-        {step === 3 && (
+        {step === 4 && (
           <>
             {head("four views and a search box")}
             <p className="wel-lede">
@@ -175,7 +177,7 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
               </div>
               <div>
                 <dt>problems</dt>
-                <dd>The whole sheet as a list. Filter by level, status, name, topic or number.</dd>
+                <dd>The whole sheet as a list. Filter by level, status, name, topic, note or number.</dd>
               </div>
               <div>
                 <dt>revise</dt>
@@ -366,6 +368,89 @@ function Revisit({ head }: { head: Head }) {
         {queued
           ? `Due on days ${DUE_DAYS.slice(0, -1).join(", ")} and ${DUE_DAYS.at(-1)}. Mark it revised each time; after the last, it leaves the queue.`
           : "Each dot is a day, starting today. Press revisit to see when it comes back."}
+      </p>
+    </>
+  );
+}
+
+/** Sandbox: write a note on a problem and see it sit under the name. */
+function Notes({ head }: { head: Head }) {
+  const [open, setOpen] = useState(false);
+  const [text, setText] = useState("");
+  const p = NOTED;
+  const note = text.trim();
+
+  return (
+    <>
+      {head("keep a note with the problem")}
+      <p className="wel-lede">
+        Press the pen after a problem&apos;s name to write down the approach, the edge case that caught you, or the
+        trick to remember. It shows under the name in every sheet, so it&apos;s there when the revisit comes round.
+      </p>
+      <div className="wel-sandbox">
+        <div className="wel-row" data-done>
+          <span className="tick" aria-hidden data-static>
+            <Check size={12} strokeWidth={2.5} />
+          </span>
+          <span className="wel-row-name">
+            {p.name}
+            <button
+              type="button"
+              className="note-btn"
+              data-has={!!note || undefined}
+              aria-expanded={open}
+              aria-label={`${note ? "Edit" : "Add a"} note on ${p.name}`}
+              title={note ? "Edit note" : "Add a note"}
+              onClick={() => setOpen((o) => !o)}
+            >
+              <NotebookPen size={12} strokeWidth={1.75} aria-hidden />
+            </button>
+          </span>
+          {!open && !note && <span className="wel-hint amber">add a note</span>}
+        </div>
+        {open ? (
+          <div className="wel-note">
+            <textarea
+              className="note-text"
+              value={text}
+              maxLength={NOTE_MAX}
+              rows={3}
+              autoFocus
+              placeholder="sliding window: move the left edge past the repeat"
+              aria-label={`Note on ${p.name}`}
+              onChange={(e) => setText(e.target.value)}
+              onKeyDown={(e) => {
+                if (e.key === "Escape" || (e.key === "Enter" && (e.metaKey || e.ctrlKey))) {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  setOpen(false);
+                }
+              }}
+            />
+            <div className="note-foot">
+              <span className="note-hint faint">
+                saved as you type<span className="hint-kbd"> · esc to close</span>
+              </span>
+              <button type="button" className="btn btn-quiet" onClick={() => setOpen(false)}>
+                done
+              </button>
+            </div>
+          </div>
+        ) : (
+          note && (
+            <div className="wel-note">
+              <button type="button" className="pnote" title="Edit note" onClick={() => setOpen(true)}>
+                <span className="sr-only">Note: </span>
+                {note}
+              </button>
+            </div>
+          )
+        )}
+      </div>
+      <p className="wel-aside" role="status">
+        {note && !open
+          ? "Kept under the name. On the problems page, the “noted” filter lists every problem with a note, and the filter box searches what you wrote."
+          : "Notes stay when you untick a problem or reset a sheet, and go into backups with the rest of your progress."}
       </p>
     </>
   );

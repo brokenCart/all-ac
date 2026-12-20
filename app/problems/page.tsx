@@ -4,15 +4,16 @@ import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useMemo, useRef, useState } from "react";
 import { X } from "lucide-react";
 import { useActiveSheet } from "@/lib/useSheet";
-import { isDue, useStore } from "@/lib/store";
+import { isDue, noteOf, useStore } from "@/lib/store";
 import { ProblemTable } from "@/components/ProblemTable";
 
-type Status = "all" | "todo" | "solved" | "due";
+type Status = "all" | "todo" | "solved" | "due" | "noted";
 const STATUSES: [Status, string][] = [
   ["all", "any status"],
   ["todo", "to do"],
   ["solved", "solved"],
   ["due", "revise due"],
+  ["noted", "noted"],
 ];
 
 const NO_PARAMS = new URLSearchParams();
@@ -88,9 +89,10 @@ function Problems({ params }: { params: Pick<URLSearchParams, "get" | "toString"
         if (status === "todo" && e) return false;
         if (status === "solved" && !e) return false;
         if (status === "due" && !isDue(e, now)) return false;
+        if (status === "noted" && !noteOf(s, p.key)) return false;
         if (activeHasPractice && !p.practice) return false;
         if (terms.length) {
-          const hay = `#${p.n} ${p.name} ${p.section} ${p.tags.join(" ")}`.toLowerCase();
+          const hay = `#${p.n} ${p.name} ${p.section} ${p.tags.join(" ")} ${noteOf(s, p.key)}`.toLowerCase();
           if (!terms.every((t) => hay.includes(t))) return false;
         }
         return true;
@@ -123,7 +125,7 @@ function Problems({ params }: { params: Pick<URLSearchParams, "get" | "toString"
                 else inputRef.current?.blur();
               }
             }}
-            placeholder="filter by name, topic or #number"
+            placeholder="filter by name, topic, note or #number"
           />
           {q && (
             <button

@@ -13,6 +13,7 @@ import {
   applyBackup,
   exportState,
   isEmpty,
+  noteCount,
   parseBackup,
   removeExtra,
   useHydrated,
@@ -260,7 +261,8 @@ export default function LogPage() {
 const counts = (s: State) => {
   const solved = Object.keys(s.solved).length;
   const revisits = Object.values(s.solved).filter((e) => e.revisit).length;
-  return `${solved} solved, ${revisits} ${revisits === 1 ? "revisit" : "revisits"}, ${s.extras.length} off-sheet`;
+  const notes = noteCount(s);
+  return `${solved} solved, ${revisits} ${revisits === 1 ? "revisit" : "revisits"}, ${s.extras.length} off-sheet, ${notes} ${notes === 1 ? "note" : "notes"}`;
 };
 
 /** Says what a backup holds next to what this browser holds, then merges or replaces. Undo stays available after. */

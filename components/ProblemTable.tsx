@@ -1,7 +1,7 @@
 "use client";
 
-import { startTransition, useEffect, useId, useRef, useState } from "react";
-import { Archive, BookOpen, Check, ChevronDown, ExternalLink, Play, RotateCcw, X } from "lucide-react";
+import { Fragment, startTransition, useEffect, useId, useRef, useState } from "react";
+import { Archive, BookOpen, Check, ChevronDown, ExternalLink, NotebookPen, Play, RotateCcw, X } from "lucide-react";
 import { ENTRIES_BY_KEY, articleHref, getSheet, levelLabel, levelTone, type Problem } from "@/lib/sheet";
 import { useLinks } from "@/lib/links";
 import {
@@ -12,13 +12,17 @@ import {
   markManySolved,
   markManyUnsolved,
   markRevised,
+  NOTE_MAX,
+  noteOf,
   REVISIT_DAYS,
   reviseNow,
+  setNote,
   startRevisit,
   toggleSolved,
   type State,
 } from "@/lib/store";
 import { Padded } from "./Padded";
+import { useReturnFocus } from "./ResetProgress";
 
 export interface Group {
   title: string;
@@ -227,6 +231,8 @@ export function ProblemTable({
   const base = useRef<ReadonlySet<string>>(new Set());
   const tableId = useId();
   const barRef = useRef<HTMLDivElement>(null);
+  // The row whose note is open for editing; one at a time per table.
+  const [noting, setNoting] = useState<string | null>(null);
   const linksOf = useLinks([...new Set(groups.flatMap((g) => g.problems.map((p) => p.sheetId)))]);
 
   // How many rows are built so far; it only grows, so ticking or filtering never shrinks the page.
@@ -373,110 +379,141 @@ export function ProblemTable({
                 const done = !!s.solved[p.key];
                 const isPicked = picked.has(p.key);
                 const l = linksOf(p);
+                const note = noteOf(s, p.key);
+                const noteOpen = noting === rowId(p);
+                const editorId = `${tableId}-note-${rowId(p)}`;
+                const toggleNote = () => setNoting(noteOpen ? null : rowId(p));
                 return (
-                  <tr
-                    key={rowId(p)}
-                    id={showStep ? `p-${p.sheetId}-${p.n}` : `p-${p.n}`}
-                    data-done={done || undefined}
-                    data-hl={highlight === p.n || undefined}
-                    data-picked={isPicked || undefined}
-                    onMouseDown={(e) => {
-                      // stop the browser's own selection: shift+click selects text between rows, and
-                      // ctrl+click selects table cells in Firefox. Ctrl/⌘ on a link still opens a tab.
-                      if (!(e.shiftKey || e.metaKey || e.ctrlKey)) return;
-                      if (!e.shiftKey && (e.target as HTMLElement).closest("a")) return;
-                      e.preventDefault();
-                    }}
-                    onClick={(e) => {
-                      // a modified click anywhere on the row picks it, except on its links and buttons
-                      if (!(e.shiftKey || e.metaKey || e.ctrlKey)) return;
-                      if ((e.target as HTMLElement).closest("a, button")) return;
-                      onBox(p, e);
-                    }}
-                  >
-                    <td className="c-status">
-                      <button
-                        type="button"
-                        className="tick"
-                        aria-pressed={done}
-                        aria-label={`${done ? `Mark #${p.n} ${p.name} as not solved` : `Mark #${p.n} ${p.name} as solved`}${isPicked ? " (selected)" : ""}`}
-                        title={isPicked ? "Selected. Shift or ctrl+click to change the selection" : undefined}
-                        onClick={(e) => onBox(p, e)}
-                      >
-                        {done && <Check size={12} strokeWidth={2.5} aria-hidden />}
-                      </button>
-                    </td>
-                    <td className="c-num">#{p.n}</td>
-                    <td className="c-name">
-                      <span className="pnum" aria-hidden>
-                        #{p.n}{" "}
-                      </span>
-                      {p.practice ? (
-                        <a href={p.practice} target="_blank" rel="noreferrer" className="pname">
-                          {p.name}
-                        </a>
-                      ) : articleHref(l) ? (
-                        <a href={articleHref(l)!} target="_blank" rel="noreferrer" className="pname">
-                          {p.name}
-                        </a>
-                      ) : (
-                        <span className="pname">{p.name}</span>
-                      )}
-                      <AlsoIn p={p} />
-                      {showStep && (
-                        <span className="psub">
-                          {getSheet(p.sheetId).short} · step {String(p.step).padStart(2, "0")} · {p.section.toLowerCase()}
+                  <Fragment key={rowId(p)}>
+                    <tr
+                      id={showStep ? `p-${p.sheetId}-${p.n}` : `p-${p.n}`}
+                      data-done={done || undefined}
+                      data-hl={highlight === p.n || undefined}
+                      data-picked={isPicked || undefined}
+                      data-noting={noteOpen || undefined}
+                      onMouseDown={(e) => {
+                        // stop the browser's own selection: shift+click selects text between rows, and
+                        // ctrl+click selects table cells in Firefox. Ctrl/⌘ on a link still opens a tab.
+                        if (!(e.shiftKey || e.metaKey || e.ctrlKey)) return;
+                        if (!e.shiftKey && (e.target as HTMLElement).closest("a")) return;
+                        e.preventDefault();
+                      }}
+                      onClick={(e) => {
+                        // a modified click anywhere on the row picks it, except on its links and buttons
+                        if (!(e.shiftKey || e.metaKey || e.ctrlKey)) return;
+                        if ((e.target as HTMLElement).closest("a, button")) return;
+                        onBox(p, e);
+                      }}
+                    >
+                      <td className="c-status">
+                        <button
+                          type="button"
+                          className="tick"
+                          aria-pressed={done}
+                          aria-label={`${done ? `Mark #${p.n} ${p.name} as not solved` : `Mark #${p.n} ${p.name} as solved`}${isPicked ? " (selected)" : ""}`}
+                          title={isPicked ? "Selected. Shift or ctrl+click to change the selection" : undefined}
+                          onClick={(e) => onBox(p, e)}
+                        >
+                          {done && <Check size={12} strokeWidth={2.5} aria-hidden />}
+                        </button>
+                      </td>
+                      <td className="c-num">#{p.n}</td>
+                      <td className="c-name">
+                        <span className="pnum" aria-hidden>
+                          #{p.n}{" "}
                         </span>
-                      )}
-                    </td>
-                    <td className={`c-diff ${levelLabel(p) ? `d-${levelTone(p)}` : "faint"}`}>
-                      {levelLabel(p) || (
-                        <>
-                          <span aria-hidden>—</span>
-                          <span className="sr-only">no level</span>
-                        </>
-                      )}
-                    </td>
-                    <td className="c-links">
-                      <LinkSlot
-                        href={p.practice}
-                        wide
-                        label={`Practice ${p.name} on ${p.platform ?? "the platform"}`}
-                        title={`Practice on ${p.platform ?? "the platform"}`}
-                      >
-                        <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
-                        <span aria-hidden>{p.platform ?? "practice"}</span>
-                      </LinkSlot>
-                      <LinkSlot
-                        href={l.article}
-                        label={`${l.articleRelated ? "Related page" : l.articleKind === "practice" ? "Editorial page" : "Article"} for ${p.name}`}
-                        title={
-                          l.articleRelated
-                            ? "Related page (the original article is gone)"
-                            : l.articleKind === "practice"
-                              ? "Editorial / problem page on takeUforward"
-                              : "Article"
-                        }
-                        text={l.articleKind === "practice" && !l.articleRelated ? "editorial" : "article"}
-                      >
-                        <BookOpen size={13} strokeWidth={1.75} aria-hidden />
-                      </LinkSlot>
-                      <LinkSlot
-                        href={l.articleArchive}
-                        label={`Internet Archive copy of the article for ${p.name}`}
-                        title={l.article ? "Internet Archive copy of the article" : "Internet Archive copy of the article (gone from the original site)"}
-                        text="archive"
-                      >
-                        <Archive size={13} strokeWidth={1.75} aria-hidden />
-                      </LinkSlot>
-                      <LinkSlot href={l.video} label={`Video for ${p.name}`} title="Video" text="video">
-                        <Play size={13} strokeWidth={1.75} aria-hidden />
-                      </LinkSlot>
-                    </td>
-                    <td className="c-rev">
-                      <RevisitCell p={p} s={s} now={now} />
-                    </td>
-                  </tr>
+                        {p.practice ? (
+                          <a href={p.practice} target="_blank" rel="noreferrer" className="pname">
+                            {p.name}
+                          </a>
+                        ) : articleHref(l) ? (
+                          <a href={articleHref(l)!} target="_blank" rel="noreferrer" className="pname">
+                            {p.name}
+                          </a>
+                        ) : (
+                          <span className="pname">{p.name}</span>
+                        )}
+                        <button
+                          type="button"
+                          className="note-btn"
+                          data-has={!!note || undefined}
+                          aria-expanded={noteOpen}
+                          aria-controls={noteOpen ? editorId : undefined}
+                          aria-label={`${note ? "Edit" : "Add a"} note on ${p.name}`}
+                          title={note ? "Edit note" : "Add a note"}
+                          onClick={toggleNote}
+                        >
+                          <NotebookPen size={12} strokeWidth={1.75} aria-hidden />
+                        </button>
+                        <AlsoIn p={p} />
+                        {showStep && (
+                          <span className="psub">
+                            {getSheet(p.sheetId).short} · step {String(p.step).padStart(2, "0")} · {p.section.toLowerCase()}
+                          </span>
+                        )}
+                        {note && !noteOpen && (
+                          <button type="button" className="pnote" title="Edit note" onClick={toggleNote}>
+                            <span className="sr-only">Note: </span>
+                            {note}
+                          </button>
+                        )}
+                      </td>
+                      <td className={`c-diff ${levelLabel(p) ? `d-${levelTone(p)}` : "faint"}`}>
+                        {levelLabel(p) || (
+                          <>
+                            <span aria-hidden>—</span>
+                            <span className="sr-only">no level</span>
+                          </>
+                        )}
+                      </td>
+                      <td className="c-links">
+                        <LinkSlot
+                          href={p.practice}
+                          wide
+                          label={`Practice ${p.name} on ${p.platform ?? "the platform"}`}
+                          title={`Practice on ${p.platform ?? "the platform"}`}
+                        >
+                          <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
+                          <span aria-hidden>{p.platform ?? "practice"}</span>
+                        </LinkSlot>
+                        <LinkSlot
+                          href={l.article}
+                          label={`${l.articleRelated ? "Related page" : l.articleKind === "practice" ? "Editorial page" : "Article"} for ${p.name}`}
+                          title={
+                            l.articleRelated
+                              ? "Related page (the original article is gone)"
+                              : l.articleKind === "practice"
+                                ? "Editorial / problem page on takeUforward"
+                                : "Article"
+                          }
+                          text={l.articleKind === "practice" && !l.articleRelated ? "editorial" : "article"}
+                        >
+                          <BookOpen size={13} strokeWidth={1.75} aria-hidden />
+                        </LinkSlot>
+                        <LinkSlot
+                          href={l.articleArchive}
+                          label={`Internet Archive copy of the article for ${p.name}`}
+                          title={l.article ? "Internet Archive copy of the article" : "Internet Archive copy of the article (gone from the original site)"}
+                          text="archive"
+                        >
+                          <Archive size={13} strokeWidth={1.75} aria-hidden />
+                        </LinkSlot>
+                        <LinkSlot href={l.video} label={`Video for ${p.name}`} title="Video" text="video">
+                          <Play size={13} strokeWidth={1.75} aria-hidden />
+                        </LinkSlot>
+                      </td>
+                      <td className="c-rev">
+                        <RevisitCell p={p} s={s} now={now} />
+                      </td>
+                    </tr>
+                    {noteOpen && (
+                      <tr className="note-row">
+                        <td colSpan={6}>
+                          <NoteEditor id={editorId} p={p} initial={note} onClose={() => setNoting(null)} />
+                        </td>
+                      </tr>
+                    )}
+                  </Fragment>
                 );
               })}
             </tbody>
@@ -500,6 +537,96 @@ export function ProblemTable({
         </div>
       )}
     </>
+  );
+}
+
+/**
+ * A problem's note, edited in place under its row. It saves as you type (after a pause) and when it
+ * closes; clearing it and closing deletes the note, which the page offers to undo.
+ */
+function NoteEditor({ id, p, initial, onClose }: { id: string; p: Problem; initial: string; onClose: () => void }) {
+  const [text, setText] = useState(initial);
+  const latest = useRef(initial);
+  const saved = useRef(initial);
+  const close = useReturnFocus(onClose);
+  const boxRef = useRef<HTMLTextAreaElement>(null);
+
+  // Open with the caret after what's already written.
+  useEffect(() => {
+    const box = boxRef.current;
+    if (!box) return;
+    box.focus();
+    box.setSelectionRange(box.value.length, box.value.length);
+  }, []);
+
+  // Save a pause after typing stops. An empty box waits for the close, so clearing it to retype
+  // doesn't delete the note on the way.
+  useEffect(() => {
+    if (text === saved.current || !text.trim()) return;
+    const t = setTimeout(() => {
+      setNote(p.key, text);
+      saved.current = text;
+    }, 500);
+    return () => clearTimeout(t);
+  }, [text, p.key]);
+
+  // Whatever is in the box when it closes (or the page changes) is what's kept.
+  useEffect(
+    () => () => {
+      if (latest.current !== saved.current) setNote(p.key, latest.current);
+    },
+    [p.key],
+  );
+
+  const near = text.length > NOTE_MAX * 0.8;
+  return (
+    <div className="note-edit" id={id} role="group" aria-label={`Note on ${p.name}`}>
+      <textarea
+        ref={boxRef}
+        className="note-text"
+        value={text}
+        maxLength={NOTE_MAX}
+        rows={3}
+        placeholder="approach, edge cases, what tripped you up…"
+        aria-label={`Note on ${p.name}`}
+        onChange={(e) => {
+          latest.current = e.target.value;
+          setText(e.target.value);
+        }}
+        onKeyDown={(e) => {
+          if (e.key === "Escape" || (e.key === "Enter" && (e.metaKey || e.ctrlKey))) {
+            e.preventDefault();
+            close();
+          }
+        }}
+      />
+      <div className="note-foot">
+        <span className="note-hint faint">
+          saved as you type<span className="hint-kbd"> · esc to close</span>
+          {near && (
+            <span className="tnum">
+              {" "}
+              · {text.length}/{NOTE_MAX}
+            </span>
+          )}
+        </span>
+        {initial && (
+          <button
+            type="button"
+            className="btn btn-quiet note-del"
+            onClick={() => {
+              latest.current = "";
+              close();
+            }}
+          >
+            delete
+          </button>
+        )}
+        <button type="button" className="btn btn-quiet" onClick={close}>
+          done
+        </button>
+      </div>
+    </div>
   );
 }
 

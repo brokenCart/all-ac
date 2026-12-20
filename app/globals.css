@@ -918,6 +918,112 @@ a.pname:hover {
   font-size: 11px;
   color: var(--dim);
 }
+
+/* notes: a pen after the name, the note's first lines under it, and an editor row below */
+.note-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  margin-left: 6px;
+  vertical-align: -4px;
+  border: 0;
+  background: none;
+  padding: 0;
+  color: var(--faint);
+  cursor: pointer;
+  transition: color 150ms var(--ease), opacity 150ms var(--ease);
+}
+.note-btn:hover,
+.note-btn[data-has],
+.note-btn[aria-expanded="true"] {
+  color: var(--ink);
+}
+/* an empty note's pen would repeat on every row: with a mouse it shows only on the row you're on */
+@media (hover: hover) {
+  .note-btn:not([data-has], [aria-expanded="true"]) {
+    opacity: 0;
+  }
+  tr:hover .note-btn,
+  tr:focus-within .note-btn,
+  .wel-row .note-btn {
+    opacity: 1;
+  }
+}
+.pnote {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  max-width: 62ch;
+  margin-top: 3px;
+  padding: 0 0 0 8px;
+  border: 0;
+  border-left: 1px solid var(--line-strong);
+  background: none;
+  font-size: 12px;
+  line-height: 1.5;
+  color: var(--dim);
+  text-align: left;
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.pnote:hover {
+  color: var(--ink);
+  border-left-color: var(--dim);
+}
+.ptable tr[data-noting] td {
+  border-bottom-color: transparent;
+}
+.ptable tbody tr.note-row td,
+.ptable tbody tr.note-row:hover td {
+  background: none;
+  padding: 0 0 14px 100px; /* under the name: past the tick and number columns */
+}
+.note-edit {
+  max-width: 720px;
+}
+.note-text {
+  display: block;
+  width: 100%;
+  min-height: 72px;
+  max-height: 320px;
+  field-sizing: content;
+  resize: vertical;
+  border: 1px solid var(--control);
+  background: none;
+  padding: 8px 10px;
+  font: inherit;
+  line-height: 1.55;
+  color: var(--ink);
+  outline: 0;
+  transition: border-color 150ms var(--ease);
+}
+.note-text:focus {
+  border-color: var(--amber);
+}
+.note-text::placeholder {
+  color: var(--dim);
+}
+.note-foot {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+}
+.note-hint {
+  margin-right: auto;
+  font-size: 11px;
+}
+.note-foot .btn {
+  padding: 4px 10px;
+  font-size: 12px;
+}
+.note-foot .note-del:hover {
+  color: var(--err);
+}
 .tick {
   position: relative;
   width: 18px;
@@ -1646,6 +1752,18 @@ a.pname:hover {
     grid-row: 2;
     justify-self: end;
   }
+  .ptable tr[data-noting] {
+    border-bottom: 0;
+  }
+  .ptable tr.note-row {
+    display: block;
+    padding: 0 0 12px 40px;
+  }
+  .ptable tbody tr.note-row td,
+  .ptable tbody tr.note-row:hover td {
+    display: block;
+    padding: 0;
+  }
   .filters .field,
   .filters .field input {
     width: 100%;
@@ -1969,6 +2087,9 @@ html[data-booting] .site-foot {
 }
 .wel-chip {
   margin-left: auto;
+}
+.wel-note {
+  padding: 12px 18px 14px 50px; /* under the name: past the tick and the row's gap */
 }
 .wel-maps {
   padding: 10px 18px 14px;
@@ -2669,6 +2790,12 @@ html[data-booting] .boot-loader {
   .icon-btn {
     width: 36px;
     height: 36px;
+  }
+  .note-btn {
+    width: 32px;
+    height: 32px;
+    margin: -6px 0 -6px 2px;
+    vertical-align: middle;
   }
   .input-clear {
     width: 32px;

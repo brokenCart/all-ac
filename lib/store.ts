@@ -30,6 +30,15 @@ export interface Extra {
   changedAt?: number;
 }
 
+/** A free-text note on a problem. An empty text marks a deleted note, so a merge keeps it deleted. */
+export interface Note {
+  text: string;
+  /** Epoch ms of the last edit. */
+  at: number;
+}
+/** Longest note kept, in characters. */
+export const NOTE_MAX = 2000;
+
 export type LogKind = "solved" | "unsolved" | "revised" | "forgot" | "revisit-on" | "revisit-off" | "extra";
 export interface LogEvent {
   t: number;
@@ -44,6 +53,8 @@ export interface State {
   solved: Record<string, Entry>;
   extras: Extra[];
   log: LogEvent[];
+  /** Notes by problem key. They outlive unticks and sheet resets; "erase all" takes them. */
+  notes?: Record<string, Note>;
   /**
    * Removal markers, so a merge can tell "unticked here later" from "never ticked here". Each maps a
    * problem or off-sheet key to when it went. `removed`: unticked (its log stays). `cut`: reset or
@@ -121,6 +132,14 @@ function normalizeState(raw: State): State {
     const canonical = LEGACY_KEYS.get(e.key);
     return canonical ? { ...e, key: canonical } : e;
   });
+  const notes: Record<string, Note> = {};
+  if (raw.notes && typeof raw.notes === "object" && !Array.isArray(raw.notes)) {
+    for (const [k, n] of Object.entries(raw.notes)) {
+      if (!n || typeof n.text !== "string" || typeof n.at !== "number") continue;
+      const canonical = LEGACY_KEYS.get(k) ?? k;
+      if (!notes[canonical] || n.at > notes[canonical].at) notes[canonical] = { text: n.text.slice(0, NOTE_MAX), at: n.at };
+    }
+  }
   const marks = (m: unknown): Record<string, number> | undefined => {
     if (!m || typeof m !== "object" || Array.isArray(m)) return undefined;
     const out: Record<string, number> = {};
@@ -137,6 +156,7 @@ function normalizeState(raw: State): State {
     solved,
     extras,
     log,
+    notes: Object.keys(notes).length ? notes : undefined,
     removed: marks(raw.removed),
     cut: marks(raw.cut),
     clearedAt: typeof raw.clearedAt === "number" ? raw.clearedAt : undefined,
@@ -473,7 +493,25 @@ export function resetProblems(keys: Iterable<string>, label = "reset"): number {
   return count;
 }
 
-/** Wipe all progress: solves, revisits, off-sheet solves and the log. Keeps the open sheet. */
+/** A problem's note, or "" when it has none. */
+export const noteOf = (s: State, key: string) => s.notes?.[key]?.text ?? "";
+
+/** How many problems carry a note. */
+export const noteCount = (s: State) => Object.values(s.notes ?? {}).filter((n) => n.text).length;
+
+/** Write a problem's note; empty text deletes it, and a deletion can be undone. */
+export function setNote(key: string, text: string) {
+  load();
+  const s = state;
+  const clean = text.slice(0, NOTE_MAX).trimEnd();
+  const prev = noteOf(s, key);
+  if (clean === prev) return;
+  const notes = { ...s.notes, [key]: { text: clean, at: Date.now() } };
+  if (clean) set({ ...s, notes });
+  else setUndoable(`deleted the note on ${nameOf(key)}`, { ...s, notes });
+}
+
+/** Wipe all progress: solves, revisits, off-sheet solves, notes and the log. Keeps the open sheet. */
 export function resetAll() {
   load();
   setUndoable("erased all progress", { ...EMPTY, activeSheet: state.activeSheet, clearedAt: Date.now() });
@@ -485,7 +523,8 @@ export function exportState(): string {
 }
 
 /** True when there is nothing to export or erase. */
-export const isEmpty = (s: State) => Object.keys(s.solved).length === 0 && s.extras.length === 0 && s.log.length === 0;
+export const isEmpty = (s: State) =>
+  Object.keys(s.solved).length === 0 && s.extras.length === 0 && s.log.length === 0 && noteCount(s) === 0;
 
 // ── merge ─────────────────────────────────────────────
 
@@ -536,6 +575,16 @@ export function mergeStates(a: State, b: State, { keepAll = false } = {}): State
     .filter((x) => stampOf(x) > gone(x.key))
     .sort((x, y) => y.solvedAt - x.solvedAt);
 
+  // Notes: the later edit wins (a deletion is an edit). A backup merge keeps text over deletions.
+  const notes: Record<string, Note> = {};
+  for (const m of [a.notes, b.notes])
+    for (const [k, n] of Object.entries(m ?? {})) {
+      if (n.at <= cleared || (keepAll && !n.text)) continue;
+      if (!n.text && n.at <= now - PRUNE_AFTER) continue;
+      const have = notes[k];
+      if (!have || n.at > have.at || (n.at === have.at && n.text > have.text)) notes[k] = n;
+    }
+
   // An untick marker the surviving entry has outlived says nothing any more.
   for (const k of Object.keys(removed)) if (solved[k]) delete removed[k];
 
@@ -557,6 +606,7 @@ export function mergeStates(a: State, b: State, { keepAll = false } = {}): State
     solved,
     extras,
     log,
+    ...(Object.keys(notes).length ? { notes } : {}),
     ...(Object.keys(removed).length ? { removed } : {}),
     ...(Object.keys(cut).length ? { cut } : {}),
     ...(cleared ? { clearedAt: cleared } : {}),
@@ -585,7 +635,13 @@ function restamp(next: State, base: State, t: number): State {
   const cut = { ...next.cut };
   for (const x of extras) delete cut[x.key];
   for (const k of baseExtras.keys()) if (!nextKeys.has(k)) cut[k] = t;
-  return { ...next, solved, extras, removed, cut };
+  const notes = { ...next.notes };
+  for (const k of new Set([...Object.keys(next.notes ?? {}), ...Object.keys(base.notes ?? {})])) {
+    const n = next.notes?.[k];
+    if (n === base.notes?.[k]) continue;
+    notes[k] = { text: n?.text ?? "", at: t };
+  }
+  return { ...next, solved, extras, removed, cut, ...(Object.keys(notes).length ? { notes } : {}) };
 }
 
 /** JSON with object keys sorted at every level, so equal content always gives the same string. */
@@ -610,6 +666,7 @@ export function fingerprint(s: State): string {
     removed: s.removed ?? {},
     cut: s.cut ?? {},
     clearedAt: s.clearedAt ?? 0,
+    notes: s.notes ?? {},
     log: s.log,
   });
 }

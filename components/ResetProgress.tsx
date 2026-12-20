@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef } from "react";
-import { resetAll, resetProblems, useStore } from "@/lib/store";
+import { noteCount, resetAll, resetProblems, useStore } from "@/lib/store";
 import { SHEETS_BY_KEY, type Sheet } from "@/lib/sheet";
 import { accountsEnabled, useAccount } from "@/lib/sync";
 
@@ -56,11 +56,11 @@ export function ResetConfirm({
       <p id="reset-q" className="reset-q">
         {sheet
           ? `Untick all ${sheetSolvedKeys.length} solved ${sheetSolvedKeys.length === 1 ? "problem" : "problems"} in ${sheet.short}?`
-          : `Erase all progress: ${Object.keys(s.solved).length} solved, ${s.extras.length} off-sheet, and the whole log?`}
+          : `Erase all progress: ${Object.keys(s.solved).length} solved, ${s.extras.length} off-sheet, ${noteCount(s)} ${noteCount(s) === 1 ? "note" : "notes"}, and the whole log?`}
       </p>
       <p id="reset-d" className="reset-d">
         {shared > 0 && <>{shared} of them are also in other sheets and will be unticked there too. </>}
-        {sheet && <>Their revisits and log entries are deleted with them. </>}
+        {sheet && <>Their revisits and log entries are deleted with them; notes stay. </>}
         You can undo it for a few seconds afterwards{synced ? "; after that it's gone from this browser and your account" : ""}.
         Export from the log page first to keep a copy.
       </p>
