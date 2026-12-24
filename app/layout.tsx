@@ -8,10 +8,16 @@ import { FirstRunGate } from "@/components/FirstSheet";
 import { Footer } from "@/components/Footer";
 import { Notices } from "@/components/Notices";
 
+/** Link previews need absolute image URLs. Vercel sets the variable to the project's production domain. */
+const SITE_URL = `https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "all-ac.vercel.app"}`;
+
 export const metadata: Metadata = {
+  metadataBase: new URL(SITE_URL),
   title: { default: "all-AC", template: "%s · all-AC" },
   description: "Every DSA problem you've solved, across every sheet and platform. Tick once, it counts everywhere.",
   applicationName: "all-AC",
+  // Title and description fall through from each page; the image is app/opengraph-image.tsx.
+  openGraph: { type: "website", siteName: "all-AC" },
 };
 
 export const viewport: Viewport = {
