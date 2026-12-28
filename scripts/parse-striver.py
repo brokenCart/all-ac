@@ -18,6 +18,7 @@ REL_NS = "{http://schemas.openxmlformats.org/package/2006/relationships}"
 # so when adding one, add its old key to RENAMED_KEYS in lib/store.ts to keep saved ticks.
 RENAMED = {
     "https://leetcode.com/problems/coin-change-2/": "https://leetcode.com/problems/coin-change-ii/",
+    "https://leetcode.com/problems/implement-strstr/": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
 }
 
 

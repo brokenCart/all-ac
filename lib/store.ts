@@ -78,6 +78,7 @@ for (const p of ALL_ENTRIES) {
 /** Canonical keys that changed because a sheet's practice link was corrected: old key → current key. */
 const RENAMED_KEYS: Record<string, string> = {
   "leetcode:coin-change-2": "leetcode:coin-change-ii",
+  "leetcode:implement-strstr": "leetcode:find-the-index-of-the-first-occurrence-in-a-string",
 };
 for (const [old, key] of Object.entries(RENAMED_KEYS)) LEGACY_KEYS.set(old, key);
 

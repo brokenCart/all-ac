@@ -16,7 +16,8 @@ For every problem with an article it records:
   articleRelated   true when `article` is a related page chosen by hand (the original is gone)
 
 Resolution order for `article`:
-  1. a manual override (overrides file: {"<n>": {"article": url|null, "articleKind": ...}})
+  1. a manual override (overrides file: {"<n>": {"article": url|null, "articleKind": ...,
+     "articleArchive": url|null}})
   2. the original URL, if it still loads (after redirects, the final URL is stored)
   3. a takeUforward blog post whose slug equals the problem name or the old slug (from their sitemap)
   4. a takeUforward practice page whose slug equals the problem name
@@ -182,7 +183,7 @@ def main():
             p["articleRelated"] = True  # closest current page, not the original article
         else:
             p.pop("articleRelated", None)
-        p["articleArchive"] = o.get("articleArchive") or wayback(original)
+        p["articleArchive"] = o["articleArchive"] if "articleArchive" in o else wayback(original)
         p["articleChecked"] = TODAY
         return p
 

@@ -25,13 +25,13 @@
        "n": 2,
        "name": "Cpp Basics",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-fundamentals-i-syntax-variables-input-output-and-data-types",
        "video": "https://youtu.be/EAR7De6Goz4?t=2415",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/what-are-arrays-strings",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20260805074146/https://takeuforward.org/data-structure/what-are-arrays-strings",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 3,
@@ -61,61 +61,62 @@
        "n": 5,
        "name": "What are arrays, strings?",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/array-basics",
        "video": "https://youtu.be/EAR7De6Goz4?t=2415",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/what-are-arrays-strings",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20260805074146/https://takeuforward.org/data-structure/what-are-arrays-strings",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28",
+       "articleRelated": true
       },
       {
        "n": 6,
        "name": "For loops",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-fundamentals-iv-loops-for-while-do-while-nested-loops",
        "video": "https://youtu.be/EAR7De6Goz4?t=3096",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/for-loop/understanding-for-loop/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240309044903/https://takeuforward.org/for-loop/understanding-for-loop/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 7,
        "name": "While loops",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-fundamentals-iv-loops-for-while-do-while-nested-loops",
        "video": "https://youtu.be/EAR7De6Goz4?t=3459",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/while-loop/while-loops-in-programming/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240519014844/https://takeuforward.org/while-loop/while-loops-in-programming/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 8,
        "name": "Functions (Pass by Reference and Value)",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-functions-explained-parameters-return-values-pass-by-reference-and-overloading",
        "video": "https://youtu.be/EAR7De6Goz4?t=3677",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/functions-pass-by-reference-and-value",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20260116111451/https://takeuforward.org/data-structure/functions-pass-by-reference-and-value",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 9,
        "name": "Theory with examples",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dsa-learning-resources/time-and-space-complexity-explained-with-examples",
        "video": "https://youtu.be/FPu9Uld7W-E",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/time-complexity/time-and-space-complexity-strivers-a2z-dsa-course/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240519025458/https://takeuforward.org/time-complexity/time-and-space-complexity-strivers-a2z-dsa-course/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       }
      ]
     },
@@ -126,25 +127,25 @@
        "n": 10,
        "name": "Easy and Medium",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dsa-learning-resources/patterns-logic-building-for-beginners-with-easy-and-medium-problems",
        "video": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/strivers-a2z-dsa-course/must-do-pattern-problems-before-starting-dsa/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240424222954/https://takeuforward.org/strivers-a2z-dsa-course/must-do-pattern-problems-before-starting-dsa/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 11,
        "name": "Hard",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dsa-learning-resources/patterns-logic-building-for-beginners-with-hard-problems",
        "video": "https://www.youtube.com/watch?v=tNm_NNSB3_w&list=PLgUwDviBIf0oF6QL8m22w1hIDC1vJ_BHz&index=3",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/strivers-a2z-dsa-course/must-do-pattern-problems-before-starting-dsa/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240424222954/https://takeuforward.org/strivers-a2z-dsa-course/must-do-pattern-problems-before-starting-dsa/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       }
      ]
     },
@@ -419,25 +420,25 @@
        "n": 34,
        "name": "STL",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-stl-for-beginners",
        "video": "https://www.youtube.com/watch?v=RRVYpIET_RU",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/c/c-stl-tutorial-most-frequent-used-stl-containers/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20231227070411/https://takeuforward.org/c/c-stl-tutorial-most-frequent-used-stl-containers/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 35,
        "name": "Java Collections",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/java-collections-framework-for-beginners-with-examples",
        "video": null,
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/java-collections",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20251031025444/https://takeuforward.org/data-structure/java-collections",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       }
      ]
     },
@@ -508,13 +509,13 @@
        "n": 41,
        "name": "Print all Divisors",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/practice/dsa/divisors-of-a-number",
        "video": "https://youtu.be/1xNbjMdbjug?t=1580",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/print-all-divisors-of-a-given-number/",
-       "articleKind": null,
+       "articleKind": "practice",
        "articleArchive": "https://web.archive.org/web/20240906215323/https://takeuforward.org/data-structure/print-all-divisors-of-a-given-number/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 42,
@@ -537,13 +538,13 @@
        "n": 43,
        "name": "Understand recursion by print something N times",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/print-name-n-times-using-recursion",
        "video": "https://www.youtube.com/watch?v=yVdKa8dnKiE&list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/recursion/introduction-to-recursion-understand-recursion-by-printing-something-n-times/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240823043227/https://takeuforward.org/recursion/introduction-to-recursion-understand-recursion-by-printing-something-n-times/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 44,
@@ -597,13 +598,13 @@
        "n": 48,
        "name": "Factorial of a given number",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/factorial-of-a-number",
        "video": "https://www.youtube.com/watch?v=69ZCDFy-OUo&list=PLgUwDviBIf0rGlzIn_7rsaR2FQ5e6ZOL9&index=3",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/factorial-of-a-number-iterative-and-recursive",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240206030235/https://takeuforward.org/data-structure/factorial-of-a-number-iterative-and-recursive/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 49,
@@ -929,25 +930,25 @@
        "n": 73,
        "name": "Find the number that appears once, and other numbers twice.",
        "difficulty": "Medium",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-manipulation/single-number-i",
        "video": "https://youtu.be/bYWLJb3vCWY?t=1369",
        "practice": "https://leetcode.com/problems/single-number/",
        "articleOriginal": "https://takeuforward.org/arrays/find-the-number-that-appears-once-and-the-other-numbers-twice/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240811051958/https://takeuforward.org/arrays/find-the-number-that-appears-once-and-the-other-numbers-twice/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 74,
        "name": "Longest subarray with given sum K(positives)",
        "difficulty": "Medium",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/longest-subarray-with-sum-k",
        "video": "https://www.youtube.com/watch?v=frf7qxiN2qU&feature=youtu.be",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/longest-subarray-with-given-sum-k/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240519021835/https://takeuforward.org/data-structure/longest-subarray-with-given-sum-k/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 75,
@@ -1006,37 +1007,38 @@
        "n": 79,
        "name": "Kadane's Algorithm",
        "difficulty": "Medium",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/kadanes-algorithm",
        "video": "https://youtu.be/AHZpyENo7k4?si=QJpof4R1hHokm1hw",
        "practice": "https://leetcode.com/problems/maximum-subarray/",
        "articleOriginal": "https://takeuforward.org/data-structure/kadanes-algorithm-maximum-subarray-sum-in-an-array/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240324225639/https://takeuforward.org/data-structure/kadanes-algorithm-maximum-subarray-sum-in-an-array/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 80,
        "name": "Print subarray with maximum subarray sum (extended version of above problem)",
        "difficulty": "Medium",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/kadanes-algorithm",
        "video": "https://youtu.be/AHZpyENo7k4",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/kadanes-algorithm-maximum-subarray-sum-in-an-array/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240324225639/https://takeuforward.org/data-structure/kadanes-algorithm-maximum-subarray-sum-in-an-array/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28",
+       "articleRelated": true
       },
       {
        "n": 81,
        "name": "Stock Buy and Sell",
        "difficulty": "Medium",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/best-time-to-buy-and-sell-stock",
        "video": "https://youtu.be/excAOvwF_Wk",
        "practice": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
        "articleOriginal": "https://takeuforward.org/data-structure/stock-buy-and-sell/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240624003228/https://takeuforward.org/data-structure/stock-buy-and-sell/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 82,
@@ -1579,13 +1581,13 @@
        "n": 125,
        "name": "Painter's Partition",
        "difficulty": "Medium",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/painters-partition",
        "video": "https://www.youtube.com/watch?v=thUd_WJn6wk&list=PLgUwDviBIf0pMFMWuuvDNMAkoQFi-h0ZF&index=20",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/arrays/painters-partition-problem/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240623235034/https://takeuforward.org/arrays/painters-partition-problem/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 126,
@@ -1711,13 +1713,13 @@
        "n": 135,
        "name": "Reverse words in a given string / Palindrome Check",
        "difficulty": "Medium",
-       "article": null,
+       "article": "https://takeuforward.org/practice/dsa/reverse-words-in-a-given-string",
        "video": null,
        "practice": "https://leetcode.com/problems/reverse-words-in-a-string/",
        "articleOriginal": "https://takeuforward.org/data-structure/reverse-words-in-a-string/",
-       "articleKind": null,
+       "articleKind": "practice",
        "articleArchive": "https://web.archive.org/web/20240806124208/https://takeuforward.org/data-structure/reverse-words-in-a-string/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 136,
@@ -1968,25 +1970,25 @@
        "n": 155,
        "name": "Insert node before head in Doubly Linked List",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/insert-node-before-head-in-doubly-linked-list",
        "video": "https://youtu.be/0eKMU10uEDI?si=J5a0pQTosimcO_aA&t=2684",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/insert-at-end-of-doubly-linked-list/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240713062203/https://takeuforward.org/data-structure/insert-at-end-of-doubly-linked-list/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 156,
        "name": "Delete head of Doubly Linked List",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/delete-head-of-doubly-linked-list",
        "video": "https://youtu.be/0eKMU10uEDI?si=sE7jqrW46lfRHVLd&t=853",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/delete-last-node-of-a-doubly-linked-list/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240301230620/https://takeuforward.org/data-structure/delete-last-node-of-a-doubly-linked-list/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 157,
@@ -2009,13 +2011,13 @@
        "n": 158,
        "name": "Middle of a LinkedList [TortoiseHare Method]",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/find-middle-of-linked-list",
        "video": "https://youtu.be/7LjQ57RqgEc?si=ir_rRDio38rhamU_",
        "practice": "https://leetcode.com/problems/middle-of-the-linked-list/",
        "articleOriginal": "https://takeuforward.org/data-structure/find-middle-element-in-a-linked-list/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240424220749/https://takeuforward.org/data-structure/find-middle-element-in-a-linked-list/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 159,
@@ -2306,13 +2308,13 @@
        "n": 181,
        "name": "Pow(x, n)",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/fast-power-one-shot-binary-exponentiation-modular-exponentiation-and-powx-n",
        "video": "https://youtu.be/l0YC3876qxg",
        "practice": "https://leetcode.com/problems/powx-n/",
        "articleOriginal": "https://takeuforward.org/data-structure/implement-powxn-x-raised-to-the-power-n/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240713061016/https://takeuforward.org/data-structure/implement-powxn-x-raised-to-the-power-n/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 182,
@@ -2574,13 +2576,13 @@
        "n": 203,
        "name": "Sudoku Solver",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/sudoku-solver",
        "video": "https://www.youtube.com/watch?v=FWAIf_EVUKE&list=PLgUwDviBIf0p4ozDR_kJJkONnb1wdx2Ma&index=58",
        "practice": "https://leetcode.com/problems/sudoku-solver/",
        "articleOriginal": "https://takeuforward.org/data-structure/sudoku-solver/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240519015053/https://takeuforward.org/data-structure/sudoku-solver/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 204,
@@ -2669,13 +2671,13 @@
        "n": 210,
        "name": "Set/Unset the rightmost unset bit",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-manipulation/set-the-rightmost-unset-bit",
        "video": "https://youtu.be/nttpF8kwgd4?si=x9o8PsYaA2XVZ9rV",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/set-the-rightmost-bit",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20251105122402/https://takeuforward.org/data-structure/set-the-rightmost-bit",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 211,
@@ -2823,13 +2825,13 @@
        "n": 222,
        "name": "Pow(x,n)",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/fast-power-one-shot-binary-exponentiation-modular-exponentiation-and-powx-n",
        "video": "https://youtu.be/l0YC3876qxg",
        "practice": "https://leetcode.com/problems/powx-n/",
        "articleOriginal": "https://takeuforward.org/data-structure/implement-powxn-x-raised-to-the-power-n/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240713061016/https://takeuforward.org/data-structure/implement-powxn-x-raised-to-the-power-n/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       }
      ]
     }
@@ -3442,13 +3444,13 @@
        "n": 270,
        "name": "Kth smallest element in an array [use priority queue]",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/practice/dsa/kth-smallest-element-in-an-array",
        "video": null,
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/kth-largest-smallest-element-in-an-array/",
-       "articleKind": null,
+       "articleKind": "practice",
        "articleArchive": "https://web.archive.org/web/20240810090819/https://takeuforward.org/data-structure/kth-largest-smallest-element-in-an-array/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 271,
@@ -3739,13 +3741,13 @@
        "n": 293,
        "name": "Insert Interval",
        "difficulty": "Medium",
-       "article": "https://takeuforward.org/?s=Insert+Interval",
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/insert-interval",
        "video": "https://youtu.be/xxRE-46OCC8?si=a7aPuIw16zDx2lAa",
        "practice": "https://leetcode.com/problems/insert-interval/",
        "articleOriginal": "https://takeuforward.org/?s=Insert+Interval",
        "articleKind": "article",
-       "articleArchive": "https://web.archive.org/web/20250314131716/https://takeuforward.org/?s=Insert+Interval",
-       "articleChecked": "2026-12-13"
+       "articleArchive": null,
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 294,
@@ -3798,25 +3800,26 @@
        "n": 297,
        "name": "Binary Tree Representation in Java",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/binary-tree-data-structure",
        "video": "https://youtu.be/hyLyW7rP24I",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/binary-tree/binary-tree-representation-in-java/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240227104930/https://takeuforward.org/binary-tree/binary-tree-representation-in-java/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28",
+       "articleRelated": true
       },
       {
        "n": 298,
        "name": "Pre, Post, Inorder in one traversal",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/pre-post-inorder-in-one-traversal",
        "video": "https://youtu.be/ySp2epYvgTE",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/preorder-inorder-postorder-traversals-in-one-traversal/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240806124218/https://takeuforward.org/data-structure/preorder-inorder-postorder-traversals-in-one-traversal/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 299,
@@ -3834,13 +3837,13 @@
        "n": 300,
        "name": "Inorder Traversal of Binary Tree",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/inorder-traversal-in-binary-trees",
        "video": "https://youtu.be/Z_NEgBgbRVI",
        "practice": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
        "articleOriginal": "https://takeuforward.org/data-structure/inorder-traversal-of-binary-tree/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240626064537/https://takeuforward.org/data-structure/inorder-traversal-of-binary-tree/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 301,
@@ -3870,61 +3873,61 @@
        "n": 303,
        "name": "Iterative Preorder Traversal of Binary Tree",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/preorder-traversal-in-binary-trees",
        "video": "https://youtu.be/Bfqd8BsPVuw",
        "practice": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
        "articleOriginal": "https://takeuforward.org/data-structure/iterative-preorder-traversal-of-binary-tree",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240830101730/https://takeuforward.org/data-structure/iterative-preorder-traversal-of-binary-tree",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 304,
        "name": "Iterative Inorder Traversal of Binary Tree",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/inorder-traversal-in-binary-trees",
        "video": "https://youtu.be/lxTGsVXjwvM",
        "practice": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
        "articleOriginal": "https://takeuforward.org/data-structure/inorder-traversal-of-binary-tree/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240626064537/https://takeuforward.org/data-structure/inorder-traversal-of-binary-tree/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 305,
        "name": "Post-order Traversal of Binary Tree using 2 stack",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/postorder-traversal-in-binary-trees",
        "video": "https://youtu.be/2YBhNLodD8Q",
        "practice": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
        "articleOriginal": "https://takeuforward.org/data-structure/iterative-postorder-traversal-of-binary-tree-using-2-stack",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240830084638/https://takeuforward.org/data-structure/iterative-postorder-traversal-of-binary-tree-using-2-stack",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 306,
        "name": "Post-order Traversal of Binary Tree using 1 stack",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/postorder-traversal-in-binary-trees",
        "video": "https://youtu.be/NzIGLLwZBS8",
        "practice": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
        "articleOriginal": "https://takeuforward.org/data-structure/post-order-traversal-of-binary-tree/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240713052238/https://takeuforward.org/data-structure/post-order-traversal-of-binary-tree/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 307,
        "name": "Preorder, Inorder, and Postorder Traversal in one Traversal",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/pre-post-inorder-in-one-traversal",
        "video": "https://youtu.be/ySp2epYvgTE",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/preorder-inorder-postorder-traversals-in-one-traversal/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240806124218/https://takeuforward.org/data-structure/preorder-inorder-postorder-traversals-in-one-traversal/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       }
      ]
     },
@@ -4188,13 +4191,13 @@
        "n": 329,
        "name": "Construct the Binary Tree from Postorder and Inorder Traversal",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/construct-a-binary-tree-from-postorder-and-inorder",
        "video": "https://youtu.be/LgLRTaEMRVc",
        "practice": "https://leetcode.com/problems/construct-binary-tree-from-inorder-and-postorder-traversal/",
        "articleOriginal": "https://takeuforward.org/data-structure/construct-binary-tree-from-inorder-and-postorder-traversal/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240623234638/https://takeuforward.org/data-structure/construct-binary-tree-from-inorder-and-postorder-traversal/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 330,
@@ -4309,13 +4312,13 @@
        "n": 338,
        "name": "Floor in a Binary Search Tree",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search-trees/floor-and-ceil-in-a-bst",
        "video": "https://youtu.be/xm_W1ub-K-w",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/binary-search-tree/floor-in-a-binary-search-tree/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240303211827/https://takeuforward.org/binary-search-tree/floor-in-a-binary-search-tree/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 339,
@@ -4385,13 +4388,13 @@
        "n": 346,
        "name": "Merge 2 BST's",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search-trees/binary-search-tree-iterator",
        "video": "https://youtu.be/D2jMcmxU4bs",
        "practice": "https://leetcode.com/problems/binary-search-tree-iterator/",
        "articleOriginal": "https://takeuforward.org/data-structure/bst-iterator",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20251007173524/https://takeuforward.org/data-structure/bst-iterator",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 347,
@@ -4448,13 +4451,13 @@
        "n": 351,
        "name": "Graph Representation | C++",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/introduction-to-graph",
        "video": "https://youtu.be/3oI-34aPMWM",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/graph/graph-representation-in-c/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240811050404/https://takeuforward.org/graph/graph-representation-in-c/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 352,
@@ -4497,13 +4500,13 @@
        "n": 355,
        "name": "DFS",
        "difficulty": "Medium",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/introduction-to-dfs-traversals",
        "video": "https://youtu.be/Qzf1a--rhp8",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/depth-first-search-dfs/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240620121217/https://takeuforward.org/data-structure/depth-first-search-dfs/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       }
      ]
     },
@@ -4558,13 +4561,13 @@
        "n": 360,
        "name": "Cycle Detection in Undirected Graph (bfs)",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/detect-a-cycle-in-an-undirected-graph",
        "video": "https://youtu.be/BPlrALf1LDU",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/detect-cycle-in-an-undirected-graph-using-bfs/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240624010051/https://takeuforward.org/data-structure/detect-cycle-in-an-undirected-graph-using-bfs/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 361,
@@ -4654,25 +4657,25 @@
        "n": 368,
        "name": "Bipartite Graph (DFS)",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/bipartite-graph",
        "video": "https://youtu.be/KG5YFfR0j8A",
        "practice": "https://leetcode.com/problems/is-graph-bipartite/",
        "articleOriginal": "https://takeuforward.org/graph/bipartite-graph-dfs-implementation/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240806124204/https://takeuforward.org/graph/bipartite-graph-dfs-implementation/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 369,
        "name": "Cycle Detection in Directed Graph (DFS)",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/detect-a-cycle-in-a-directed-graph",
        "video": "https://youtu.be/9twcmtQj4DU",
        "practice": "https://leetcode.com/problems/course-schedule-ii/discuss/293048/detecting-cycle-in-directed-graph-problem",
        "articleOriginal": "https://takeuforward.org/data-structure/detect-cycle-in-a-directed-graph-using-dfs-g-19/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240519021613/https://takeuforward.org/data-structure/detect-cycle-in-a-directed-graph-using-dfs-g-19/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       }
      ]
     },
@@ -4683,25 +4686,25 @@
        "n": 370,
        "name": "Topo Sort",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/topological-sort-kahns-algorithm",
        "video": "https://youtu.be/5lZ0iJMrUMk",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/topological-sort-algorithm-dfs-g-21/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240915061418/https://takeuforward.org/data-structure/topological-sort-algorithm-dfs-g-21/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 371,
        "name": "Topological sort or Kahn's algorithm",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/topological-sort-kahns-algorithm",
        "video": "https://youtu.be/5lZ0iJMrUMk",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/topological-sort-algorithm-dfs-g-21/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240915061418/https://takeuforward.org/data-structure/topological-sort-algorithm-dfs-g-21/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 372,
@@ -4796,25 +4799,26 @@
        "n": 379,
        "name": "Djisktra's Algorithm",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/dijkstras-algorithm",
        "video": "https://www.youtube.com/watch?v=rp1SMw7HSO8&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=35",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/dijkstras-algorithm-using-set-g-33/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240824145012/https://takeuforward.org/data-structure/dijkstras-algorithm-using-set-g-33/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 380,
        "name": "Why priority Queue is used in Djisktra's Algorithm",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/dijkstras-algorithm",
        "video": "https://www.youtube.com/watch?v=rp1SMw7HSO8&list=PLgUwDviBIf0oE3gA41TKO2H5bHpPd7fzn&index=35",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/dijkstras-algorithm-using-priority-queue-g-32/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240624011436/https://takeuforward.org/data-structure/dijkstras-algorithm-using-priority-queue-g-32/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28",
+       "articleRelated": true
       },
       {
        "n": 381,
@@ -4933,25 +4937,25 @@
        "n": 390,
        "name": "MST theory",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/mst-theory",
        "video": "https://youtu.be/ZSPjZuZWCME",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/minimum-spanning-tree-theory-g-44/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240424225958/https://takeuforward.org/data-structure/minimum-spanning-tree-theory-g-44/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 391,
        "name": "Prim's Algorithm",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/prims-algorithm",
        "video": "https://youtu.be/mJcZjjKzeqk",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/prims-algorithm-minimum-spanning-tree-c-and-java-g-45/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240424221826/https://takeuforward.org/data-structure/prims-algorithm-minimum-spanning-tree-c-and-java-g-45/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 392,
@@ -5199,13 +5203,13 @@
        "n": 410,
        "name": "Grid Unique Paths : DP on Grids (DP8)",
        "difficulty": "Medium",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/grid-unique-paths",
        "video": "https://www.youtube.com/watch?v=sdE0A2Oxofw",
        "practice": "https://leetcode.com/problems/unique-paths/",
        "articleOriginal": "https://takeuforward.org/data-structure/grid-unique-paths-dp-on-grids-dp8/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240519013335/https://takeuforward.org/data-structure/grid-unique-paths-dp-on-grids-dp8/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 411,
@@ -5336,13 +5340,13 @@
        "n": 421,
        "name": "Minimum Coins (DP - 20)",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/minimum-coins",
        "video": "https://www.youtube.com/watch?v=myPeWb3Y68A",
        "practice": "https://leetcode.com/problems/coin-change/",
        "articleOriginal": "https://takeuforward.org/data-structure/minimum-coins-dp-20/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240626064501/https://takeuforward.org/data-structure/minimum-coins-dp-20/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 422,
@@ -5413,13 +5417,14 @@
        "n": 427,
        "name": "Print Longest Common Subsequence | (DP - 26)",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/longest-common-subsequence",
        "video": "https://youtu.be/-zI4mrF2Pb4",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/print-longest-common-subsequence-dp-26/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240624000924/https://takeuforward.org/data-structure/print-longest-common-subsequence-dp-26/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28",
+       "articleRelated": true
       },
       {
        "n": 428,
@@ -5449,13 +5454,13 @@
        "n": 430,
        "name": "Minimum insertions to make string palindrome | DP-29",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/minimum-insertions-to-make-string-palindrome",
        "video": "https://www.youtube.com/watch?v=xPBLEj41rFU",
        "practice": "https://leetcode.com/problems/minimum-insertion-steps-to-make-a-string-palindrome/",
        "articleOriginal": "https://takeuforward.org/data-structure/minimum-insertions-to-make-string-palindrome-dp-29/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240301234706/https://takeuforward.org/data-structure/minimum-insertions-to-make-string-palindrome-dp-29/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 431,
@@ -5627,13 +5632,13 @@
        "n": 444,
        "name": "Longest Increasing Subsequence |(DP-43)",
        "difficulty": "Medium",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/longest-increasing-subsequence",
        "video": "https://youtu.be/on2hvxBXJH4",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/longest-increasing-subsequence-binary-search-dp-43/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240227104928/https://takeuforward.org/data-structure/longest-increasing-subsequence-binary-search-dp-43/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 445,
@@ -5704,13 +5709,13 @@
        "n": 450,
        "name": "Matrix Chain Multiplication | Bottom-Up|(DP-49)",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/matrix-chain-multiplication",
        "video": "https://youtu.be/pDCXsbAw5Cg",
        "practice": null,
        "articleOriginal": "https://takeuforward.org/data-structure/matrix-chain-multiplication-tabulation-method-dp-49/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240302011530/https://takeuforward.org/data-structure/matrix-chain-multiplication-tabulation-method-dp-49/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 451,
@@ -5781,25 +5786,25 @@
        "n": 456,
        "name": "Maximum Rectangle Area with all 1's|(DP-55)",
        "difficulty": "Hard",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/maximum-rectangles",
        "video": "https://youtu.be/tOylVCugy9k",
        "practice": "https://leetcode.com/problems/maximal-rectangle/",
        "articleOriginal": "https://takeuforward.org/data-structure/maximum-rectangle-area-with-all-1s-dp-on-rectangles-dp-55/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240626064509/https://takeuforward.org/data-structure/maximum-rectangle-area-with-all-1s-dp-on-rectangles-dp-55/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       },
       {
        "n": 457,
        "name": "Count Square Submatrices with All Ones|(DP-56)",
        "difficulty": "Easy",
-       "article": null,
+       "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/count-square-submatrices-with-all-ones",
        "video": "https://youtu.be/auS1fynpnjo",
        "practice": "https://leetcode.com/problems/count-square-submatrices-with-all-ones/",
        "articleOriginal": "https://takeuforward.org/data-structure/count-square-submatrices-with-all-1s-dp-on-rectangles-dp-56/",
-       "articleKind": null,
+       "articleKind": "article",
        "articleArchive": "https://web.archive.org/web/20240519023834/https://takeuforward.org/data-structure/count-square-submatrices-with-all-1s-dp-on-rectangles-dp-56/",
-       "articleChecked": "2026-12-13"
+       "articleChecked": "2026-12-28"
       }
      ]
     }
@@ -5962,7 +5967,7 @@
        "difficulty": "Hard",
        "article": "https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array",
        "video": null,
-       "practice": "https://leetcode.com/problems/implement-strstr/",
+       "practice": "https://leetcode.com/problems/find-the-index-of-the-first-occurrence-in-a-string/",
        "articleOriginal": "https://takeuforward.org/data-structure/kmp-algorithm-or-lps-array",
        "articleKind": "practice",
        "articleArchive": "https://web.archive.org/web/20261213072654/https://takeuforward.org/practice/dsa/kmp-algorithm-or-lps-array",

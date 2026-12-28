@@ -1,4 +1,68 @@
 {
+  "2": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-fundamentals-i-syntax-variables-input-output-and-data-types"
+  },
+  "5": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/array-basics",
+    "articleRelated": true
+  },
+  "6": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-fundamentals-iv-loops-for-while-do-while-nested-loops"
+  },
+  "7": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-fundamentals-iv-loops-for-while-do-while-nested-loops"
+  },
+  "8": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-functions-explained-parameters-return-values-pass-by-reference-and-overloading"
+  },
+  "9": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dsa-learning-resources/time-and-space-complexity-explained-with-examples"
+  },
+  "10": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dsa-learning-resources/patterns-logic-building-for-beginners-with-easy-and-medium-problems"
+  },
+  "11": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dsa-learning-resources/patterns-logic-building-for-beginners-with-hard-problems"
+  },
+  "34": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/c-stl-for-beginners"
+  },
+  "35": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/programming-fundamentals/java-collections-framework-for-beginners-with-examples"
+  },
+  "41": {
+    "article": "https://takeuforward.org/practice/dsa/divisors-of-a-number",
+    "articleKind": "practice"
+  },
+  "43": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/print-name-n-times-using-recursion"
+  },
+  "48": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/factorial-of-a-number"
+  },
+  "73": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-manipulation/single-number-i"
+  },
+  "74": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/sliding-window-and-two-pointers/longest-subarray-with-sum-k"
+  },
+  "79": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/kadanes-algorithm"
+  },
+  "80": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/kadanes-algorithm",
+    "articleRelated": true
+  },
+  "81": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/greedy/best-time-to-buy-and-sell-stock"
+  },
+  "125": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search/painters-partition"
+  },
+  "135": {
+    "article": "https://takeuforward.org/practice/dsa/reverse-words-in-a-given-string",
+    "articleKind": "practice"
+  },
   "138": {
     "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/isomorphic-strings"
   },
@@ -9,48 +73,170 @@
     "article": "https://takeuforward.org/practice/dsa/count-number-of-substring",
     "articleKind": "practice"
   },
+  "155": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/insert-node-before-head-in-doubly-linked-list"
+  },
+  "156": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/delete-head-of-doubly-linked-list"
+  },
+  "158": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/linked-lists/find-middle-of-linked-list"
+  },
   "180": {
     "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/string-to-integer-atoi"
   },
-  "185": {
-    "article": "https://takeuforward.org/practice/dsa/generate-binary-strings-without-consecutive-1s",
-    "articleKind": "practice"
-  },
-  "218": {
-    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/prime-factorisation-of-a-number"
-  },
-  "267": {
-    "article": "https://takeuforward.org/practice/dsa/check-if-an-array-represents-a-min-heap-",
-    "articleKind": "practice"
-  },
-  "292": {
-    "article": "https://takeuforward.org/blogs/operating-system/lru-page-replacement-algorithm"
-  },
-  "465": {
-    "article": "https://takeuforward.org/practice/dsa/minimum-number-of-bracket-reversals-to-make-an-expression-balanced",
-    "articleKind": "practice"
+  "181": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/fast-power-one-shot-binary-exponentiation-modular-exponentiation-and-powx-n"
   },
   "183": {
     "article": "https://takeuforward.org/practice/dsa/sort-a-stack",
     "articleKind": "practice",
     "articleRelated": true
   },
+  "185": {
+    "article": "https://takeuforward.org/practice/dsa/generate-binary-strings-without-consecutive-1s",
+    "articleKind": "practice"
+  },
   "188": {
     "article": "https://takeuforward.org/practice/dsa/power-set",
     "articleKind": "practice",
     "articleRelated": true
   },
+  "203": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/recursion-and-backtracking/sudoku-solver"
+  },
+  "210": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/bit-manipulation/set-the-rightmost-unset-bit"
+  },
+  "218": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/prime-factorisation-of-a-number"
+  },
+  "222": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/maths-and-number-theory/fast-power-one-shot-binary-exponentiation-modular-exponentiation-and-powx-n"
+  },
   "265": {
     "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-heap",
     "articleRelated": true
+  },
+  "267": {
+    "article": "https://takeuforward.org/practice/dsa/check-if-an-array-represents-a-min-heap-",
+    "articleKind": "practice"
+  },
+  "270": {
+    "article": "https://takeuforward.org/practice/dsa/kth-smallest-element-in-an-array",
+    "articleKind": "practice"
+  },
+  "292": {
+    "article": "https://takeuforward.org/blogs/operating-system/lru-page-replacement-algorithm"
+  },
+  "293": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/arrays/insert-interval",
+    "articleArchive": null
+  },
+  "297": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/binary-tree-data-structure",
+    "articleRelated": true
+  },
+  "298": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/pre-post-inorder-in-one-traversal"
+  },
+  "300": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/inorder-traversal-in-binary-trees"
+  },
+  "303": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/preorder-traversal-in-binary-trees"
+  },
+  "304": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/inorder-traversal-in-binary-trees"
+  },
+  "305": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/postorder-traversal-in-binary-trees"
+  },
+  "306": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/postorder-traversal-in-binary-trees"
+  },
+  "307": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/pre-post-inorder-in-one-traversal"
+  },
+  "329": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/trees/construct-a-binary-tree-from-postorder-and-inorder"
   },
   "336": {
     "article": "https://takeuforward.org/practice/dsa/minimum-and-maximum-in-bst",
     "articleKind": "practice",
     "articleRelated": true
   },
+  "338": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search-trees/floor-and-ceil-in-a-bst"
+  },
+  "346": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/binary-search-trees/binary-search-tree-iterator"
+  },
+  "351": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/introduction-to-graph"
+  },
   "352": {
     "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/introduction-to-graph",
     "articleRelated": true
+  },
+  "355": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/introduction-to-dfs-traversals"
+  },
+  "360": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/detect-a-cycle-in-an-undirected-graph"
+  },
+  "368": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/bipartite-graph"
+  },
+  "369": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/detect-a-cycle-in-a-directed-graph"
+  },
+  "370": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/topological-sort-kahns-algorithm"
+  },
+  "371": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/topological-sort-kahns-algorithm"
+  },
+  "379": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/dijkstras-algorithm"
+  },
+  "380": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/dijkstras-algorithm",
+    "articleRelated": true
+  },
+  "390": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/mst-theory"
+  },
+  "391": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/graphs/prims-algorithm"
+  },
+  "410": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/grid-unique-paths"
+  },
+  "421": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/minimum-coins"
+  },
+  "427": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/longest-common-subsequence",
+    "articleRelated": true
+  },
+  "430": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/minimum-insertions-to-make-string-palindrome"
+  },
+  "444": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/longest-increasing-subsequence"
+  },
+  "450": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/matrix-chain-multiplication"
+  },
+  "456": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/stacks-and-queues/maximum-rectangles"
+  },
+  "457": {
+    "article": "https://takeuforward.org/blogs/data-structure-and-algorithm/dynamic-programming/count-square-submatrices-with-all-ones"
+  },
+  "465": {
+    "article": "https://takeuforward.org/practice/dsa/minimum-number-of-bracket-reversals-to-make-an-expression-balanced",
+    "articleKind": "practice"
   }
 }
