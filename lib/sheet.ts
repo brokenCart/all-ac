@@ -15,6 +15,7 @@
  */
 import striverA2Z from "@/data/sheets/core/striver-a2z.json";
 import neetcode150 from "@/data/sheets/core/neetcode-150.json";
+import loveBabbar450 from "@/data/sheets/core/love-babbar-450.json";
 import cses from "@/data/sheets/core/cses.json";
 import cp31 from "@/data/sheets/core/cp-31.json";
 import atcoderDp from "@/data/sheets/core/atcoder-dp.json";
@@ -177,9 +178,10 @@ function slugMatch(name: string, slug: string): number {
  * page (A2Z links iterative, recursive and Morris inorder traversal all to LeetCode's inorder
  * problem). Within a sheet, the entry whose name best matches the link keeps the shared key, and so
  * matches other sheets; entries with the same name share it too. The rest get their own key, so
- * ticking one technique doesn't tick the others.
+ * ticking one technique doesn't tick the others. With `repeats`, entries sharing a link are the same
+ * problem listed again under another name, and all share the key.
  */
-function assignKeys(id: string, raw: RawSheet): Map<number, string> {
+function assignKeys(id: string, raw: RawSheet, repeats: boolean): Map<number, string> {
   const byLink = new Map<string, { n: number; name: string; slug: string }[]>();
   const keys = new Map<number, string>();
   for (const st of raw.steps)
@@ -196,7 +198,7 @@ function assignKeys(id: string, raw: RawSheet): Map<number, string> {
   for (const [key, entries] of byLink) {
     let best = entries[0];
     for (const e of entries) if (slugMatch(e.name, e.slug) > slugMatch(best.name, best.slug)) best = e;
-    for (const e of entries) keys.set(e.n, e === best || sameName(e.name, best.name) ? key : `${id}:${e.n}`);
+    for (const e of entries) keys.set(e.n, repeats || e === best || sameName(e.name, best.name) ? key : `${id}:${e.n}`);
   }
   return keys;
 }
@@ -208,11 +210,13 @@ function buildSheet(opts: {
   raw: RawSheet;
   loadLinks: Sheet["loadLinks"];
   stepNames?: Record<number, string>;
+  /** Entries sharing a practice link are one problem listed again, not variants of it (see assignKeys). */
+  repeats?: boolean;
 }): Sheet {
-  const { id, name, about, raw, loadLinks, stepNames = {} } = opts;
+  const { id, name, about, raw, loadLinks, stepNames = {}, repeats = false } = opts;
   const rawProblems = raw.steps.flatMap((st) => st.sections.flatMap((sec) => sec.problems));
   const levelled = rawProblems.some((p) => p.rating != null || !!normDifficulty(p.difficulty));
-  const keys = assignKeys(id, raw);
+  const keys = assignKeys(id, raw, repeats);
   const steps = raw.steps.map<Step>((st) => {
     const sections = st.sections.map((sec) => ({
       title: sec.title,
@@ -320,6 +324,15 @@ export const SHEETS: Sheet[] = [
     about: "the leetcode problems behind neetcode's interview patterns",
     raw: neetcode150 as RawSheet,
     loadLinks: () => import("@/data/sheets/links/neetcode-150.json"),
+  }),
+  buildSheet({
+    id: "babbar450",
+    name: "Love Babbar 450",
+    about: "love babbar's dsa cracker sheet for placements, by topic",
+    raw: loveBabbar450 as RawSheet,
+    loadLinks: () => import("@/data/sheets/links/love-babbar-450.json"),
+    stepNames: { 1: "arrays", 3: "strings", 5: "linked list", 12: "graphs", 13: "tries" },
+    repeats: true, // it lists Kadane's algorithm three times, edit distance twice, …
   }),
   buildSheet({
     id: "cses",

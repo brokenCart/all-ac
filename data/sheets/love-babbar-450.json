@@ -1,0 +1,4254 @@
+{
+ "sheet": "Love Babbar 450",
+ "source": "https://www.geeksforgeeks.org/dsa/dsa-sheet-by-love-babbar/",
+ "total": 448,
+ "steps": [
+  {
+   "n": 1,
+   "title": "Array",
+   "sections": [
+    {
+     "title": "Array",
+     "problems": [
+      {
+       "n": 1,
+       "name": "Reverse an Array/String",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/reverse-an-array/1",
+       "article": "https://www.geeksforgeeks.org/dsa/program-to-reverse-an-array/",
+       "video": null
+      },
+      {
+       "n": 2,
+       "name": "Find the maximum and minimum element in an array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-minimum-and-maximum-element-in-an-array4428/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-and-minimum-in-an-array/",
+       "video": null
+      },
+      {
+       "n": 3,
+       "name": "Find the \"Kth\" max and min element of an array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/kth-smallest-element5635/1",
+       "article": "https://www.geeksforgeeks.org/dsa/kth-smallest-largest-element-in-unsorted-array-expected-linear-time/",
+       "video": null
+      },
+      {
+       "n": 4,
+       "name": "Given an array which consists of only 0, 1 and 2. Sort the array without using any sorting algo",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/sort-colors/",
+       "article": "https://www.geeksforgeeks.org/dsa/sort-an-array-of-0s-1s-and-2s/",
+       "video": null
+      },
+      {
+       "n": 5,
+       "name": "Move all the negative elements to one side of the array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/move-all-negative-elements-to-end1813/1",
+       "article": "https://www.geeksforgeeks.org/dsa/move-negative-numbers-beginning-positive-end-constant-extra-space/",
+       "video": null
+      },
+      {
+       "n": 6,
+       "name": "Find the Union and Intersection of the two sorted arrays",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/union-of-two-arrays3538/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-union-and-intersection-of-two-unsorted-arrays/",
+       "video": null
+      },
+      {
+       "n": 7,
+       "name": "Write a program to cyclically rotate an array by one",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/cyclically-rotate-an-array-by-one2614/1",
+       "article": "https://www.geeksforgeeks.org/dsa/c-program-cyclically-rotate-array-one/",
+       "video": null
+      },
+      {
+       "n": 8,
+       "name": "Find Largest sum contiguous Subarray",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://leetcode.com/problems/maximum-subarray/",
+       "article": "https://www.geeksforgeeks.org/dsa/largest-sum-contiguous-subarray/",
+       "video": null
+      },
+      {
+       "n": 9,
+       "name": "Minimize the maximum difference between heights",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://www.geeksforgeeks.org/problems/minimize-the-heights3351/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimize-the-maximum-difference-between-the-heights/",
+       "video": null
+      },
+      {
+       "n": 10,
+       "name": "Minimum no. of Jumps to reach end of an array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/jump-game-ii/",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-number-jumps-reach-endset-2on-solution/",
+       "video": null
+      },
+      {
+       "n": 11,
+       "name": "Find duplicate in an array of N+1 Integers",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/find-the-duplicate-number/",
+       "article": "https://www.geeksforgeeks.org/dsa/find-duplicates-in-on-time-and-constant-extra-space/",
+       "video": null
+      },
+      {
+       "n": 12,
+       "name": "Merge 2 sorted arrays without using Extra space",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/merge-two-sorted-arrays-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/merge-two-sorted-arrays/",
+       "video": null
+      },
+      {
+       "n": 13,
+       "name": "Kadane's Algo",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://leetcode.com/problems/maximum-subarray/",
+       "article": "https://www.geeksforgeeks.org/dsa/largest-sum-contiguous-subarray/",
+       "video": null
+      },
+      {
+       "n": 14,
+       "name": "Merge Intervals",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/merge-intervals/",
+       "article": "https://www.geeksforgeeks.org/dsa/merging-intervals/",
+       "video": null
+      },
+      {
+       "n": 15,
+       "name": "Next Permutation",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/next-permutation/",
+       "article": "https://www.geeksforgeeks.org/cpp/lexicographically-next-permutation-in-cpp/",
+       "video": null
+      },
+      {
+       "n": 16,
+       "name": "Count Inversion",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/inversion-count-in-array-using-merge-sort/",
+       "video": null
+      },
+      {
+       "n": 17,
+       "name": "Best time to buy and Sell stock",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock/",
+       "article": "https://www.geeksforgeeks.org/dsa/best-time-to-buy-and-sell-stock/",
+       "video": null
+      },
+      {
+       "n": 18,
+       "name": "Find all pairs on integer array whose sum is equal to given number",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/count-pairs-with-given-sum5022/1",
+       "article": "https://www.geeksforgeeks.org/dsa/count-pairs-with-given-sum/",
+       "video": null
+      },
+      {
+       "n": 19,
+       "name": "Find common elements In 3 sorted arrays",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/common-elements1132/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-common-elements-three-sorted-arrays/",
+       "video": null
+      },
+      {
+       "n": 20,
+       "name": "Rearrange the array in alternating positive and negative items with O(1) extra space",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/-rearrange-array-alternately-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/rearrange-array-alternating-positive-negative-items-o1-extra-space/",
+       "video": null
+      },
+      {
+       "n": 21,
+       "name": "Find if there is any subarray with sum equal to 0",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/subarray-with-0-sum-1587115621/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-if-there-is-a-subarray-with-0-sum/",
+       "video": null
+      },
+      {
+       "n": 22,
+       "name": "Find factorial of a large number",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/factorials-of-large-numbers2508/1",
+       "article": "https://www.geeksforgeeks.org/dsa/factorial-large-number/",
+       "video": null
+      },
+      {
+       "n": 23,
+       "name": "Find maximum product subarray",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/maximum-product-subarray/",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-product-subarray-set-3/",
+       "video": null
+      },
+      {
+       "n": 24,
+       "name": "Find longest consecutive subsequence",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/longest-consecutive-sequence/",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-consecutive-subsequence/",
+       "video": null
+      },
+      {
+       "n": 25,
+       "name": "Given an array of size n and a number k, fin all elements that appear more than \" n/k \" times",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/count-element-occurences/1",
+       "article": "https://www.geeksforgeeks.org/dsa/given-an-array-of-of-size-n-finds-all-the-elements-that-appear-more-than-nk-times/",
+       "video": null
+      },
+      {
+       "n": 26,
+       "name": "Maximum profit by buying and selling a share at most twice",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-profit-by-buying-and-selling-a-share-at-most-twice/",
+       "video": null
+      },
+      {
+       "n": 27,
+       "name": "Find whether an array is a subset of another array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/array-subset-of-another-array2317/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-whether-an-array-is-subset-of-another-array-set-1/",
+       "video": null
+      },
+      {
+       "n": 28,
+       "name": "Find the triplet that sum to a given value",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/triplet-sum-in-array-1587115621/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-a-triplet-that-sum-to-a-given-value/",
+       "video": null
+      },
+      {
+       "n": 29,
+       "name": "Trapping Rain water problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/trapping-rain-water/",
+       "article": "https://www.geeksforgeeks.org/dsa/trapping-rain-water/",
+       "video": null
+      },
+      {
+       "n": 30,
+       "name": "Chocolate Distribution problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/chocolate-distribution-problem3825/1",
+       "article": "https://www.geeksforgeeks.org/dsa/chocolate-distribution-problem/",
+       "video": null
+      },
+      {
+       "n": 31,
+       "name": "Smallest Subarray with sum greater than a given value",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/smallest-subarray-with-sum-greater-than-x5651/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-length-subarray-sum-greater-given-value/",
+       "video": null
+      },
+      {
+       "n": 32,
+       "name": "Three way partitioning of an array around a given value",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/three-way-partitioning/1",
+       "article": "https://www.geeksforgeeks.org/dsa/three-way-partitioning-of-an-array-around-a-given-range/",
+       "video": null
+      },
+      {
+       "n": 33,
+       "name": "Minimum swaps required bring elements less equal K together",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-swaps-required-to-bring-all-elements-less-than-or-equal-to-k-together4847/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-swaps-required-bring-elements-less-equal-k-together/",
+       "video": null
+      },
+      {
+       "n": 34,
+       "name": "Minimum no. of operations required to make an array palindrome",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/palindromic-array-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/check-if-all-elements-of-the-array-are-palindrome-or-not/",
+       "video": null
+      },
+      {
+       "n": 35,
+       "name": "Median of 2 sorted arrays of equal size",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-the-median0527/1",
+       "article": "https://www.geeksforgeeks.org/dsa/median-of-two-sorted-arrays/",
+       "video": null
+      },
+      {
+       "n": 36,
+       "name": "Median of 2 sorted arrays of different size",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/median-of-two-sorted-arrays/",
+       "article": "https://www.geeksforgeeks.org/dsa/median-of-two-sorted-arrays-of-different-sizes/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "title": "Matrix",
+   "sections": [
+    {
+     "title": "Matrix",
+     "problems": [
+      {
+       "n": 37,
+       "name": "Spiral traversal on a Matrix",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/spiral-matrix/",
+       "article": "https://www.geeksforgeeks.org/dsa/print-a-given-matrix-in-spiral-form/",
+       "video": null
+      },
+      {
+       "n": 38,
+       "name": "Search an element in a Matrix",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/search-a-2d-matrix/",
+       "article": "https://www.geeksforgeeks.org/dsa/search-in-row-wise-and-column-wise-sorted-matrix/",
+       "video": null
+      },
+      {
+       "n": 39,
+       "name": "Find median in a row wise sorted matrix",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/median-in-a-row-wise-sorted-matrix1527/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-median-row-wise-sorted-matrix/",
+       "video": null
+      },
+      {
+       "n": 40,
+       "name": "Find row with maximum no. of 1's",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/row-with-max-1s0023/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-the-row-with-maximum-number-1s/",
+       "video": null
+      },
+      {
+       "n": 41,
+       "name": "Print elements in sorted order using row-column wise sorted matrix",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/sorted-matrix2333/1",
+       "article": "https://www.geeksforgeeks.org/dsa/print-elements-sorted-order-row-column-wise-sorted-matrix/",
+       "video": null
+      },
+      {
+       "n": 42,
+       "name": "Maximum size rectangle",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/maximal-rectangle/",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-size-rectangle-binary-sub-matrix-1s/",
+       "video": null
+      },
+      {
+       "n": 43,
+       "name": "Find a specific pair in matrix",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/find-a-specific-pair-in-matrix/",
+       "video": null
+      },
+      {
+       "n": 44,
+       "name": "Rotate matrix by 90 degrees",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/rotate-image/",
+       "article": "https://www.geeksforgeeks.org/dsa/rotate-a-matrix-by-90-degree-in-clockwise-direction-without-using-any-extra-space/",
+       "video": null
+      },
+      {
+       "n": 45,
+       "name": "Kth smallest element in a row-column wise sorted matrix",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/kth-element-in-matrix/1",
+       "article": "https://www.geeksforgeeks.org/dsa/kth-smallest-element-in-a-row-wise-and-column-wise-sorted-2d-array/",
+       "video": null
+      },
+      {
+       "n": 46,
+       "name": "Common elements in all rows of a given matrix",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/common-elements-in-all-rows-of-a-given-matrix/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "title": "String",
+   "sections": [
+    {
+     "title": "String",
+     "problems": [
+      {
+       "n": 47,
+       "name": "Reverse a String",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/reverse-string/",
+       "article": "https://www.geeksforgeeks.org/dsa/reverse-a-string/",
+       "video": null
+      },
+      {
+       "n": 48,
+       "name": "Check whether a String is Palindrome or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/palindrome-string0817/1",
+       "article": "https://www.geeksforgeeks.org/c/c-program-check-given-string-palindrome/",
+       "video": null
+      },
+      {
+       "n": 49,
+       "name": "Find Duplicate characters in a string",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/print-all-the-duplicates-in-the-input-string/",
+       "video": null
+      },
+      {
+       "n": 50,
+       "name": "Why strings are immutable in Java?",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/java/java-string-is-immutable-what-exactly-is-the-meaning/",
+       "video": null
+      },
+      {
+       "n": 51,
+       "name": "Write a Code to check whether one string is a rotation of another",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/rotate-string/",
+       "article": "https://www.geeksforgeeks.org/dsa/a-program-to-check-if-strings-are-rotations-of-each-other/",
+       "video": null
+      },
+      {
+       "n": 52,
+       "name": "Write a Program to check whether a string is a valid shuffle of two strings or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/check-if-the-given-string-is-shuffled-substring-of-another-string/",
+       "video": null
+      },
+      {
+       "n": 53,
+       "name": "Count and Say problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/count-and-say/",
+       "article": "https://www.geeksforgeeks.org/dsa/look-and-say-sequence/",
+       "video": null
+      },
+      {
+       "n": 54,
+       "name": "Write a program to find the longest Palindrome in a string.[ Longest palindromic Substring]",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/longest-palindromic-substring/",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-palindromic-substring-using-dynamic-programming-2/",
+       "video": null
+      },
+      {
+       "n": 55,
+       "name": "Find Longest Recurring Subsequence in String",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/longest-repeating-subsequence2004/1",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-repeating-subsequence/",
+       "video": null
+      },
+      {
+       "n": 56,
+       "name": "Print all Subsequences of a string",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/power-set4302/1",
+       "article": "https://www.geeksforgeeks.org/dsa/print-subsequences-string/",
+       "video": null
+      },
+      {
+       "n": 57,
+       "name": "Print all the permutations of the given string",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/permutations-of-a-given-string2041/1",
+       "article": "https://www.geeksforgeeks.org/dsa/write-a-c-program-to-print-all-permutations-of-a-given-string/",
+       "video": null
+      },
+      {
+       "n": 58,
+       "name": "Split the Binary string into two substring with equal 0\u2019s and 1\u2019s",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/split-the-binary-string-into-substrings-with-equal-number-of-0s-and-1s/1",
+       "article": "https://www.geeksforgeeks.org/dsa/split-the-binary-string-into-substrings-with-equal-number-of-0s-and-1s/",
+       "video": null
+      },
+      {
+       "n": 59,
+       "name": "Word Wrap Problem",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://www.geeksforgeeks.org/problems/word-wrap1646/1",
+       "article": "https://www.geeksforgeeks.org/dsa/word-wrap-problem-dp-19/",
+       "video": null
+      },
+      {
+       "n": 60,
+       "name": "EDIT Distance",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://leetcode.com/problems/edit-distance/",
+       "article": "https://www.geeksforgeeks.org/dsa/edit-distance-dp-5/",
+       "video": null
+      },
+      {
+       "n": 61,
+       "name": "Find next greater number with same set of digits",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://www.geeksforgeeks.org/problems/next-permutation5226/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-next-greater-number-set-digits/",
+       "video": null
+      },
+      {
+       "n": 62,
+       "name": "Balanced Parenthesis problem",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://leetcode.com/problems/valid-parentheses/",
+       "article": "https://www.geeksforgeeks.org/dsa/check-for-balanced-parentheses-in-an-expression/",
+       "video": null
+      },
+      {
+       "n": 63,
+       "name": "Word break Problem",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://leetcode.com/problems/word-break/",
+       "article": "https://www.geeksforgeeks.org/dsa/word-break-problem-dp-32/",
+       "video": null
+      },
+      {
+       "n": 64,
+       "name": "Rabin Karp Algorithm",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/search-pattern-rabin-karp-algorithm--141631/1",
+       "article": "https://www.geeksforgeeks.org/dsa/rabin-karp-algorithm-for-pattern-searching/",
+       "video": null
+      },
+      {
+       "n": 65,
+       "name": "KMP Algorithm",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/longest-prefix-suffix2527/1",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-prefix-also-suffix/",
+       "video": null
+      },
+      {
+       "n": 66,
+       "name": "Convert a Sentence into its equivalent mobile numeric keypad sequence",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/convert-a-sentence-into-its-equivalent-mobile-numeric-keypad-sequence0547/1",
+       "article": "https://www.geeksforgeeks.org/dsa/convert-sentence-equivalent-mobile-numeric-keypad-sequence/",
+       "video": null
+      },
+      {
+       "n": 67,
+       "name": "Minimum number of bracket reversals needed to make an expression balanced",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/count-the-reversals0401/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-number-of-bracket-reversals-needed-to-make-an-expression-balanced/",
+       "video": null
+      },
+      {
+       "n": 68,
+       "name": "Count All Palindromic Subsequence in a given String",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/count-palindromic-subsequences/1",
+       "article": "https://www.geeksforgeeks.org/dsa/count-palindromic-subsequence-given-string/",
+       "video": null
+      },
+      {
+       "n": 69,
+       "name": "Count of number of given string in 2D character array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/count-occurences-of-a-given-word-in-a-2-d-array/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-count-number-given-string-present-2d-character-array/",
+       "video": null
+      },
+      {
+       "n": 70,
+       "name": "Search a Word in a 2D Grid of characters",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-the-string-in-grid0111/1",
+       "article": "https://www.geeksforgeeks.org/dsa/search-a-word-in-a-2d-grid-of-characters/",
+       "video": null
+      },
+      {
+       "n": 71,
+       "name": "Boyer Moore Algorithm for Pattern Searching",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/pattern-searching5231/1",
+       "article": "https://www.geeksforgeeks.org/dsa/boyer-moore-algorithm-for-pattern-searching/",
+       "video": null
+      },
+      {
+       "n": 72,
+       "name": "Converting Roman Numerals to Decimal",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/roman-to-integer/",
+       "article": "https://www.geeksforgeeks.org/dsa/roman-number-to-integer/",
+       "video": null
+      },
+      {
+       "n": 73,
+       "name": "Longest Common Prefix",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/longest-common-prefix/",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-common-prefix-using-word-by-word-matching/",
+       "video": null
+      },
+      {
+       "n": 74,
+       "name": "Number of flips to make binary string alternate",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/min-number-of-flips3210/1",
+       "article": "https://www.geeksforgeeks.org/dsa/number-flips-make-binary-string-alternate/",
+       "video": null
+      },
+      {
+       "n": 75,
+       "name": "Find the first repeated word in string",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/find-first-repeated-word-string/",
+       "video": null
+      },
+      {
+       "n": 76,
+       "name": "Minimum number of swaps for bracket balancing",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-swaps-for-bracket-balancing2704/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-swaps-bracket-balancing/",
+       "video": null
+      },
+      {
+       "n": 77,
+       "name": "Find the longest common subsequence between two strings",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/longest-common-subsequence/",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-common-subsequence-dp-4/",
+       "video": null
+      },
+      {
+       "n": 78,
+       "name": "Program to generate all possible valid IP addresses from given string",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/generate-ip-addresses/1",
+       "article": "https://www.geeksforgeeks.org/dsa/program-generate-possible-valid-ip-addresses-given-string/",
+       "video": null
+      },
+      {
+       "n": 79,
+       "name": "Write a program to find the smallest window that contains all characters of string itself",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/smallest-distant-window3132/1",
+       "article": "https://www.geeksforgeeks.org/dsa/smallest-window-contains-characters-string/",
+       "video": null
+      },
+      {
+       "n": 80,
+       "name": "Rearrange characters in a string such that no two adjacent are same",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/rearrange-characters4649/1",
+       "article": "https://www.geeksforgeeks.org/dsa/rearrange-characters-string-no-two-adjacent/",
+       "video": null
+      },
+      {
+       "n": 81,
+       "name": "Minimum characters to be added at front to make string palindrome",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/form-a-palindrome1455/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-characters-added-front-make-string-palindrome/",
+       "video": null
+      },
+      {
+       "n": 82,
+       "name": "Given a sequence of words, print all anagrams together",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/group-anagrams/",
+       "article": "https://www.geeksforgeeks.org/dsa/given-a-sequence-of-words-print-all-anagrams-together-using-stl/",
+       "video": null
+      },
+      {
+       "n": 83,
+       "name": "Find the smallest window in a string containing all characters of another string",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/minimum-window-substring/",
+       "article": "https://www.geeksforgeeks.org/dsa/find-the-smallest-window-in-a-string-containing-all-characters-of-another-string/",
+       "video": null
+      },
+      {
+       "n": 84,
+       "name": "Recursively remove all adjacent duplicates",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/recursively-remove-all-adjacent-duplicates0744/1",
+       "article": "https://www.geeksforgeeks.org/dsa/remove-consecutive-duplicates-string/",
+       "video": null
+      },
+      {
+       "n": 85,
+       "name": "String matching where one string contains wildcard characters",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/wildcard-matching/",
+       "article": "https://www.geeksforgeeks.org/dsa/wildcard-character-matching/",
+       "video": null
+      },
+      {
+       "n": 86,
+       "name": "Function to find Number of customers who could not get a computer",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/unoccupied-computers-1646661078/1",
+       "article": "https://www.geeksforgeeks.org/dsa/function-to-find-number-of-customers-who-could-not-get-a-computer/",
+       "video": null
+      },
+      {
+       "n": 87,
+       "name": "Transform One String to Another using Minimum Number of Given Operation",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/transform-string5648/1",
+       "article": "https://www.geeksforgeeks.org/dsa/transform-one-string-to-another-using-minimum-number-of-given-operation/",
+       "video": null
+      },
+      {
+       "n": 88,
+       "name": "Check if two given strings are isomorphic to each other",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/isomorphic-strings/",
+       "article": "https://www.geeksforgeeks.org/dsa/check-if-two-given-strings-are-isomorphic-to-each-other/",
+       "video": null
+      },
+      {
+       "n": 89,
+       "name": "Recursively print all sentences that can be formed from list of word lists",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/recursively-print-all-sentences-that-can-be-formed-from-list-of-word-lists/1",
+       "article": "https://www.geeksforgeeks.org/dsa/recursively-print-all-sentences-that-can-be-formed-from-list-of-word-lists/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "title": "Searching & Sorting",
+   "sections": [
+    {
+     "title": "Searching & Sorting",
+     "problems": [
+      {
+       "n": 90,
+       "name": "Find first and last positions of an element in a sorted array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/find-first-and-last-position-of-element-in-sorted-array/",
+       "article": "https://www.geeksforgeeks.org/dsa/find-first-and-last-positions-of-an-element-in-a-sorted-array/",
+       "video": null
+      },
+      {
+       "n": 91,
+       "name": "Find a Fixed Point (Value equal to index) in a given array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/value-equal-to-index-value1330/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-a-fixed-point-in-a-given-array/",
+       "video": null
+      },
+      {
+       "n": 92,
+       "name": "Search in a rotated sorted array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/search-in-rotated-sorted-array/",
+       "article": "https://www.geeksforgeeks.org/dsa/search-an-element-in-a-sorted-and-pivoted-array/",
+       "video": null
+      },
+      {
+       "n": 93,
+       "name": "Square root of an integer",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/square-root/1",
+       "article": "https://www.geeksforgeeks.org/dsa/square-root-of-an-integer/",
+       "video": null
+      },
+      {
+       "n": 94,
+       "name": "Maximum and minimum of an array using minimum number of comparisons",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-minimum-and-maximum-element-in-an-array4428/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-and-minimum-in-an-array/",
+       "video": null
+      },
+      {
+       "n": 95,
+       "name": "Optimum location of point to minimize total distance",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/optimum-location-of-point-to-minimize-total-distance/0",
+       "article": "https://www.geeksforgeeks.org/dsa/optimum-location-point-minimize-total-distance/",
+       "video": null
+      },
+      {
+       "n": 96,
+       "name": "Find the repeating and the missing",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-missing-and-repeating2512/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-a-repeating-and-a-missing-number/",
+       "video": null
+      },
+      {
+       "n": 97,
+       "name": "Find majority element",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/majority-element/",
+       "article": "https://www.geeksforgeeks.org/dsa/majority-element/",
+       "video": null
+      },
+      {
+       "n": 98,
+       "name": "Searching in an array where adjacent differ by at most k",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/searching-in-an-array-where-adjacent-differ-by-at-most-k0456/1",
+       "article": "https://www.geeksforgeeks.org/dsa/searching-array-adjacent-differ-k/",
+       "video": null
+      },
+      {
+       "n": 99,
+       "name": "Find a pair with a given difference",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-pair-given-difference1559/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-a-pair-with-the-given-difference/",
+       "video": null
+      },
+      {
+       "n": 100,
+       "name": "Find four elements that sum to a given value",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/4sum/",
+       "article": "https://www.geeksforgeeks.org/dsa/find-four-numbers-with-sum-equal-to-given-sum/",
+       "video": null
+      },
+      {
+       "n": 101,
+       "name": "Maximum sum such that no 2 elements are adjacent",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/house-robber/",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-sum-such-that-no-two-elements-are-adjacent/",
+       "video": null
+      },
+      {
+       "n": 102,
+       "name": "Count triplet with sum smaller than a given value",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/count-triplets-with-sum-smaller-than-x5549/1",
+       "article": "https://www.geeksforgeeks.org/dsa/count-triplets-with-sum-smaller-than-a-given-value/",
+       "video": null
+      },
+      {
+       "n": 103,
+       "name": "Merge 2 sorted arrays",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/merge-two-sorted-arrays-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/merge-two-sorted-arrays-o1-extra-space/",
+       "video": null
+      },
+      {
+       "n": 104,
+       "name": "print all subarrays with 0 sum",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/zero-sum-subarrays/1",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 105,
+       "name": "Product array Puzzle",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/product-of-array-except-self/",
+       "article": "https://www.geeksforgeeks.org/dsa/product-array-puzzle-set-2-o1-space/",
+       "video": null
+      },
+      {
+       "n": 106,
+       "name": "Sort array according to count of set bits",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/sort-by-set-bit-count1153/1",
+       "article": "https://www.geeksforgeeks.org/dsa/sort-array-according-count-set-bits/",
+       "video": null
+      },
+      {
+       "n": 107,
+       "name": "Minimum no. of swaps required to sort the array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-swaps/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-number-swaps-required-sort-array/",
+       "video": null
+      },
+      {
+       "n": 108,
+       "name": "Bishu and Soldiers",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.hackerearth.com/problem/algorithm/bishu-and-soldiers-227/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 109,
+       "name": "Rasta and Kheshtak",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.hackerearth.com/practice/algorithms/searching/binary-search/practice-problems/algorithm/rasta-and-kheshtak/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 110,
+       "name": "Kth smallest number again",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-k-th-smallest-element-in-given-n-ranges/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-k-th-smallest-element-in-given-n-ranges/",
+       "video": null
+      },
+      {
+       "n": 111,
+       "name": "Find pivot element in a sorted array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/find-minimum-in-rotated-sorted-array/",
+       "article": "https://www.geeksforgeeks.org/dsa/find-minimum-element-in-a-sorted-and-rotated-array/",
+       "video": null
+      },
+      {
+       "n": 112,
+       "name": "K-th Element of Two Sorted Arrays",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/k-th-element-of-two-sorted-array1317/1",
+       "article": "https://www.geeksforgeeks.org/dsa/k-th-element-two-sorted-arrays/",
+       "video": null
+      },
+      {
+       "n": 113,
+       "name": "Aggressive cows",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/aggressive-cows/1",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 114,
+       "name": "Book Allocation Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/allocate-minimum-number-of-pages0937/1",
+       "article": "https://www.geeksforgeeks.org/dsa/allocate-minimum-number-pages/",
+       "video": null
+      },
+      {
+       "n": 115,
+       "name": "EKOSPOJ",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.spoj.com/problems/EKO/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 116,
+       "name": "Job Scheduling Algo",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/weighted-job-scheduling-log-n-time/",
+       "video": null
+      },
+      {
+       "n": 117,
+       "name": "Missing Number in AP",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/arithmetic-number2815/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-missing-number-arithmetic-progression/",
+       "video": null
+      },
+      {
+       "n": 118,
+       "name": "Smallest number with atleast n trailing zeroes in factorial",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/smallest-factorial-number5929/1",
+       "article": "https://www.geeksforgeeks.org/dsa/smallest-number-least-n-trailing-zeroes-factorial/",
+       "video": null
+      },
+      {
+       "n": 119,
+       "name": "Painters Partition Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/the-painters-partition-problem1535/1",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 120,
+       "name": "ROTI-Prata SPOJ",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.spoj.com/problems/PRATA/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 121,
+       "name": "DoubleHelix SPOJ",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.spoj.com/problems/ANARC05B/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 122,
+       "name": "Subset Sums",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.spoj.com/problems/SUBSUMS/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 123,
+       "name": "Find the inversion count",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/inversion-of-array-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/inversion-count-in-array-using-merge-sort/",
+       "video": null
+      },
+      {
+       "n": 124,
+       "name": "Implement Merge-sort in-place",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/in-place-merge-sort/",
+       "video": null
+      },
+      {
+       "n": 125,
+       "name": "Partitioning and Sorting Arrays with Many Repeated Entries",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.baeldung.com/java-sorting-arrays-with-repeated-entries",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "title": "LinkedList",
+   "sections": [
+    {
+     "title": "LinkedList",
+     "problems": [
+      {
+       "n": 126,
+       "name": "Write a Program to reverse the Linked List. (Both Iterative and recursive)",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/reverse-linked-list/",
+       "article": "https://www.geeksforgeeks.org/dsa/reverse-a-linked-list/",
+       "video": null
+      },
+      {
+       "n": 127,
+       "name": "Reverse a Linked List in group of Given Size",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://www.geeksforgeeks.org/problems/reverse-a-linked-list-in-groups-of-given-size/1",
+       "article": "https://www.geeksforgeeks.org/dsa/reverse-a-linked-list-in-groups-of-given-size/",
+       "video": null
+      },
+      {
+       "n": 128,
+       "name": "Write a program to Detect loop in a linked list",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/linked-list-cycle/",
+       "article": "https://www.geeksforgeeks.org/dsa/detect-loop-in-a-linked-list/",
+       "video": null
+      },
+      {
+       "n": 129,
+       "name": "Write a program to Delete loop in a linked list",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/remove-loop-in-linked-list/1",
+       "article": "https://www.geeksforgeeks.org/dsa/detect-and-remove-loop-in-a-linked-list/",
+       "video": null
+      },
+      {
+       "n": 130,
+       "name": "Find the starting point of the loop",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/linked-list-cycle-ii/",
+       "article": "https://www.geeksforgeeks.org/dsa/find-first-node-of-loop-in-a-linked-list/",
+       "video": null
+      },
+      {
+       "n": 131,
+       "name": "Remove Duplicates in a sorted Linked List",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/remove-duplicate-element-from-sorted-linked-list/1",
+       "article": "https://www.geeksforgeeks.org/dsa/remove-duplicates-from-a-sorted-linked-list/",
+       "video": null
+      },
+      {
+       "n": 132,
+       "name": "Remove Duplicates in a Un-sorted Linked List",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/remove-duplicates-from-an-unsorted-linked-list/1",
+       "article": "https://www.geeksforgeeks.org/dsa/remove-duplicates-from-an-unsorted-linked-list/",
+       "video": null
+      },
+      {
+       "n": 133,
+       "name": "Write a Program to Move the last element to Front in a Linked List",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/move-last-element-to-front-of-a-given-linked-list/",
+       "video": null
+      },
+      {
+       "n": 134,
+       "name": "Add \u201c1\u201d to a number represented as a Linked List",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/add-1-to-a-number-represented-as-linked-list/1",
+       "article": "https://www.geeksforgeeks.org/dsa/add-1-number-represented-linked-list/",
+       "video": null
+      },
+      {
+       "n": 135,
+       "name": "Add two numbers represented by linked lists",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/add-two-numbers-represented-by-linked-lists/1",
+       "article": "https://www.geeksforgeeks.org/dsa/add-two-numbers-represented-by-linked-list-without-any-extra-space/",
+       "video": null
+      },
+      {
+       "n": 136,
+       "name": "Intersection of two Sorted Linked List",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/intersection-of-two-sorted-linked-lists/1",
+       "article": "https://www.geeksforgeeks.org/dsa/intersection-of-two-sorted-linked-lists/",
+       "video": null
+      },
+      {
+       "n": 137,
+       "name": "Intersection Point of two Linked Lists",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/intersection-of-two-linked-lists/",
+       "article": "https://www.geeksforgeeks.org/dsa/write-a-function-to-get-the-intersection-point-of-two-linked-lists/",
+       "video": null
+      },
+      {
+       "n": 138,
+       "name": "Merge Sort For Linked lists",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://leetcode.com/problems/sort-list/",
+       "article": "https://www.geeksforgeeks.org/dsa/merge-sort-for-linked-list/",
+       "video": null
+      },
+      {
+       "n": 139,
+       "name": "Quicksort for Linked Lists",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://www.geeksforgeeks.org/problems/quick-sort-on-linked-list/1",
+       "article": "https://www.geeksforgeeks.org/dsa/quicksort-on-singly-linked-list/",
+       "video": null
+      },
+      {
+       "n": 140,
+       "name": "Find the middle Element of a linked list",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/middle-of-the-linked-list/",
+       "article": "https://www.geeksforgeeks.org/dsa/write-a-c-function-to-print-the-middle-of-the-linked-list/",
+       "video": null
+      },
+      {
+       "n": 141,
+       "name": "Check if a linked list is a circular linked list",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/circular-linked-list/1",
+       "article": "https://www.geeksforgeeks.org/dsa/check-if-a-linked-list-is-circular-linked-list/",
+       "video": null
+      },
+      {
+       "n": 142,
+       "name": "Split a Circular linked list into two halves",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/split-a-circular-linked-list-into-two-halves/1",
+       "article": "https://www.geeksforgeeks.org/dsa/split-a-circular-linked-list-into-two-halves/",
+       "video": null
+      },
+      {
+       "n": 143,
+       "name": "Write a Program to check whether the Singly Linked list is a palindrome or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/palindrome-linked-list/",
+       "article": "https://www.geeksforgeeks.org/dsa/function-to-check-if-a-singly-linked-list-is-palindrome/",
+       "video": null
+      },
+      {
+       "n": 144,
+       "name": "Deletion from a Circular Linked List",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/deletion-and-reverse-in-linked-list/1",
+       "article": "https://www.geeksforgeeks.org/dsa/deletion-circular-linked-list/",
+       "video": null
+      },
+      {
+       "n": 145,
+       "name": "Reverse a Doubly Linked list",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/reverse-a-doubly-linked-list/1",
+       "article": "https://www.geeksforgeeks.org/dsa/reverse-a-doubly-linked-list/",
+       "video": null
+      },
+      {
+       "n": 146,
+       "name": "Find pairs with a given sum in a DLL",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-pairs-with-given-sum-in-doubly-linked-list/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-pairs-given-sum-doubly-linked-list/",
+       "video": null
+      },
+      {
+       "n": 147,
+       "name": "Count triplets in a sorted DLL whose sum is equal to given value \u201cX\u201d",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/count-triplets-sorted-doubly-linked-list-whose-sum-equal-given-value-x/",
+       "video": null
+      },
+      {
+       "n": 148,
+       "name": "Sort a \u201ck\u201dsorted Doubly Linked list",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/sort-k-sorted-doubly-linked-list/",
+       "video": null
+      },
+      {
+       "n": 149,
+       "name": "Rotate Doubly Linked list by N nodes",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/rotate-doubly-linked-list-n-nodes/",
+       "video": null
+      },
+      {
+       "n": 150,
+       "name": "Rotate a Doubly Linked list in group of Given Size",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/reverse-doubly-linked-list-groups-given-size/",
+       "video": null
+      },
+      {
+       "n": 151,
+       "name": "Can we reverse a linked list in less than O(n) ?",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/reverse-a-linked-list/1",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 152,
+       "name": "Why Quicksort is preferred for. Arrays and Merge Sort for Linked Lists ?",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 153,
+       "name": "Flatten a Linked List",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/flattening-a-linked-list/1",
+       "article": "https://www.geeksforgeeks.org/dsa/flattening-a-linked-list/",
+       "video": null
+      },
+      {
+       "n": 154,
+       "name": "Sort a LL of 0's, 1's and 2's",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/given-a-linked-list-of-0s-1s-and-2s-sort-it/1",
+       "article": "https://www.geeksforgeeks.org/dsa/sort-a-linked-list-of-0s-1s-or-2s/",
+       "video": null
+      },
+      {
+       "n": 155,
+       "name": "Clone a linked list with next and random pointer",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/copy-list-with-random-pointer/",
+       "article": "https://www.geeksforgeeks.org/dsa/a-linked-list-with-next-and-arbit-pointer/",
+       "video": null
+      },
+      {
+       "n": 156,
+       "name": "Merge K sorted Linked list",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/merge-k-sorted-lists/",
+       "article": "https://www.geeksforgeeks.org/dsa/merge-k-sorted-linked-lists-set-2-using-min-heap/",
+       "video": null
+      },
+      {
+       "n": 157,
+       "name": "Multiply 2 no. represented by LL",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/multiply-two-linked-lists/1",
+       "article": "https://www.geeksforgeeks.org/dsa/multiply-two-numbers-represented-linked-lists/",
+       "video": null
+      },
+      {
+       "n": 158,
+       "name": "Delete nodes which have a greater value on right side",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/delete-nodes-having-greater-value-on-right/1",
+       "article": "https://www.geeksforgeeks.org/dsa/delete-nodes-which-have-a-greater-value-on-right-side/",
+       "video": null
+      },
+      {
+       "n": 159,
+       "name": "Segregate even and odd nodes in a Linked List",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/segregate-even-and-odd-nodes-in-a-linked-list5035/1",
+       "article": "https://www.geeksforgeeks.org/dsa/segregate-even-and-odd-elements-in-a-linked-list/",
+       "video": null
+      },
+      {
+       "n": 160,
+       "name": "Program for n\u2019th node from the end of a Linked List",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/nth-node-from-end-of-linked-list/1",
+       "article": "https://www.geeksforgeeks.org/dsa/nth-node-from-the-end-of-a-linked-list/",
+       "video": null
+      },
+      {
+       "n": 161,
+       "name": "Find the first non-repeating character from a stream of characters",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/first-non-repeating-character-in-a-stream/1",
+       "article": null,
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "title": "Binary Trees",
+   "sections": [
+    {
+     "title": "Binary Trees",
+     "problems": [
+      {
+       "n": 162,
+       "name": "Level order traversal",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/binary-tree-level-order-traversal/",
+       "article": "https://www.geeksforgeeks.org/dsa/level-order-tree-traversal/",
+       "video": null
+      },
+      {
+       "n": 163,
+       "name": "Reverse Level Order traversal",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/reverse-level-order-traversal/1",
+       "article": "https://www.geeksforgeeks.org/dsa/reverse-level-order-traversal/",
+       "video": null
+      },
+      {
+       "n": 164,
+       "name": "Height of a tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/maximum-depth-of-binary-tree/",
+       "article": "https://www.geeksforgeeks.org/dsa/find-the-maximum-depth-or-height-of-a-tree/",
+       "video": null
+      },
+      {
+       "n": 165,
+       "name": "Diameter of a tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/diameter-of-binary-tree/",
+       "article": "https://www.geeksforgeeks.org/dsa/diameter-of-a-binary-tree/",
+       "video": null
+      },
+      {
+       "n": 166,
+       "name": "Mirror of a tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/invert-binary-tree/",
+       "article": "https://www.geeksforgeeks.org/dsa/create-a-mirror-tree-from-the-given-binary-tree/",
+       "video": null
+      },
+      {
+       "n": 167,
+       "name": "Inorder Traversal of a tree both using recursion and Iteration",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/binary-tree-inorder-traversal/",
+       "article": "https://www.geeksforgeeks.org/dsa/tree-traversals-inorder-preorder-and-postorder/",
+       "video": null
+      },
+      {
+       "n": 168,
+       "name": "Preorder Traversal of a tree both using recursion and Iteration",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/binary-tree-preorder-traversal/",
+       "article": "https://www.geeksforgeeks.org/dsa/iterative-preorder-traversal/",
+       "video": null
+      },
+      {
+       "n": 169,
+       "name": "Postorder Traversal of a tree both using recursion and Iteration",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/binary-tree-postorder-traversal/",
+       "article": "https://www.geeksforgeeks.org/dsa/tree-traversals-inorder-preorder-and-postorder/",
+       "video": null
+      },
+      {
+       "n": 170,
+       "name": "Left View of a tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/left-view-of-binary-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/print-left-view-binary-tree/",
+       "video": null
+      },
+      {
+       "n": 171,
+       "name": "Right View of Tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/binary-tree-right-side-view/",
+       "article": "https://www.geeksforgeeks.org/dsa/print-right-view-binary-tree-2/",
+       "video": null
+      },
+      {
+       "n": 172,
+       "name": "Top View of a tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/top-view-of-binary-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/print-nodes-top-view-binary-tree/",
+       "video": null
+      },
+      {
+       "n": 173,
+       "name": "Bottom View of a tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/bottom-view-of-binary-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/bottom-view-binary-tree/",
+       "video": null
+      },
+      {
+       "n": 174,
+       "name": "Zig-Zag traversal of a binary tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/binary-tree-zigzag-level-order-traversal/",
+       "article": "https://www.geeksforgeeks.org/dsa/zigzag-tree-traversal/",
+       "video": null
+      },
+      {
+       "n": 175,
+       "name": "Check if a tree is balanced or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/balanced-binary-tree/",
+       "article": "https://www.geeksforgeeks.org/dsa/how-to-determine-if-a-binary-tree-is-balanced/",
+       "video": null
+      },
+      {
+       "n": 176,
+       "name": "Diagonal Traversal of a Binary tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/diagonal-traversal-of-binary-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/diagonal-traversal-of-binary-tree/",
+       "video": null
+      },
+      {
+       "n": 177,
+       "name": "Boundary traversal of a Binary tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/boundary-of-binary-tree/",
+       "article": "https://www.geeksforgeeks.org/dsa/boundary-traversal-of-binary-tree/",
+       "video": null
+      },
+      {
+       "n": 178,
+       "name": "Construct Binary Tree from String with Bracket Representation",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/construct-binary-tree-from-string-with-bracket-representation/1",
+       "article": "https://www.geeksforgeeks.org/dsa/construct-binary-tree-string-bracket-representation/",
+       "video": null
+      },
+      {
+       "n": 179,
+       "name": "Convert Binary tree into Doubly Linked List",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/binary-tree-to-dll/1",
+       "article": "https://www.geeksforgeeks.org/dsa/convert-binary-tree-to-doubly-linked-list-by-fixing-left-and-right-pointers/",
+       "video": null
+      },
+      {
+       "n": 180,
+       "name": "Convert Binary tree into Sum tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/transform-to-sum-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/convert-a-given-tree-to-sum-tree/",
+       "video": null
+      },
+      {
+       "n": 181,
+       "name": "Construct Binary tree from Inorder and preorder traversal",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/construct-binary-tree-from-preorder-and-inorder-traversal/",
+       "article": "https://www.geeksforgeeks.org/dsa/construct-tree-from-given-inorder-and-preorder-traversal/",
+       "video": null
+      },
+      {
+       "n": 182,
+       "name": "Find minimum swaps required to convert a Binary tree into BST",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-swap-required-to-convert-binary-tree-to-binary-search-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-swap-required-convert-binary-tree-binary-search-tree/",
+       "video": null
+      },
+      {
+       "n": 183,
+       "name": "Check if Binary tree is Sum tree or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/sum-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/check-if-a-given-binary-tree-is-sumtree/",
+       "video": null
+      },
+      {
+       "n": 184,
+       "name": "Check if all leaf nodes are at same level or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/leaf-at-same-level/1",
+       "article": "https://www.geeksforgeeks.org/dsa/check-leaves-level/",
+       "video": null
+      },
+      {
+       "n": 185,
+       "name": "Check if a Binary Tree contains duplicate subtrees of size 2 or more",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://www.geeksforgeeks.org/problems/duplicate-subtree-in-binary-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/check-binary-tree-contains-duplicate-subtrees-size-2/",
+       "video": null
+      },
+      {
+       "n": 186,
+       "name": "Check if 2 trees are mirror or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/check-mirror-in-n-ary-tree1528/1",
+       "article": "https://www.geeksforgeeks.org/dsa/check-mirror-n-ary-tree/",
+       "video": null
+      },
+      {
+       "n": 187,
+       "name": "Sum of Nodes on the Longest path from root to leaf node",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/sum-of-the-longest-bloodline-of-a-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/sum-nodes-longest-path-root-leaf-node/",
+       "video": null
+      },
+      {
+       "n": 188,
+       "name": "Check if given graph is tree or not",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://leetcode.com/problems/graph-valid-tree/",
+       "article": "https://www.geeksforgeeks.org/dsa/check-given-graph-tree/",
+       "video": null
+      },
+      {
+       "n": 189,
+       "name": "Find Largest subtree sum in a tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/largest-subtree-sum-in-a-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-largest-subtree-sum-tree/",
+       "video": null
+      },
+      {
+       "n": 190,
+       "name": "Maximum Sum of nodes in Binary tree such that no two are adjacent",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/maximum-sum-of-non-adjacent-nodes/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-sum-nodes-binary-tree-no-two-adjacent/",
+       "video": null
+      },
+      {
+       "n": 191,
+       "name": "Print all \"K\" Sum paths in a Binary tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/k-sum-paths/1",
+       "article": "https://www.geeksforgeeks.org/dsa/print-k-sum-paths-binary-tree/",
+       "video": null
+      },
+      {
+       "n": 192,
+       "name": "Find LCA in a Binary tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-tree/",
+       "article": "https://www.geeksforgeeks.org/dsa/lowest-common-ancestor-binary-tree-set-1/",
+       "video": null
+      },
+      {
+       "n": 193,
+       "name": "Find distance between 2 nodes in a Binary tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/min-distance-between-two-given-nodes-of-a-binary-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-distance-between-two-nodes-of-a-binary-tree/",
+       "video": null
+      },
+      {
+       "n": 194,
+       "name": "Kth Ancestor of node in a Binary tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/kth-ancestor-in-a-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/kth-ancestor-node-binary-tree-set-2/",
+       "video": null
+      },
+      {
+       "n": 195,
+       "name": "Find all Duplicate subtrees in a Binary tree",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://www.geeksforgeeks.org/problems/duplicate-subtrees/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-duplicate-subtrees/",
+       "video": null
+      },
+      {
+       "n": 196,
+       "name": "Tree Isomorphism Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/check-if-tree-is-isomorphic/1",
+       "article": "https://www.geeksforgeeks.org/dsa/tree-isomorphism-problem/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "title": "Binary Search Trees",
+   "sections": [
+    {
+     "title": "Binary Search Trees",
+     "problems": [
+      {
+       "n": 197,
+       "name": "Find a value in a BST",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/search-in-a-binary-search-tree/",
+       "article": "https://www.geeksforgeeks.org/dsa/binary-search-tree-set-1-search-and-insertion/",
+       "video": null
+      },
+      {
+       "n": 198,
+       "name": "Deletion of a node in a BST",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/delete-node-in-a-bst/",
+       "article": "https://www.geeksforgeeks.org/dsa/deletion-in-binary-search-tree/",
+       "video": null
+      },
+      {
+       "n": 199,
+       "name": "Find min and max value in a BST",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-element-in-bst/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-the-minimum-element-in-a-binary-search-tree/",
+       "video": null
+      },
+      {
+       "n": 200,
+       "name": "Find inorder successor and inorder predecessor in a BST",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/predecessor-and-successor/1",
+       "article": "https://www.geeksforgeeks.org/dsa/inorder-predecessor-successor-given-key-bst/",
+       "video": null
+      },
+      {
+       "n": 201,
+       "name": "Check if a tree is a BST or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/validate-binary-search-tree/",
+       "article": "https://www.geeksforgeeks.org/dsa/a-program-to-check-if-a-binary-tree-is-bst-or-not/",
+       "video": null
+      },
+      {
+       "n": 202,
+       "name": "Populate Inorder successor of all nodes",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/populate-inorder-successor-for-all-nodes/1",
+       "article": "https://www.geeksforgeeks.org/dsa/populate-inorder-successor-for-all-nodes/",
+       "video": null
+      },
+      {
+       "n": 203,
+       "name": "Find LCA of 2 nodes in a BST",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/lowest-common-ancestor-of-a-binary-search-tree/",
+       "article": "https://www.geeksforgeeks.org/dsa/lowest-common-ancestor-in-a-binary-search-tree/",
+       "video": null
+      },
+      {
+       "n": 204,
+       "name": "Construct BST from preorder traversal",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/construct-binary-search-tree-from-preorder-traversal/",
+       "article": "https://www.geeksforgeeks.org/dsa/construct-bst-from-given-preorder-traversa/",
+       "video": null
+      },
+      {
+       "n": 205,
+       "name": "Convert Binary tree into BST",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/binary-tree-to-bst/1",
+       "article": "https://www.geeksforgeeks.org/dsa/binary-tree-to-binary-search-tree-conversion/",
+       "video": null
+      },
+      {
+       "n": 206,
+       "name": "Convert a normal BST into a Balanced BST",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/normal-bst-to-balanced-bst/1",
+       "article": "https://www.geeksforgeeks.org/dsa/convert-normal-bst-balanced-bst/",
+       "video": null
+      },
+      {
+       "n": 207,
+       "name": "Merge two BST",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://www.geeksforgeeks.org/problems/merge-two-bst-s/1",
+       "article": "https://www.geeksforgeeks.org/dsa/merge-two-balanced-binary-search-trees/",
+       "video": null
+      },
+      {
+       "n": 208,
+       "name": "Find Kth largest element in a BST",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/kth-largest-element-in-bst/1",
+       "article": "https://www.geeksforgeeks.org/dsa/kth-largest-element-in-bst-when-modification-to-bst-is-not-allowed/",
+       "video": null
+      },
+      {
+       "n": 209,
+       "name": "Find Kth smallest element in a BST",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/kth-smallest-element-in-a-bst/",
+       "article": "https://www.geeksforgeeks.org/dsa/find-k-th-smallest-element-in-bst-order-statistics-in-bst/",
+       "video": null
+      },
+      {
+       "n": 210,
+       "name": "Count pairs from 2 BST whose sum is equal to given value \"X\"",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/brothers-from-different-root/1",
+       "article": "https://www.geeksforgeeks.org/dsa/count-pairs-from-two-bsts-whose-sum-is-equal-to-a-given-value-x/",
+       "video": null
+      },
+      {
+       "n": 211,
+       "name": "Find the median of BST in O(n) time and O(1) space",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/median-of-bst/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-median-bst-time-o1-space/",
+       "video": null
+      },
+      {
+       "n": 212,
+       "name": "Count BST nodes that lie in a given range",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/count-bst-nodes-that-lie-in-a-given-range/1",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 213,
+       "name": "Replace every element with the least greater element on its right",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/replace-every-element-with-the-least-greater-element-on-its-right/1",
+       "article": "https://www.geeksforgeeks.org/dsa/replace-every-element-with-the-least-greater-element-on-its-right/",
+       "video": null
+      },
+      {
+       "n": 214,
+       "name": "Given \"n\" appointments, find the conflicting appointments",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/given-n-appointments-find-conflicting-appointments/",
+       "video": null
+      },
+      {
+       "n": 215,
+       "name": "Check preorder is valid or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/preorder-to-postorder4423/1",
+       "article": "https://www.geeksforgeeks.org/dsa/check-if-a-given-array-can-represent-preorder-traversal-of-binary-search-tree/",
+       "video": null
+      },
+      {
+       "n": 216,
+       "name": "Check whether BST contains Dead end",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/check-whether-bst-contains-dead-end/1",
+       "article": "https://www.geeksforgeeks.org/dsa/check-whether-bst-contains-dead-end-not/",
+       "video": null
+      },
+      {
+       "n": 217,
+       "name": "Largest BST in a Binary Tree",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://www.geeksforgeeks.org/problems/largest-bst/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-the-largest-subtree-in-a-tree-that-is-also-a-bst/",
+       "video": null
+      },
+      {
+       "n": 218,
+       "name": "Flatten BST to sorted list",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/flatten-bst-to-sorted-list-increasing-order/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "title": "Greedy",
+   "sections": [
+    {
+     "title": "Greedy",
+     "problems": [
+      {
+       "n": 219,
+       "name": "Activity Selection Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/activity-selection-problem-greedy-algo-1/",
+       "video": null
+      },
+      {
+       "n": 220,
+       "name": "Job Sequencing Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/job-sequencing-problem-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/weighted-job-scheduling/",
+       "video": null
+      },
+      {
+       "n": 221,
+       "name": "Huffman Coding",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/huffman-encoding3345/1",
+       "article": "https://www.geeksforgeeks.org/dsa/huffman-coding-greedy-algo-3/",
+       "video": null
+      },
+      {
+       "n": 222,
+       "name": "Water Connection Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/water-connection-problem5822/1",
+       "article": "https://www.geeksforgeeks.org/dsa/water-connection-problem/",
+       "video": null
+      },
+      {
+       "n": 223,
+       "name": "Fractional Knapsack Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/fractional-knapsack-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/fractional-knapsack-problem/",
+       "video": null
+      },
+      {
+       "n": 224,
+       "name": "Greedy Algorithm to find Minimum number of Coins",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/-minimum-number-of-coins4426/1",
+       "article": "https://www.geeksforgeeks.org/dsa/greedy-algorithm-to-find-minimum-number-of-coins/",
+       "video": null
+      },
+      {
+       "n": 225,
+       "name": "Maximum trains for which stoppage can be provided",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/maximum-trains-for-which-stoppage-can-be-provided/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-trains-stoppage-can-provided/",
+       "video": null
+      },
+      {
+       "n": 226,
+       "name": "Minimum Platforms Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-platforms-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-number-platforms-required-railwaybus-station/",
+       "video": null
+      },
+      {
+       "n": 227,
+       "name": "Buy Maximum Stocks if i stocks can be bought on i-th day",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/buy-maximum-stocks-if-i-stocks-can-be-bought-on-i-th-day/1",
+       "article": "https://www.geeksforgeeks.org/dsa/buy-maximum-stocks-stocks-can-bought-th-day/",
+       "video": null
+      },
+      {
+       "n": 228,
+       "name": "Find the minimum and maximum amount to buy all N candies",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/shop-in-candy-store1145/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-minimum-maximum-amount-buy-n-candies/",
+       "video": null
+      },
+      {
+       "n": 229,
+       "name": "Minimize Cash Flow among a given set of friends who have borrowed money from each other",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimize-cash-flow/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimize-cash-flow-among-given-set-friends-borrowed-money/",
+       "video": null
+      },
+      {
+       "n": 230,
+       "name": "Minimum Cost to cut a board into squares",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-cost-to-cut-a-board-into-squares/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-cost-cut-board-squares/",
+       "video": null
+      },
+      {
+       "n": 231,
+       "name": "Check if it is possible to survive on Island",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/check-if-it-is-possible-to-survive-on-island4922/1",
+       "article": "https://www.geeksforgeeks.org/dsa/survival/",
+       "video": null
+      },
+      {
+       "n": 232,
+       "name": "Find maximum meetings in one room",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/n-meetings-in-one-room-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-maximum-meetings-in-one-room/",
+       "video": null
+      },
+      {
+       "n": 233,
+       "name": "Maximum product subset of an array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/maximum-product-subset-of-an-array/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-product-subset-array/",
+       "video": null
+      },
+      {
+       "n": 234,
+       "name": "Maximize array sum after K negations",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/maximize-sum-after-k-negations1149/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximize-array-sum-after-k-negations-using-sorting/",
+       "video": null
+      },
+      {
+       "n": 235,
+       "name": "Maximize the sum of arr[i]*i",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/maximize-arrii-of-an-array0026/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximize-sum-arrii/",
+       "video": null
+      },
+      {
+       "n": 236,
+       "name": "Maximum sum of absolute difference of an array",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-sum-absolute-difference-pairs-two-arrays/",
+       "video": null
+      },
+      {
+       "n": 237,
+       "name": "Maximize sum of consecutive differences in a circular array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/swap-and-maximize5859/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximize-sum-consecutive-differences-circular-array/",
+       "video": null
+      },
+      {
+       "n": 238,
+       "name": "Minimum sum of absolute difference of pairs of two arrays",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-sum-of-absolute-differences-of-pairs/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-sum-absolute-difference-pairs-two-arrays/",
+       "video": null
+      },
+      {
+       "n": 239,
+       "name": "Program for Shortest Job First (or SJF) CPU Scheduling",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/calculate-the-average-waiting-time-and-turnaround-time-using-shortest-job-first/1",
+       "article": "https://www.geeksforgeeks.org/dsa/program-for-shortest-job-first-or-sjf-cpu-scheduling-set-1-non-preemptive/",
+       "video": null
+      },
+      {
+       "n": 240,
+       "name": "Program for Least Recently Used (LRU) Page Replacement algorithm",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/page-faults-in-lru5603/1",
+       "article": "https://www.geeksforgeeks.org/dsa/program-for-least-recently-used-lru-page-replacement-algorithm/",
+       "video": null
+      },
+      {
+       "n": 241,
+       "name": "Smallest subset with sum greater than all other elements",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/smallest-subset-with-greater-sum/1",
+       "article": "https://www.geeksforgeeks.org/dsa/smallest-subset-sum-greater-elements/",
+       "video": null
+      },
+      {
+       "n": 242,
+       "name": "Chocolate Distribution Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/chocolate-distribution-problem3825/1",
+       "article": "https://www.geeksforgeeks.org/dsa/chocolate-distribution-problem/",
+       "video": null
+      },
+      {
+       "n": 243,
+       "name": "DEFKIN -Defense of a Kingdom",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.spoj.com/problems/DEFKIN/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 244,
+       "name": "DIEHARD -DIE HARD",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.spoj.com/problems/DIEHARD/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 245,
+       "name": "GERGOVIA -Wine trading in Gergovia",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.spoj.com/problems/GERGOVIA/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 246,
+       "name": "Picking Up Chicks",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.spoj.com/problems/GCJ101BB/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 247,
+       "name": "CHOCOLA \u2013Chocolate",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.spoj.com/problems/CHOCOLA/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 248,
+       "name": "ARRANGE -Arranging Amplifiers",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.spoj.com/problems/ARRANGE/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 249,
+       "name": "K Centers Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/k-centers-problem/1",
+       "article": "https://www.geeksforgeeks.org/dsa/greedy-approximate-algorithm-for-k-centers-problem/",
+       "video": null
+      },
+      {
+       "n": 250,
+       "name": "Minimum Cost of ropes",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-cost-of-ropes-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/connect-n-ropes-minimum-cost/",
+       "video": null
+      },
+      {
+       "n": 251,
+       "name": "Find smallest number with given number of digits and sum of digits",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/smallest-number5829/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-smallest-number-with-given-number-of-digits-and-digit-sum/",
+       "video": null
+      },
+      {
+       "n": 252,
+       "name": "Rearrange characters in a string such that no two adjacent are same",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/rearrange-characters4649/1",
+       "article": "https://www.geeksforgeeks.org/dsa/rearrange-characters-string-no-two-adjacent/",
+       "video": null
+      },
+      {
+       "n": 253,
+       "name": "Find maximum sum possible equal sum of three stacks",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-maximum-equal-sum-of-three-stacks/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-maximum-sum-possible-equal-sum-three-stacks/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "title": "BackTracking",
+   "sections": [
+    {
+     "title": "BackTracking",
+     "problems": [
+      {
+       "n": 254,
+       "name": "Rat in a maze Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
+       "article": "https://www.geeksforgeeks.org/dsa/rat-in-a-maze-problem-when-movement-in-all-possible-directions-is-allowed/",
+       "video": null
+      },
+      {
+       "n": 255,
+       "name": "Printing all solutions in N-Queen",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/n-queens/",
+       "article": "https://www.geeksforgeeks.org/dsa/printing-solutions-n-queen-problem/",
+       "video": null
+      },
+      {
+       "n": 256,
+       "name": "Word Break Problem using Backtracking",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/word-break-part-23249/1",
+       "article": "https://www.geeksforgeeks.org/dsa/word-break-problem-using-backtracking/",
+       "video": null
+      },
+      {
+       "n": 257,
+       "name": "Remove Invalid Parentheses",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/remove-invalid-parentheses/",
+       "article": "https://www.geeksforgeeks.org/dsa/remove-invalid-parentheses/",
+       "video": null
+      },
+      {
+       "n": 258,
+       "name": "Sudoku Solver",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/sudoku-solver/",
+       "article": "https://www.geeksforgeeks.org/dsa/sudoku-backtracking-7/",
+       "video": null
+      },
+      {
+       "n": 259,
+       "name": "M Coloring Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/m-coloring-problem/",
+       "video": null
+      },
+      {
+       "n": 260,
+       "name": "Print all palindromic partitions of a string",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/palindrome-partitioning/",
+       "article": "https://www.geeksforgeeks.org/dsa/given-a-string-print-all-possible-palindromic-partition/",
+       "video": null
+      },
+      {
+       "n": 261,
+       "name": "Subset Sum Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1",
+       "article": "https://www.geeksforgeeks.org/dsa/subset-sum-problem-osum-space/",
+       "video": null
+      },
+      {
+       "n": 262,
+       "name": "The Knight\u2019s tour problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/the-knights-tour-problem/",
+       "video": null
+      },
+      {
+       "n": 263,
+       "name": "Tug of War",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/tug-of-war/",
+       "video": null
+      },
+      {
+       "n": 264,
+       "name": "Find shortest safe route in a path with landmines",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-shortest-safe-route-in-a-matrix/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-shortest-safe-route-in-a-path-with-landmines/",
+       "video": null
+      },
+      {
+       "n": 265,
+       "name": "Combinational Sum",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/combination-sum/",
+       "article": "https://www.geeksforgeeks.org/dsa/combinational-sum/",
+       "video": null
+      },
+      {
+       "n": 266,
+       "name": "Find Maximum number possible by doing at-most K swaps",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/largest-number-in-k-swaps-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-maximum-number-possible-by-doing-at-most-k-swaps/",
+       "video": null
+      },
+      {
+       "n": 267,
+       "name": "Print all permutations of a string",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/permutations-of-a-given-string2041/1",
+       "article": "https://www.geeksforgeeks.org/dsa/write-a-c-program-to-print-all-permutations-of-a-given-string/",
+       "video": null
+      },
+      {
+       "n": 268,
+       "name": "Find if there is a path of more than k length from a source",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/path-of-greater-than-equal-to-k-length1034/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-if-there-is-a-path-of-more-than-k-length-from-a-source/",
+       "video": null
+      },
+      {
+       "n": 269,
+       "name": "Longest Possible Route in a Matrix with Hurdles",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/longest-possible-route-in-a-matrix-with-hurdles/1",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-possible-route-in-a-matrix-with-hurdles/",
+       "video": null
+      },
+      {
+       "n": 270,
+       "name": "Print all possible paths from top left to bottom right of a mXn matrix",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-all-possible-paths-from-top-to-bottom/1",
+       "article": "https://www.geeksforgeeks.org/dsa/print-all-possible-paths-from-top-left-to-bottom-right-of-a-mxn-matrix/",
+       "video": null
+      },
+      {
+       "n": 271,
+       "name": "Partition of a set into K subsets with equal sum",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/partition-array-to-k-subsets/1",
+       "article": "https://www.geeksforgeeks.org/dsa/partition-set-k-subsets-equal-sum/",
+       "video": null
+      },
+      {
+       "n": 272,
+       "name": "Find the K-th Permutation Sequence of first N natural numbers",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-kth-permutation-0932/0",
+       "article": "https://www.geeksforgeeks.org/dsa/find-the-k-th-permutation-sequence-of-first-n-natural-numbers/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "title": "Stacks & Queues",
+   "sections": [
+    {
+     "title": "Stacks & Queues",
+     "problems": [
+      {
+       "n": 273,
+       "name": "Implement Stack from Scratch",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/implement-stack-using-array/1",
+       "article": "https://www.geeksforgeeks.org/dsa/introduction-to-stack-data-structure-and-algorithm-tutorials/",
+       "video": null
+      },
+      {
+       "n": 274,
+       "name": "Implement Queue from Scratch",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/implement-queue-using-array/1",
+       "article": "https://www.geeksforgeeks.org/dsa/introduction-and-array-implementation-of-queue/",
+       "video": null
+      },
+      {
+       "n": 275,
+       "name": "Implement 2 stack in an array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/implement-two-stacks-in-an-array/1",
+       "article": "https://www.geeksforgeeks.org/dsa/implement-two-stacks-in-an-array/",
+       "video": null
+      },
+      {
+       "n": 276,
+       "name": "Find the middle element of a stack",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/design-a-stack-with-find-middle-operation/",
+       "video": null
+      },
+      {
+       "n": 277,
+       "name": "Implement \"N\" stacks in an Array",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/efficiently-implement-k-stacks-single-array/",
+       "video": null
+      },
+      {
+       "n": 278,
+       "name": "Check the expression has valid or Balanced parenthesis or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/valid-parentheses/",
+       "article": "https://www.geeksforgeeks.org/dsa/check-for-balanced-parentheses-in-an-expression/",
+       "video": null
+      },
+      {
+       "n": 279,
+       "name": "Reverse a String using Stack",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/reverse-a-string-using-stack/1",
+       "article": "https://www.geeksforgeeks.org/dsa/reverse-the-sentence-using-stack/",
+       "video": null
+      },
+      {
+       "n": 280,
+       "name": "Design a Stack that supports getMin() in O(1) time and O(1) extra space",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/min-stack/",
+       "article": "https://www.geeksforgeeks.org/dsa/design-a-stack-that-supports-getmin-in-o1-time-and-o1-extra-space/",
+       "video": null
+      },
+      {
+       "n": 281,
+       "name": "Find the next Greater element",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/next-larger-element-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/next-greater-element/",
+       "video": null
+      },
+      {
+       "n": 282,
+       "name": "The celebrity Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/find-the-celebrity/",
+       "article": "https://www.geeksforgeeks.org/dsa/the-celebrity-problem/",
+       "video": null
+      },
+      {
+       "n": 283,
+       "name": "Arithmetic Expression evaluation",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/arithmetic-expression-evalution/",
+       "video": null
+      },
+      {
+       "n": 284,
+       "name": "Evaluation of Postfix expression",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/evaluate-reverse-polish-notation/",
+       "article": "https://www.geeksforgeeks.org/dsa/evaluation-of-postfix-expression/",
+       "video": null
+      },
+      {
+       "n": 285,
+       "name": "Implement a method to insert an element at its bottom without using any other data structure",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/insert-an-element-at-the-bottom-of-a-stack/1",
+       "article": "https://www.geeksforgeeks.org/dsa/program-to-insert-an-element-at-the-bottom-of-a-stack/",
+       "video": null
+      },
+      {
+       "n": 286,
+       "name": "Reverse a stack using recursion",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/reverse-a-stack/1",
+       "article": "https://www.geeksforgeeks.org/dsa/reverse-a-stack-using-recursion/",
+       "video": null
+      },
+      {
+       "n": 287,
+       "name": "Sort a Stack using recursion",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/sort-a-stack/1",
+       "article": "https://www.geeksforgeeks.org/dsa/sort-a-stack-using-recursion/",
+       "video": null
+      },
+      {
+       "n": 288,
+       "name": "Merge Overlapping Intervals",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/merge-intervals/",
+       "article": "https://www.geeksforgeeks.org/dsa/merging-intervals/",
+       "video": null
+      },
+      {
+       "n": 289,
+       "name": "Largest rectangular Area in Histogram",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/largest-rectangle-in-histogram/",
+       "article": "https://www.geeksforgeeks.org/dsa/largest-rectangular-area-in-a-histogram-using-stack/",
+       "video": null
+      },
+      {
+       "n": 290,
+       "name": "Length of the Longest Valid Substring",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/valid-substring0624/1",
+       "article": "https://www.geeksforgeeks.org/dsa/length-of-the-longest-valid-substring/",
+       "video": null
+      },
+      {
+       "n": 291,
+       "name": "Expression contains redundant bracket or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/expression-contains-redundant-bracket-or-not/1",
+       "article": "https://www.geeksforgeeks.org/dsa/expression-contains-redundant-bracket-not/",
+       "video": null
+      },
+      {
+       "n": 292,
+       "name": "Implement Stack using Queue",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/implement-stack-using-queues/",
+       "article": "https://www.geeksforgeeks.org/dsa/implement-stack-using-queue/",
+       "video": null
+      },
+      {
+       "n": 293,
+       "name": "Implement Stack using Deque",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/implement-stack-queue-using-deque/",
+       "video": null
+      },
+      {
+       "n": 294,
+       "name": "Stack Permutations (Check if an array is stack permutation of other)",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/stack-permutations/1",
+       "article": "https://www.geeksforgeeks.org/dsa/stack-permutations-check-if-an-array-is-stack-permutation-of-other/",
+       "video": null
+      },
+      {
+       "n": 295,
+       "name": "Implement Queue using Stack",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/implement-queue-using-stacks/",
+       "article": "https://www.geeksforgeeks.org/dsa/queue-using-stacks/",
+       "video": null
+      },
+      {
+       "n": 296,
+       "name": "Implement \"n\" queue in an array",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/efficiently-implement-k-queues-single-array/",
+       "video": null
+      },
+      {
+       "n": 297,
+       "name": "Implement a Circular queue",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/introduction-to-circular-queue/",
+       "video": null
+      },
+      {
+       "n": 298,
+       "name": "LRU Cache Implementation",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/lru-cache/",
+       "article": "https://www.geeksforgeeks.org/system-design/lru-cache-implementation/",
+       "video": null
+      },
+      {
+       "n": 299,
+       "name": "Reverse a Queue using recursion",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/queue-reversal/1",
+       "article": "https://www.geeksforgeeks.org/dsa/reversing-a-queue/",
+       "video": null
+      },
+      {
+       "n": 300,
+       "name": "Reverse the first \u201cK\u201d elements of a queue",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/reverse-first-k-elements-of-queue/1",
+       "article": "https://www.geeksforgeeks.org/dsa/reversing-first-k-elements-queue/",
+       "video": null
+      },
+      {
+       "n": 301,
+       "name": "Interleave the first half of the queue with second half",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/interleave-the-first-half-of-the-queue-with-second-half/1",
+       "article": "https://www.geeksforgeeks.org/dsa/interleave-first-half-queue-second-half/",
+       "video": null
+      },
+      {
+       "n": 302,
+       "name": "Find the first circular tour that visits all Petrol Pumps",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/gas-station/",
+       "article": "https://www.geeksforgeeks.org/dsa/find-a-tour-that-visits-all-stations/",
+       "video": null
+      },
+      {
+       "n": 303,
+       "name": "Minimum time required to rot all oranges",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/rotting-oranges/",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-time-required-so-that-all-oranges-become-rotten/",
+       "video": null
+      },
+      {
+       "n": 304,
+       "name": "Distance of nearest cell having 1 in a binary matrix",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/01-matrix/",
+       "article": "https://www.geeksforgeeks.org/dsa/distance-nearest-cell-1-binary-matrix/",
+       "video": null
+      },
+      {
+       "n": 305,
+       "name": "First negative integer in every window of size \u201ck\u201d",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/first-negative-integer-in-every-window-of-size-k3345/1",
+       "article": "https://www.geeksforgeeks.org/dsa/first-negative-integer-every-window-size-k/",
+       "video": null
+      },
+      {
+       "n": 306,
+       "name": "Check if all levels of two trees are anagrams or not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/check-if-all-levels-of-two-trees-are-anagrams-or-not/1",
+       "article": "https://www.geeksforgeeks.org/dsa/check-if-all-levels-of-two-trees-are-anagrams-or-not/",
+       "video": null
+      },
+      {
+       "n": 307,
+       "name": "Sum of minimum and maximum elements of all subarrays of size \u201ck\u201d",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/sum-minimum-maximum-elements-subarrays-size-k/",
+       "video": null
+      },
+      {
+       "n": 308,
+       "name": "Minimum sum of squares of character counts in a given string after removing \u201ck\u201d characters",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/game-with-string4100/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-sum-squares-characters-counts-given-string-removing-k-characters/",
+       "video": null
+      },
+      {
+       "n": 309,
+       "name": "Queue based approach or first non-repeating character in a stream",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/first-non-repeating-character-in-a-stream1216/1",
+       "article": "https://www.geeksforgeeks.org/dsa/queue-based-approach-for-first-non-repeating-character-in-a-stream/",
+       "video": null
+      },
+      {
+       "n": 310,
+       "name": "Next Smaller Element",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/next-smaller-element/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "title": "Heap",
+   "sections": [
+    {
+     "title": "Heap",
+     "problems": [
+      {
+       "n": 311,
+       "name": "Implement a Maxheap/MinHeap using arrays and recursion",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/building-heap-from-array/",
+       "video": null
+      },
+      {
+       "n": 312,
+       "name": "Sort an Array using heap. (HeapSort)",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/heap-sort/1",
+       "article": "https://www.geeksforgeeks.org/dsa/heap-sort/",
+       "video": null
+      },
+      {
+       "n": 313,
+       "name": "Maximum of all subarrays of size k",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/sliding-window-maximum/",
+       "article": "https://www.geeksforgeeks.org/dsa/sliding-window-maximum-maximum-of-all-subarrays-of-size-k/",
+       "video": null
+      },
+      {
+       "n": 314,
+       "name": "\u201cK\u201d largest element in an array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/k-largest-elements4206/1",
+       "article": "https://www.geeksforgeeks.org/dsa/k-largestor-smallest-elements-in-an-array/",
+       "video": null
+      },
+      {
+       "n": 315,
+       "name": "Kth smallest and largest element in an unsorted array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/kth-smallest-element5635/1",
+       "article": "https://www.geeksforgeeks.org/dsa/kth-smallest-largest-element-in-unsorted-array/",
+       "video": null
+      },
+      {
+       "n": 316,
+       "name": "Merge \u201cK\u201d sorted arrays",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://www.geeksforgeeks.org/problems/merge-k-sorted-arrays/1",
+       "article": "https://www.geeksforgeeks.org/dsa/merge-k-sorted-arrays/",
+       "video": null
+      },
+      {
+       "n": 317,
+       "name": "Merge 2 Binary Max Heaps",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/merge-two-binary-max-heap0144/1",
+       "article": "https://www.geeksforgeeks.org/dsa/merge-two-binary-max-heaps/",
+       "video": null
+      },
+      {
+       "n": 318,
+       "name": "Kth largest sum continuous subarrays",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/k-th-largest-sum-contiguous-subarray/",
+       "video": null
+      },
+      {
+       "n": 319,
+       "name": "Leetcode- reorganize strings",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/reorganize-string/",
+       "article": "https://www.geeksforgeeks.org/dsa/rearrange-characters-string-no-two-adjacent/",
+       "video": null
+      },
+      {
+       "n": 320,
+       "name": "Merge \u201cK\u201d Sorted Linked Lists",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://leetcode.com/problems/merge-k-sorted-lists/",
+       "article": "https://www.geeksforgeeks.org/dsa/merge-k-sorted-linked-lists/",
+       "video": null
+      },
+      {
+       "n": 321,
+       "name": "Smallest range in \u201cK\u201d Lists",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-smallest-range-containing-elements-from-k-lists/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-smallest-range-containing-elements-from-k-lists/",
+       "video": null
+      },
+      {
+       "n": 322,
+       "name": "Median in a stream of Integers",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/find-median-from-data-stream/",
+       "article": "https://www.geeksforgeeks.org/dsa/median-of-stream-of-integers-running-integers/",
+       "video": null
+      },
+      {
+       "n": 323,
+       "name": "Check if a Binary Tree is Heap",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/is-binary-tree-heap/1",
+       "article": "https://www.geeksforgeeks.org/dsa/check-if-a-given-binary-tree-is-heap/",
+       "video": null
+      },
+      {
+       "n": 324,
+       "name": "Connect \u201cn\u201d ropes with minimum cost",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-cost-of-ropes-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/connect-n-ropes-minimum-cost/",
+       "video": null
+      },
+      {
+       "n": 325,
+       "name": "Convert BST to Min Heap",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/convert-bst-min-heap/",
+       "video": null
+      },
+      {
+       "n": 326,
+       "name": "Convert min heap to max heap",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/convert-min-heap-to-max-heap-1666385109/1",
+       "article": "https://www.geeksforgeeks.org/dsa/convert-min-heap-to-max-heap/",
+       "video": null
+      },
+      {
+       "n": 327,
+       "name": "Rearrange characters in a string such that no two adjacent are same",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/rearrange-characters4649/1",
+       "article": "https://www.geeksforgeeks.org/dsa/rearrange-characters-string-no-two-adjacent/",
+       "video": null
+      },
+      {
+       "n": 328,
+       "name": "Minimum sum of two numbers formed from digits of an array",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-sum4058/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-sum-two-numbers-formed-digits-array/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "title": "Graph",
+   "sections": [
+    {
+     "title": "Graph",
+     "problems": [
+      {
+       "n": 329,
+       "name": "Create a Graph, print it",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/graph-and-its-representations/",
+       "video": null
+      },
+      {
+       "n": 330,
+       "name": "Implement BFS algorithm",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/bfs-traversal-of-graph/1",
+       "article": "https://www.geeksforgeeks.org/dsa/breadth-first-search-or-bfs-for-a-graph/",
+       "video": null
+      },
+      {
+       "n": 331,
+       "name": "Implement DFS Algo",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/depth-first-traversal-for-a-graph/1",
+       "article": "https://www.geeksforgeeks.org/dsa/depth-first-search-or-dfs-for-a-graph/",
+       "video": null
+      },
+      {
+       "n": 332,
+       "name": "Detect Cycle in Directed Graph using BFS/DFS Algo",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/detect-cycle-in-a-graph/",
+       "video": null
+      },
+      {
+       "n": 333,
+       "name": "Detect Cycle in UnDirected Graph using BFS/DFS Algo",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/detect-cycle-in-an-undirected-graph/1",
+       "article": "https://www.geeksforgeeks.org/dsa/detect-cycle-in-an-undirected-graph-using-bfs/",
+       "video": null
+      },
+      {
+       "n": 334,
+       "name": "Search in a Maze",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/rat-in-a-maze-problem/1",
+       "article": "https://www.geeksforgeeks.org/dsa/rat-in-a-maze/",
+       "video": null
+      },
+      {
+       "n": 335,
+       "name": "Minimum Step by Knight",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/steps-by-knight5927/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-steps-reach-target-knight/",
+       "video": null
+      },
+      {
+       "n": 336,
+       "name": "Flood fill algo",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/flood-fill/",
+       "article": "https://www.geeksforgeeks.org/dsa/flood-fill-algorithm-implement-fill-paint/",
+       "video": null
+      },
+      {
+       "n": 337,
+       "name": "Clone a graph",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/clone-graph/",
+       "article": "https://www.geeksforgeeks.org/dsa/clone-an-undirected-graph/",
+       "video": null
+      },
+      {
+       "n": 338,
+       "name": "Making wired Connections",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/number-of-operations-to-make-network-connected/",
+       "article": "https://www.geeksforgeeks.org/dsa/minimize-count-of-connections-required-to-be-rearranged-to-make-all-the-computers-connected/",
+       "video": null
+      },
+      {
+       "n": 339,
+       "name": "Word Ladder",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/word-ladder/",
+       "article": "https://www.geeksforgeeks.org/dsa/word-ladder-length-of-shortest-chain-to-reach-a-target-word/",
+       "video": null
+      },
+      {
+       "n": 340,
+       "name": "Dijkstra algo",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/implementing-dijkstra-set-1-adjacency-matrix/1",
+       "article": "https://www.geeksforgeeks.org/dsa/dijkstras-shortest-path-algorithm-greedy-algo-7/",
+       "video": null
+      },
+      {
+       "n": 341,
+       "name": "Implement Topological Sort",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/topological-sort/1",
+       "article": "https://www.geeksforgeeks.org/dsa/topological-sorting/",
+       "video": null
+      },
+      {
+       "n": 342,
+       "name": "Minimum time taken by each job to be completed given by a Directed Acyclic Graph",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-time-taken-by-each-job-to-be-completed-given-by-a-directed-acyclic-graph/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-time-taken-by-each-job-to-be-completed-given-by-a-directed-acyclic-graph/",
+       "video": null
+      },
+      {
+       "n": 343,
+       "name": "Find whether it is possible to finish all tasks or not from given dependencies",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/course-schedule/",
+       "article": "https://www.geeksforgeeks.org/dsa/find-whether-it-is-possible-to-finish-all-tasks-or-not-from-given-dependencies/",
+       "video": null
+      },
+      {
+       "n": 344,
+       "name": "Find the no. of Islands",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-the-number-of-islands/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-the-number-of-islands-using-dfs/",
+       "video": null
+      },
+      {
+       "n": 345,
+       "name": "Given a sorted Dictionary of an Alien Language, find order of characters",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/alien-dictionary/",
+       "article": "https://www.geeksforgeeks.org/dsa/given-sorted-dictionary-find-precedence-characters/",
+       "video": null
+      },
+      {
+       "n": 346,
+       "name": "Implement Kruksal\u2019sAlgorithm",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/kruskals-minimum-spanning-tree-algorithm-greedy-algo-2/",
+       "video": null
+      },
+      {
+       "n": 347,
+       "name": "Implement Prim\u2019s Algorithm",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-spanning-tree/1",
+       "article": "https://www.geeksforgeeks.org/dsa/prims-minimum-spanning-tree-mst-greedy-algo-5/",
+       "video": null
+      },
+      {
+       "n": 348,
+       "name": "Total no. of Spanning tree in a graph",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/total-number-spanning-trees-graph/",
+       "video": null
+      },
+      {
+       "n": 349,
+       "name": "Implement Bellman Ford Algorithm",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/distance-from-the-source-bellman-ford-algorithm/1",
+       "article": "https://www.geeksforgeeks.org/dsa/bellman-ford-algorithm-dp-23/",
+       "video": null
+      },
+      {
+       "n": 350,
+       "name": "Implement Floyd warshall Algorithm",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/implementing-floyd-warshall2042/1",
+       "article": "https://www.geeksforgeeks.org/dsa/floyd-warshall-algorithm-dp-16/",
+       "video": null
+      },
+      {
+       "n": 351,
+       "name": "Travelling Salesman Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/travelling-salesman-problem2732/1",
+       "article": "https://www.geeksforgeeks.org/dsa/travelling-salesman-problem-using-dynamic-programming/",
+       "video": null
+      },
+      {
+       "n": 352,
+       "name": "Graph Colouring Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/graph-coloring-applications/",
+       "video": null
+      },
+      {
+       "n": 353,
+       "name": "Snake and Ladders Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/snakes-and-ladders/",
+       "article": "https://www.geeksforgeeks.org/dsa/snake-ladder-problem-2/",
+       "video": null
+      },
+      {
+       "n": 354,
+       "name": "Find bridge in a graph",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/critical-connections-in-a-network/",
+       "article": "https://www.geeksforgeeks.org/dsa/bridge-in-a-graph/",
+       "video": null
+      },
+      {
+       "n": 355,
+       "name": "Count Strongly connected Components(Kosaraju Algo)",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/strongly-connected-components-kosarajus-algo/1",
+       "article": "https://www.geeksforgeeks.org/dsa/strongly-connected-components/",
+       "video": null
+      },
+      {
+       "n": 356,
+       "name": "Check whether a graph is Bipartite or Not",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/is-graph-bipartite/",
+       "article": "https://www.geeksforgeeks.org/dsa/bipartite-graph/",
+       "video": null
+      },
+      {
+       "n": 357,
+       "name": "Detect Negative cycle in a graph",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/negative-weight-cycle3504/1",
+       "article": "https://www.geeksforgeeks.org/dsa/detect-negative-cycle-graph-bellman-ford/",
+       "video": null
+      },
+      {
+       "n": 358,
+       "name": "Longest path in a Directed Acyclic Graph",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/find-longest-path-directed-acyclic-graph/",
+       "video": null
+      },
+      {
+       "n": 359,
+       "name": "Journey to the Moon",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.hackerrank.com/challenges/journey-to-the-moon/problem",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 360,
+       "name": "Cheapest Flights Within K Stops",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/cheapest-flights-within-k-stops/",
+       "article": "https://www.geeksforgeeks.org/dsa/shortest-path-exactly-k-edges-directed-weighted-graph/",
+       "video": null
+      },
+      {
+       "n": 361,
+       "name": "Oliver and the Game",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.hackerearth.com/practice/algorithms/graphs/topological-sort/practice-problems/algorithm/oliver-and-the-game-3/",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 362,
+       "name": "Water Jug problem using BFS",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/two-water-jug-problem3402/1",
+       "article": "https://www.geeksforgeeks.org/dsa/water-jug-problem-using-bfs/",
+       "video": null
+      },
+      {
+       "n": 363,
+       "name": "Water Jug problem using BFS",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/water-jug-problem-using-bfs/",
+       "video": null
+      },
+      {
+       "n": 364,
+       "name": "Find if there is a path of more thank length from a source",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/find-if-there-is-a-path-of-more-than-k-length-from-a-source/",
+       "video": null
+      },
+      {
+       "n": 365,
+       "name": "M-Colouring Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/m-coloring-problem-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/m-coloring-problem/",
+       "video": null
+      },
+      {
+       "n": 366,
+       "name": "Minimum edges to reverse to make path from source to destination",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-edges-reverse-make-path-source-destination/",
+       "video": null
+      },
+      {
+       "n": 367,
+       "name": "Paths to travel each nodes using each edge(Seven Bridges)",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/paths-travel-nodes-using-edgeseven-bridges-konigsberg/",
+       "video": null
+      },
+      {
+       "n": 368,
+       "name": "Vertex Cover Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/vertex-cover/1",
+       "article": "https://www.geeksforgeeks.org/dsa/introduction-and-approximate-solution-for-vertex-cover-problem/",
+       "video": null
+      },
+      {
+       "n": 369,
+       "name": "Chinese Postman or Route Inspection",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/chinese-postman-route-inspection-set-1-introduction/",
+       "video": null
+      },
+      {
+       "n": 370,
+       "name": "Number of Triangles in a Directed and Undirected Graph",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/number-of-triangles/1",
+       "article": "https://www.geeksforgeeks.org/dsa/number-of-triangles-in-directed-and-undirected-graphs/",
+       "video": null
+      },
+      {
+       "n": 371,
+       "name": "Minimise the cashflow among a given set of friends who have borrowed money from each other",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimize-cash-flow/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimize-cash-flow-among-given-set-friends-borrowed-money/",
+       "video": null
+      },
+      {
+       "n": 372,
+       "name": "Two Clique Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/two-clique-problem-check-graph-can-divided-two-cliques/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "title": "Trie",
+   "sections": [
+    {
+     "title": "Trie",
+     "problems": [
+      {
+       "n": 373,
+       "name": "Construct a trie from scratch",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/implement-trie-prefix-tree/",
+       "article": "https://www.geeksforgeeks.org/dsa/trie-insert-and-search/",
+       "video": null
+      },
+      {
+       "n": 374,
+       "name": "Find shortest unique prefix for every word in a given list",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/shortest-unique-prefix-for-every-word/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-all-shortest-unique-prefixes-to-represent-each-word-in-a-given-list/",
+       "video": null
+      },
+      {
+       "n": 375,
+       "name": "Word Break Problem | (Trie solution)",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/word-break-trie--141631/1",
+       "article": "https://www.geeksforgeeks.org/dsa/word-break-problem-trie-solution/",
+       "video": null
+      },
+      {
+       "n": 376,
+       "name": "Given a sequence of words, print all anagrams together",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/print-anagrams-together/1",
+       "article": "https://www.geeksforgeeks.org/dsa/given-a-sequence-of-words-print-all-anagrams-together-set-2/",
+       "video": null
+      },
+      {
+       "n": 377,
+       "name": "Implement a Phone Directory",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/phone-directory4628/1",
+       "article": "https://www.geeksforgeeks.org/dsa/implement-a-phone-directory/",
+       "video": null
+      },
+      {
+       "n": 378,
+       "name": "Print unique rows in a given boolean matrix",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/unique-rows-in-boolean-matrix/1",
+       "article": "https://www.geeksforgeeks.org/dsa/print-unique-rows/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "title": "Dynamic Programming",
+   "sections": [
+    {
+     "title": "Dynamic Programming",
+     "problems": [
+      {
+       "n": 379,
+       "name": "Coin Change Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/coin-change-ii/",
+       "article": "https://www.geeksforgeeks.org/dsa/coin-change-dp-7/",
+       "video": null
+      },
+      {
+       "n": 380,
+       "name": "Knapsack Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/0-1-knapsack-problem0945/1",
+       "article": "https://www.geeksforgeeks.org/dsa/0-1-knapsack-problem-dp-10/",
+       "video": null
+      },
+      {
+       "n": 381,
+       "name": "Binomial Coefficient Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/ncr1019/1",
+       "article": "https://www.geeksforgeeks.org/dsa/binomial-coefficient-dp-9/",
+       "video": null
+      },
+      {
+       "n": 382,
+       "name": "Permutation Coefficient Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/permutation-coefficient/",
+       "video": null
+      },
+      {
+       "n": 383,
+       "name": "Program for nth Catalan Number",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/nth-catalan-number0817/1",
+       "article": "https://www.geeksforgeeks.org/dsa/program-nth-catalan-number/",
+       "video": null
+      },
+      {
+       "n": 384,
+       "name": "Matrix Chain Multiplication",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/matrix-chain-multiplication0303/1",
+       "article": "https://www.geeksforgeeks.org/dsa/matrix-chain-multiplication-dp-8/",
+       "video": null
+      },
+      {
+       "n": 385,
+       "name": "Edit Distance",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/edit-distance/",
+       "article": "https://www.geeksforgeeks.org/dsa/edit-distance-dp-5/",
+       "video": null
+      },
+      {
+       "n": 386,
+       "name": "Subset Sum Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/subset-sum-problem-1611555638/1",
+       "article": null,
+       "video": null
+      },
+      {
+       "n": 387,
+       "name": "Friends Pairing Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/friends-pairing-problem5425/1",
+       "article": "https://www.geeksforgeeks.org/dsa/friends-pairing-problem/",
+       "video": null
+      },
+      {
+       "n": 388,
+       "name": "Gold Mine Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/gold-mine-problem2608/1",
+       "article": "https://www.geeksforgeeks.org/dsa/gold-mine-problem/",
+       "video": null
+      },
+      {
+       "n": 389,
+       "name": "Assembly Line Scheduling Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/assembly-line-scheduling/1",
+       "article": "https://www.geeksforgeeks.org/dsa/assembly-line-scheduling-dp-34/",
+       "video": null
+      },
+      {
+       "n": 390,
+       "name": "Painting the Fence problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/painting-the-fence3727/1",
+       "article": "https://www.geeksforgeeks.org/dsa/painting-fence-algorithm/",
+       "video": null
+      },
+      {
+       "n": 391,
+       "name": "Maximize The Cut Segments",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/cutted-segments1642/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximize-the-number-of-segments-of-length-p-q-and-r/",
+       "video": null
+      },
+      {
+       "n": 392,
+       "name": "Longest Common Subsequence",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/longest-common-subsequence/",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-common-subsequence-dp-4/",
+       "video": null
+      },
+      {
+       "n": 393,
+       "name": "Longest Repeated Subsequence",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/longest-repeating-subsequence2004/1",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-repeated-subsequence/",
+       "video": null
+      },
+      {
+       "n": 394,
+       "name": "Longest Increasing Subsequence",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/longest-increasing-subsequence/",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-increasing-subsequence-dp-3/",
+       "video": null
+      },
+      {
+       "n": 395,
+       "name": "Space Optimized Solution of LCS",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/space-optimized-solution-lcs/",
+       "video": null
+      },
+      {
+       "n": 396,
+       "name": "LCS (Longest Common Subsequence) of three strings",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/lcs-of-three-strings0028/1",
+       "article": "https://www.geeksforgeeks.org/dsa/lcs-longest-common-subsequence-three-strings/",
+       "video": null
+      },
+      {
+       "n": 397,
+       "name": "Maximum Sum Increasing Subsequence",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/maximum-sum-increasing-subsequence4749/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-sum-increasing-subsequence-dp-14/",
+       "video": null
+      },
+      {
+       "n": 398,
+       "name": "Count all subsequences having product less than K",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/count-subsequences-product-less-k/",
+       "video": null
+      },
+      {
+       "n": 399,
+       "name": "Longest subsequence such that difference between adjacent is one",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/longest-subsequence-such-that-difference-between-adjacents-is-one4724/1",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-subsequence-such-that-difference-between-adjacents-is-one/",
+       "video": null
+      },
+      {
+       "n": 400,
+       "name": "Maximum subsequence sum such that no three are consecutive",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-subsequence-sum-such-that-no-three-are-consecutive/",
+       "video": null
+      },
+      {
+       "n": 401,
+       "name": "Egg Dropping Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/egg-dropping-puzzle-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/egg-dropping-puzzle-dp-11/",
+       "video": null
+      },
+      {
+       "n": 402,
+       "name": "Maximum Length Chain of Pairs",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/maximum-length-of-pair-chain/",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-length-chain-of-pairs-dp-20/",
+       "video": null
+      },
+      {
+       "n": 403,
+       "name": "Maximum size square sub-matrix with all 1s",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/largest-square-formed-in-a-matrix0806/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-size-sub-matrix-with-all-1s-in-a-binary-matrix/",
+       "video": null
+      },
+      {
+       "n": 404,
+       "name": "Maximum sum of pairs with specific difference",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/pairs-with-specific-difference1533/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-sum-pairs-specific-difference/",
+       "video": null
+      },
+      {
+       "n": 405,
+       "name": "Min Cost Path Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-cost-path3833/1",
+       "article": "https://www.geeksforgeeks.org/dsa/min-cost-path-dp-6/",
+       "video": null
+      },
+      {
+       "n": 406,
+       "name": "Maximum difference of zeros and ones in binary string",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/maximum-difference-of-zeros-and-ones-in-binary-string4111/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-difference-zeros-ones-binary-string/",
+       "video": null
+      },
+      {
+       "n": 407,
+       "name": "Minimum number of jumps to reach end",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/jump-game-ii/",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-number-of-jumps-to-reach-end-of-a-given-array/",
+       "video": null
+      },
+      {
+       "n": 408,
+       "name": "Minimum cost to fill given weight in a bag",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/minimum-cost-to-fill-given-weight-in-a-bag1956/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-cost-to-fill-given-weight-in-a-bag/",
+       "video": null
+      },
+      {
+       "n": 409,
+       "name": "Minimum removals from array to make max \u2013min <= K",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/array-removals/1",
+       "article": "https://www.geeksforgeeks.org/dsa/minimum-removals-array-make-max-min-k/",
+       "video": null
+      },
+      {
+       "n": 410,
+       "name": "Longest Common Substring",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/longest-common-substring1452/1",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-common-substring-dp-29/",
+       "video": null
+      },
+      {
+       "n": 411,
+       "name": "Count number of ways to reach a given score in a game",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/reach-a-given-score-1587115621/1",
+       "article": "https://www.geeksforgeeks.org/dsa/count-number-ways-reach-given-score-game/",
+       "video": null
+      },
+      {
+       "n": 412,
+       "name": "Count Balanced Binary Trees of Height h",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/bbt-counter4914/1",
+       "article": "https://www.geeksforgeeks.org/dsa/count-balanced-binary-trees-height-h/",
+       "video": null
+      },
+      {
+       "n": 413,
+       "name": "LargestSum Contiguous Subarray",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://leetcode.com/problems/maximum-subarray/",
+       "article": "https://www.geeksforgeeks.org/dsa/largest-sum-contiguous-subarray/",
+       "video": null
+      },
+      {
+       "n": 414,
+       "name": "Smallest sum contiguous subarray",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/smallest-sum-contiguous-subarray/1",
+       "article": "https://www.geeksforgeeks.org/dsa/smallest-sum-contiguous-subarray/",
+       "video": null
+      },
+      {
+       "n": 415,
+       "name": "Unbounded Knapsack (Repetition of items allowed)",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/knapsack-with-duplicate-items4201/1",
+       "article": "https://www.geeksforgeeks.org/dsa/unbounded-knapsack-repetition-items-allowed/",
+       "video": null
+      },
+      {
+       "n": 416,
+       "name": "Word Break Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/word-break/",
+       "article": "https://www.geeksforgeeks.org/dsa/word-break-problem-dp-32/",
+       "video": null
+      },
+      {
+       "n": 417,
+       "name": "Largest Independent Set Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/largest-independent-set-problem/1",
+       "article": "https://www.geeksforgeeks.org/dsa/largest-independent-set-problem-using-dynamic-programming/",
+       "video": null
+      },
+      {
+       "n": 418,
+       "name": "Partition problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/partition-equal-subset-sum/",
+       "article": "https://www.geeksforgeeks.org/dsa/partition-problem-dp-18/",
+       "video": null
+      },
+      {
+       "n": 419,
+       "name": "Longest Palindromic Subsequence",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/longest-palindromic-subsequence/",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-palindromic-subsequence-dp-12/",
+       "video": null
+      },
+      {
+       "n": 420,
+       "name": "Count All Palindromic Subsequence in a given String",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/count-palindromic-subsequences/1",
+       "article": "https://www.geeksforgeeks.org/dsa/count-palindromic-subsequence-given-string/",
+       "video": null
+      },
+      {
+       "n": 421,
+       "name": "Longest Palindromic Substring",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/longest-palindromic-substring/",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-palindromic-substring/",
+       "video": null
+      },
+      {
+       "n": 422,
+       "name": "Longest alternating subsequence",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/longest-alternating-subsequence5951/1",
+       "article": "https://www.geeksforgeeks.org/dsa/longest-alternating-subsequence/",
+       "video": null
+      },
+      {
+       "n": 423,
+       "name": "Weighted Job Scheduling",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/weighted-job-scheduling/1",
+       "article": "https://www.geeksforgeeks.org/dsa/weighted-job-scheduling/",
+       "video": null
+      },
+      {
+       "n": 424,
+       "name": "Coin game winner where every player has three choices",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/coin-game-winner-every-player-three-choices/",
+       "video": null
+      },
+      {
+       "n": 425,
+       "name": "Count Derangements (Permutation such that no element appears in its original position)",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/count-derangements-permutation-such-that-no-element-appears-in-its-original-position/",
+       "video": null
+      },
+      {
+       "n": 426,
+       "name": "Maximum profit by buying and selling a share at most twice",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iii/",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-profit-by-buying-and-selling-a-share-at-most-twice/",
+       "video": null
+      },
+      {
+       "n": 427,
+       "name": "Optimal Strategy for a Game",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/optimal-strategy-for-a-game-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/optimal-strategy-for-a-game-dp-31/",
+       "video": null
+      },
+      {
+       "n": 428,
+       "name": "Optimal Binary Search Tree",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/optimal-binary-search-tree2214/1",
+       "article": "https://www.geeksforgeeks.org/dsa/optimal-binary-search-tree-dp-24/",
+       "video": null
+      },
+      {
+       "n": 429,
+       "name": "Palindrome Partitioning Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/palindrome-partitioning-ii/",
+       "article": "https://www.geeksforgeeks.org/dsa/palindrome-partitioning-dp-17/",
+       "video": null
+      },
+      {
+       "n": 430,
+       "name": "Word Wrap Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/word-wrap1646/1",
+       "article": "https://www.geeksforgeeks.org/dsa/word-wrap-problem-dp-19/",
+       "video": null
+      },
+      {
+       "n": 431,
+       "name": "Mobile Numeric Keypad Problem",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": "https://www.geeksforgeeks.org/problems/mobile-numeric-keypad5456/1",
+       "article": "https://www.geeksforgeeks.org/dsa/mobile-numeric-keypad-problem/",
+       "video": null
+      },
+      {
+       "n": 432,
+       "name": "Boolean Parenthesization Problem",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/boolean-parenthesization5610/1",
+       "article": "https://www.geeksforgeeks.org/dsa/boolean-parenthesization-problem-dp-37/",
+       "video": null
+      },
+      {
+       "n": 433,
+       "name": "Largest rectangular sub-matrix whose sum is 0",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/largest-rectangular-sub-matrix-whose-sum-is-0/1",
+       "article": "https://www.geeksforgeeks.org/dsa/largest-rectangular-sub-matrix-whose-sum-0/",
+       "video": null
+      },
+      {
+       "n": 434,
+       "name": "Largest area rectangular sub-matrix with equal number of 1\u2019s and 0\u2019s",
+       "difficulty": "",
+       "tags": [
+        "important"
+       ],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/largest-area-rectangular-sub-matrix-equal-number-1s-0s/",
+       "video": null
+      },
+      {
+       "n": 435,
+       "name": "Maximum sum rectangle in a 2D matrix",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/maximum-sum-rectangle2948/1",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-sum-rectangle-in-a-2d-matrix-dp-27/",
+       "video": null
+      },
+      {
+       "n": 436,
+       "name": "Maximum profit by buying and selling a share at most k times",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/best-time-to-buy-and-sell-stock-iv/",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-profit-by-buying-and-selling-a-share-at-most-k-times/",
+       "video": null
+      },
+      {
+       "n": 437,
+       "name": "Find if a string is interleaved of two other strings",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/interleaving-string/",
+       "article": "https://www.geeksforgeeks.org/dsa/find-if-a-string-is-interleaved-of-two-other-strings-dp-33/",
+       "video": null
+      },
+      {
+       "n": 438,
+       "name": "Maximum Length of Pair Chain",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/maximum-length-of-pair-chain/",
+       "article": "https://www.geeksforgeeks.org/dsa/maximum-length-chain-of-pairs-dp-20/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "title": "Bit Manipulation",
+   "sections": [
+    {
+     "title": "Bit Manipulation",
+     "problems": [
+      {
+       "n": 439,
+       "name": "Count set bits in an integer",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/number-of-1-bits/",
+       "article": "https://www.geeksforgeeks.org/dsa/count-set-bits-in-an-integer/",
+       "video": null
+      },
+      {
+       "n": 440,
+       "name": "Find the two non-repeating elements in an array of repeating elements",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/finding-the-numbers0215/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-two-non-repeating-elements-in-an-array-of-repeating-elements/",
+       "video": null
+      },
+      {
+       "n": 441,
+       "name": "Count number of bits to be flipped to convert A to B",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/minimum-bit-flips-to-convert-number/",
+       "article": "https://www.geeksforgeeks.org/dsa/count-number-of-bits-to-be-flipped-to-convert-a-to-b/",
+       "video": null
+      },
+      {
+       "n": 442,
+       "name": "Count total set bits in all numbers from 1 to n",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/count-total-set-bits-1587115620/1",
+       "article": "https://www.geeksforgeeks.org/dsa/count-total-set-bits-in-all-numbers-from-1-to-n/",
+       "video": null
+      },
+      {
+       "n": 443,
+       "name": "Program to find whether a no is power of two",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/power-of-two/",
+       "article": "https://www.geeksforgeeks.org/dsa/program-to-find-whether-a-given-number-is-power-of-2/",
+       "video": null
+      },
+      {
+       "n": 444,
+       "name": "Find position of the only set bit",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/find-position-of-set-bit3706/1",
+       "article": "https://www.geeksforgeeks.org/dsa/find-position-of-the-only-set-bit/",
+       "video": null
+      },
+      {
+       "n": 445,
+       "name": "Copy set bits in a range",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://www.geeksforgeeks.org/problems/set-all-the-bits-in-given-range-of-a-number4538/1",
+       "article": "https://www.geeksforgeeks.org/dsa/copy-set-bits-in-a-range/",
+       "video": null
+      },
+      {
+       "n": 446,
+       "name": "Divide two integers without using multiplication, division and mod operator",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/divide-two-integers/",
+       "article": "https://www.geeksforgeeks.org/dsa/divide-two-integers-without-using-multiplication-division-mod-operator/",
+       "video": null
+      },
+      {
+       "n": 447,
+       "name": "Calculate square of a number without using *, / and pow()",
+       "difficulty": "",
+       "tags": [],
+       "practice": null,
+       "article": "https://www.geeksforgeeks.org/dsa/calculate-square-of-a-number-without-using-and-pow/",
+       "video": null
+      },
+      {
+       "n": 448,
+       "name": "Power Set",
+       "difficulty": "",
+       "tags": [],
+       "practice": "https://leetcode.com/problems/subsets/",
+       "article": "https://www.geeksforgeeks.org/dsa/power-set/",
+       "video": null
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

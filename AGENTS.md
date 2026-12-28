@@ -32,7 +32,7 @@ npm run build
 - To add a sheet: place `data/sheets/<file>.json`, run `node scripts/split-sheets.mjs`, import its `core/` file in `lib/sheet.ts`, and register it in `SHEETS` with a dynamic `import()` for its `links/` file.
 
 ### Persisted Keys (Do Not Break User Data)
-- Never rename `STORAGE_KEY` (`"dsa-tracker:v1"` in `lib/storageKey.ts`) or existing sheet `id`s in `lib/sheet.ts` (`a2z`, `nc150`, `cses`, `cp31`, `atcoder-dp`, `cf-edu-itmo`, `a2oj`, `cf-edu-community`, `a2oj-extra`).
+- Never rename `STORAGE_KEY` (`"dsa-tracker:v1"` in `lib/storageKey.ts`) or existing sheet `id`s in `lib/sheet.ts` (`a2z`, `nc150`, `babbar450`, `cses`, `cp31`, `atcoder-dp`, `cf-edu-itmo`, `a2oj`, `cf-edu-community`, `a2oj-extra`).
 - Progress is keyed by canonical problem key (`<platform>:<slug>` from `lib/platforms.ts`, with intra-sheet duplicate-link disambiguation in `assignKeys` in `lib/sheet.ts`, falling back to `<sheetId>:<n>`). Do not change key derivation without preserving migration support (`LEGACY_KEYS` in `lib/store.ts`).
 
 ### Client State, Undo & Sync

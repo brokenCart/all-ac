@@ -3,8 +3,8 @@
 Track the DSA problems you've solved across sheets and platforms. Tick a problem once and it counts in
 every sheet that lists it.
 
-Sheets: Striver A2Z, NeetCode 150, CSES Problem Set, CP-31, AtCoder Educational DP Contest, Codeforces EDU
-(ITMO Academy and Community courses), A2OJ Ladders and A2OJ Extra.
+Sheets: Striver A2Z, NeetCode 150, Love Babbar 450, CSES Problem Set, CP-31, AtCoder Educational DP Contest,
+Codeforces EDU (ITMO Academy and Community courses), A2OJ Ladders and A2OJ Extra.
 
 ## Run locally
 
@@ -53,6 +53,7 @@ rebuild them from their sources:
 |---|---|
 | Striver A2Z | `python3 -I scripts/parse-striver.py <sheet.xlsx> data/sheets/striver-a2z.json` |
 | NeetCode 150 | `python3 -I scripts/build-neetcode.py data/sheets/neetcode-150.json` |
+| Love Babbar 450 | `python3 -I scripts/build-babbar.py <FINAL450.xlsx> data/sheets/love-babbar-450.json` |
 | CSES | `python3 -I scripts/build-cses.py data/sheets/cses.json` |
 | CP-31 | `python3 -I scripts/build-cp31.py data/sheets/cp-31.source.txt data/sheets/cp-31.json` |
 | AtCoder DP | `python3 -I scripts/build-atcoder-dp.py data/sheets/atcoder-dp.json` |
@@ -68,6 +69,10 @@ sign-in, and the course must be joined at codeforces.com/edu/courses.
 A2OJ is offline, so `build-a2oj.py` reads the ladder pages saved from a static clone: download
 `Ladder11.html` to `Ladder32.html` from `https://earthshakira.github.io/a2oj-clientside/server/` into
 one folder first.
+
+Copies of Love Babbar's spreadsheet are on GitHub, such as
+`love_babbar_FINAL450.xlsx` in `viren-sureja/Love-Babbar-450`. `build-babbar.py` takes the problems from it and
+current links from GeeksforGeeks' page for the same sheet.
 
 `scripts/check-articles.py` checks Striver A2Z article links and saves Internet Archive copies.
 
