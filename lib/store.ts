@@ -75,6 +75,11 @@ for (const p of ALL_ENTRIES) {
   const fallback = `${p.sheetId}:${p.n}`;
   if (p.key !== fallback) LEGACY_KEYS.set(fallback, p.key);
 }
+/** Canonical keys that changed because a sheet's practice link was corrected: old key → current key. */
+const RENAMED_KEYS: Record<string, string> = {
+  "leetcode:coin-change-2": "leetcode:coin-change-ii",
+};
+for (const [old, key] of Object.entries(RENAMED_KEYS)) LEGACY_KEYS.set(old, key);
 
 let state: State = EMPTY;
 let loaded = false;
@@ -113,7 +118,7 @@ function load() {
 }
 
 /** Sanitize shape, migrate legacy fallback keys, and promote off-sheet solves whose problem has since joined a sheet. */
-function normalizeState(raw: State): State {
+export function normalizeState(raw: State): State {
   const rawSolved = raw.solved && typeof raw.solved === "object" && !Array.isArray(raw.solved) ? raw.solved : {};
   const rawExtras = Array.isArray(raw.extras) ? raw.extras : [];
   const rawLog = Array.isArray(raw.log) ? raw.log : [];
@@ -121,7 +126,9 @@ function normalizeState(raw: State): State {
   const solved: Record<string, Entry> = {};
   for (const [k, entry] of Object.entries(rawSolved)) {
     const canonical = LEGACY_KEYS.get(k) ?? k;
-    if (!solved[canonical] || canonical === k) solved[canonical] = entry;
+    const have = solved[canonical];
+    // Solved under both the old and the current key: the later change wins, as in a merge.
+    if (!have || stampOf(entry) > stampOf(have) || (canonical === k && stampOf(entry) === stampOf(have))) solved[canonical] = entry;
   }
   const extras: Extra[] = [];
   for (const x of rawExtras) {
@@ -150,6 +157,14 @@ function normalizeState(raw: State): State {
     }
     return out;
   };
+  const removed = marks(raw.removed);
+  const cut = marks(raw.cut);
+  // Two keys that became one could differ, ticked under one and unticked under the other: the tick stays,
+  // so the other key's marker must not undo it in the next merge.
+  for (const key of Object.values(RENAMED_KEYS)) {
+    if (!solved[key]) continue;
+    for (const m of [removed, cut]) if (m && m[key] >= stampOf(solved[key])) delete m[key];
+  }
   return {
     ...EMPTY,
     ...raw,
@@ -157,8 +172,8 @@ function normalizeState(raw: State): State {
     extras,
     log,
     notes: Object.keys(notes).length ? notes : undefined,
-    removed: marks(raw.removed),
-    cut: marks(raw.cut),
+    removed,
+    cut,
     clearedAt: typeof raw.clearedAt === "number" ? raw.clearedAt : undefined,
   };
 }

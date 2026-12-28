@@ -14,6 +14,12 @@ NS = {
 }
 REL_NS = "{http://schemas.openxmlformats.org/package/2006/relationships}"
 
+# Practice links the sheet has under an address LeetCode has since renamed. Problems are keyed by link,
+# so when adding one, add its old key to RENAMED_KEYS in lib/store.ts to keep saved ticks.
+RENAMED = {
+    "https://leetcode.com/problems/coin-change-2/": "https://leetcode.com/problems/coin-change-ii/",
+}
+
 
 def col_of(ref):
     return re.match(r"[A-Z]+", ref).group(0)
@@ -86,7 +92,7 @@ def main(path, out):
                 "difficulty": (str((cells.get("C") or ("", None))[0] or "").strip().capitalize() or "Easy"),
                 "article": link("G"),
                 "video": link("H"),
-                "practice": practice,
+                "practice": RENAMED.get(practice, practice),
             }
             if section is None:
                 section = {"title": "Problems", "problems": []}

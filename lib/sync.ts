@@ -24,6 +24,7 @@ import {
   getState,
   mergeStates,
   needsFirstSheet,
+  normalizeState,
   onStateChange,
   replaceState,
   undoHeldUntil,
@@ -129,7 +130,9 @@ const ok = (): Partial<Account> => ({ status: "synced", syncedAt: Date.now(), er
 async function fetchRemote(id: string): Promise<State | null> {
   const { data, error } = await (await sb()).from("progress").select("state").eq("user_id", id).maybeSingle();
   if (error) throw error;
-  return (data?.state as State | undefined) ?? null;
+  // The account's copy may predate a key change; bring it up to date so both sides merge on the same keys.
+  const remote = data?.state as State | undefined;
+  return remote ? normalizeState(remote) : null;
 }
 
 /** Push after a short pause, or once the "undo" offer closes if one is open. */
