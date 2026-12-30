@@ -1,0 +1,157 @@
+"use client";
+
+import { usePathname, useRouter, type useSearchParams } from "next/navigation";
+import { useRef, useState } from "react";
+import { X } from "lucide-react";
+import type { Band, Problem } from "@/lib/sheet";
+import { isDue, noteOf, type State } from "@/lib/store";
+
+type Status = "all" | "todo" | "solved" | "due" | "noted";
+const STATUSES: [Status, string][] = [
+  ["all", "any status"],
+  ["todo", "to do"],
+  ["solved", "solved"],
+  ["due", "revise due"],
+  ["noted", "noted"],
+];
+
+export type Params = Pick<ReturnType<typeof useSearchParams>, "get" | "toString">;
+
+/**
+ * A problem table's filters: text, level and status. They live in the address (?q=&level=&status=),
+ * so leaving the page and coming back, reloading or sharing the link keeps them. `pinned` params are
+ * written along with every change and survive clearing (the companies page's company).
+ */
+export function useProblemFilters(params: Params, bands: Pick<Band, "id" | "label">[], pinned: Record<string, string | null> = {}) {
+  const router = useRouter();
+  const path = usePathname();
+  // The text filter updates on every keystroke, so it is held here and mirrored to the URL.
+  const urlQ = params.get("q") ?? "";
+  const [q, setQState] = useState(urlQ);
+  const [prevUrlQ, setPrevUrlQ] = useState(urlQ);
+  if (urlQ !== prevUrlQ) {
+    setPrevUrlQ(urlQ);
+    if (urlQ !== q && urlQ !== q.trim()) setQState(urlQ);
+  }
+
+  const bandParam = params.get("level") ?? "all";
+  const band = bands.some((b) => b.id === bandParam) ? bandParam : "all";
+  const statusParam = params.get("status");
+  const status: Status = STATUSES.some(([id]) => id === statusParam) ? (statusParam as Status) : "all";
+
+  function go(next: URLSearchParams, patch: Record<string, string | null>) {
+    for (const [k, v] of Object.entries({ ...pinned, ...patch })) {
+      if (v === null) next.delete(k);
+      else next.set(k, v);
+    }
+    const qs = next.toString();
+    router.replace(qs ? `${path}?${qs}` : path, { scroll: false });
+  }
+  const setParam = (patch: Record<string, string | null>) => go(new URLSearchParams(params.toString()), patch);
+
+  const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
+  return {
+    q,
+    band,
+    status,
+    bands,
+    filtered: terms.length > 0 || band !== "all" || status !== "all",
+    setParam,
+    setQ(v: string) {
+      setQState(v);
+      setParam({ q: v.trim() ? v : null });
+    },
+    clear() {
+      setQState("");
+      go(new URLSearchParams(), {});
+    },
+    matches(p: Problem, s: State, now: number): boolean {
+      const e = s.solved[p.key];
+      if (band !== "all" && p.band !== band) return false;
+      if (status === "todo" && e) return false;
+      if (status === "solved" && !e) return false;
+      if (status === "due" && !isDue(e, now)) return false;
+      if (status === "noted" && !noteOf(s, p.key)) return false;
+      if (!terms.length) return true;
+      const hay = `#${p.n} ${p.name} ${p.section} ${p.tags.join(" ")} ${noteOf(s, p.key)}`.toLowerCase();
+      return terms.every((t) => hay.includes(t));
+    },
+  };
+}
+
+export function ProblemFilters({
+  f,
+  filtered = f.filtered,
+  children,
+}: {
+  f: ReturnType<typeof useProblemFilters>;
+  /** Whether anything is filtered, when the page adds filters of its own (as `children`). */
+  filtered?: boolean;
+  children?: React.ReactNode;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  return (
+    <div className="filters" role="search">
+      <label className="field">
+        <span className="sr-only">Filter by name or number</span>
+        <input
+          ref={inputRef}
+          value={f.q}
+          onChange={(e) => f.setQ(e.target.value)}
+          onKeyDown={(e) => {
+            if (e.key === "Escape") {
+              if (f.q) f.setQ("");
+              else inputRef.current?.blur();
+            }
+          }}
+          placeholder="filter by name, topic, note or #number"
+        />
+        {f.q && (
+          <button
+            type="button"
+            className="input-clear"
+            aria-label="Clear filter text"
+            onClick={() => {
+              f.setQ("");
+              inputRef.current?.focus();
+            }}
+          >
+            <X size={13} strokeWidth={1.75} aria-hidden />
+          </button>
+        )}
+      </label>
+      {f.bands.length > 0 && (
+        <div className="seg" role="group" aria-label="Level">
+          {[{ id: "all", label: "all" }, ...f.bands].map((b) => (
+            <button
+              key={b.id}
+              type="button"
+              aria-pressed={f.band === b.id}
+              onClick={() => f.setParam({ level: b.id === "all" ? null : b.id })}
+            >
+              {b.label}
+            </button>
+          ))}
+        </div>
+      )}
+      <div className="seg" role="group" aria-label="Status">
+        {STATUSES.map(([id, label]) => (
+          <button
+            key={id}
+            type="button"
+            aria-pressed={f.status === id}
+            onClick={() => f.setParam({ status: id === "all" ? null : id })}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      {children}
+      {filtered && (
+        <button type="button" className="btn btn-quiet" onClick={f.clear}>
+          <X size={13} strokeWidth={1.75} aria-hidden /> clear filters
+        </button>
+      )}
+    </div>
+  );
+}

@@ -24,11 +24,14 @@ npm run build
 
 ### Sheet Data Pipeline
 - Source sheets live in `data/sheets/*.json` and are **not** imported directly by the app.
-- `node scripts/split-sheets.mjs` splits each sheet into:
-  - `data/sheets/core/<id>.json` — names, levels, tags, and practice links (bundled on every page)
+- `node scripts/split-sheets.mjs` turns them and `data/companies/lists.json` into:
+  - `data/problems.json` — every problem once: practice link, name, level, tags (bundled on every page)
+  - `data/sheets/core/<id>.json` — each sheet's steps as positions in `problems.json`, plus any name, level or tags the sheet gives differently (bundled on every page)
   - `data/sheets/links/<id>.json` — article, archive, and video links (lazy-loaded per sheet by `lib/links.ts`)
-- Whenever you add or edit a sheet JSON, run `node scripts/split-sheets.mjs` and **commit the updated `core/` and `links/` files** along with the source JSON.
-- Keep `CORE_FIELDS` and `LINK_FIELDS` in `scripts/split-sheets.mjs` aligned with `RawSheet` and `Links` in `lib/sheet.ts`.
+  - `data/companies/core.json` — each company's problems as positions in `problems.json`
+- Whenever you add or edit a sheet JSON or the company lists, run `node scripts/split-sheets.mjs` and **commit all of its updated output** along with the source JSON.
+- Keep the formats it writes aligned with `ProblemRow`, `RawSheet` and `Links` in `lib/sheet.ts`.
+- Companies (`lib/companies.ts`) are a view, not sheets. Import that module from `app/companies/` only, so other pages don't load the lists. Problems only companies list have `sheetId: ""`: check `onSheet(p)` before using a problem's sheet, step or number, and link to it with `problemHref(p)`.
 - To add a sheet: place `data/sheets/<file>.json`, run `node scripts/split-sheets.mjs`, import its `core/` file in `lib/sheet.ts`, and register it in `SHEETS` with a dynamic `import()` for its `links/` file.
 
 ### Persisted Keys (Do Not Break User Data)

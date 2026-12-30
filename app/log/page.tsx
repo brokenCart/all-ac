@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRef, useState } from "react";
 import { Download, RotateCcw, Upload, X } from "lucide-react";
-import { ENTRIES_BY_KEY, PROBLEMS_BY_KEY, getSheet, levelLabel, levelTone } from "@/lib/sheet";
+import { ENTRIES_BY_KEY, PROBLEMS_BY_KEY, getSheet, levelLabel, levelTone, onSheet, problemHref } from "@/lib/sheet";
 import { useActiveSheet } from "@/lib/useSheet";
 import { useFirstRun } from "@/components/FirstSheet";
 import { Overall } from "@/components/Overall";
@@ -192,9 +192,9 @@ export default function LogPage() {
                         {p ? (
                           <>
                             <span className="dim">
-                              {getSheet(p.sheetId).short} #{p.n}
+                              {onSheet(p) ? `${getSheet(p.sheetId).short} #${p.n}` : "company lists"}
                             </span>{" "}
-                            <Link href={`/?sheet=${p.sheetId}&step=${p.step}#p-${p.n}`}>{p.name}</Link>
+                            <Link href={problemHref(p)}>{p.name}</Link>
                           </>
                         ) : x ? (
                           <a href={x.url} target="_blank" rel="noreferrer">

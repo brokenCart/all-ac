@@ -9,10 +9,14 @@
  * xlsx), run `node scripts/split-sheets.mjs` (dev and build run it too), import its core/ file here
  * and add one `buildSheet` call to SHEETS, with a loader for its links/ file.
  *
- * Every page bundles the core of every sheet: names, levels, tags and practice links, which keys,
- * search, standing and the log need. The article, archive and video links are most of the bytes and
- * only the problem tables show them, so they load per sheet when a table needs them (lib/links.ts).
+ * Every page bundles data/problems.json, which holds each problem's name, level, tags and practice
+ * link once, and the core of every sheet, which is references into it: keys, search, standing and the
+ * log need them all. It also holds the problems only company lists ask (lib/companies.ts), so those
+ * are searchable and trackable everywhere too. The article, archive and video links are most of the
+ * bytes and only the problem tables show them, so they load per sheet when a table needs them
+ * (lib/links.ts).
  */
+import problemRows from "@/data/problems.json";
 import striverA2Z from "@/data/sheets/core/striver-a2z.json";
 import neetcode150 from "@/data/sheets/core/neetcode-150.json";
 import loveBabbar450 from "@/data/sheets/core/love-babbar-450.json";
@@ -41,8 +45,9 @@ export interface Band {
 export interface Problem {
   /** Canonical identity across sheets. */
   key: string;
+  /** "" for a problem reached through a company list instead of a sheet (see onSheet). */
   sheetId: string;
-  /** Position in its sheet. */
+  /** Position in its sheet or company list; 0 for a problem that is on no sheet. */
   n: number;
   name: string;
   /** Easy/Medium/Hard for interview sheets; null on rating-based and unlevelled sheets (CSES). */
@@ -104,31 +109,53 @@ export interface Sheet {
   loadLinks: () => Promise<{ default: unknown }>;
 }
 
+/** data/problems.json: practice link, name, level (a difficulty, a rating or null) and tags. */
+type ProblemRow = [practice: string, name: string, level: string | number | null, tags: string[]];
+const ROWS = problemRows as unknown as ProblemRow[];
+
+/** What a sheet says differently about a problem, or all there is to one without a practice link. */
+interface OwnFields {
+  name?: string;
+  level?: string | number | null;
+  tags?: string[];
+}
+/** A problem in a sheet: its position in ROWS, with the sheet's own fields if any, or the problem itself. */
+type ProblemRef = number | [number, OwnFields] | OwnFields;
+
 /** Bundled sheet format (data/sheets/core/*.json, made by scripts/split-sheets.mjs). */
 export interface RawSheet {
+  /** False when the sheet gives no levels (or tags) at all, whatever ROWS says about its problems. */
+  levels: boolean;
+  tags: boolean;
   steps: {
     n: number;
     title: string;
-    sections: {
-      title: string;
-      problems: {
-        n: number;
-        name: string;
-        difficulty?: string;
-        rating?: number;
-        tags?: string[];
-        practice: string | null;
-      }[];
-    }[];
+    sections: { title: string; problems: ProblemRef[] }[];
   }[];
 }
 
-function normDifficulty(d: string | undefined): Difficulty | null {
-  const s = (d ?? "").trim().toLowerCase();
-  if (!s) return null;
-  if (s.startsWith("h")) return "Hard";
-  if (s.startsWith("m")) return "Medium";
-  return "Easy";
+interface RawProblem {
+  n: number;
+  name: string;
+  difficulty: Difficulty | null;
+  rating: number | null;
+  tags: string[];
+  practice: string | null;
+}
+
+/** A reference with its shared row filled in. */
+function resolve(ref: ProblemRef, n: number, { levels, tags }: Pick<RawSheet, "levels" | "tags">): RawProblem {
+  const [at, own] = typeof ref === "number" ? [ref, {}] : Array.isArray(ref) ? ref : [null, ref];
+  const [practice, name, rowLevel, rowTags]: ProblemRow | [null, string, null, string[]] = at === null ? [null, "", null, []] : ROWS[at];
+  const level = !levels ? null : own.level !== undefined ? own.level : rowLevel;
+  return {
+    n,
+    name: own.name ?? name,
+    difficulty: typeof level === "string" ? (level as Difficulty) : null,
+    rating: typeof level === "number" ? level : null,
+    tags: tags ? (own.tags ?? rowTags) : [],
+    practice,
+  };
 }
 
 const DIFFICULTY_BANDS: Omit<Band, "total">[] = [
@@ -181,20 +208,18 @@ function slugMatch(name: string, slug: string): number {
  * ticking one technique doesn't tick the others. With `repeats`, entries sharing a link are the same
  * problem listed again under another name, and all share the key.
  */
-function assignKeys(id: string, raw: RawSheet, repeats: boolean): Map<number, string> {
+function assignKeys(id: string, problems: RawProblem[], repeats: boolean): Map<number, string> {
   const byLink = new Map<string, { n: number; name: string; slug: string }[]>();
   const keys = new Map<number, string>();
-  for (const st of raw.steps)
-    for (const sec of st.sections)
-      for (const p of sec.problems) {
-        const link = p.practice ? parseProblemLink(p.practice) : null;
-        if (!link) {
-          keys.set(p.n, `${id}:${p.n}`);
-          continue;
-        }
-        const slug = link.key.slice(link.key.indexOf(":") + 1);
-        byLink.set(link.key, [...(byLink.get(link.key) ?? []), { n: p.n, name: p.name, slug }]);
-      }
+  for (const p of problems) {
+    const link = p.practice ? parseProblemLink(p.practice) : null;
+    if (!link) {
+      keys.set(p.n, `${id}:${p.n}`);
+      continue;
+    }
+    const slug = link.key.slice(link.key.indexOf(":") + 1);
+    byLink.set(link.key, [...(byLink.get(link.key) ?? []), { n: p.n, name: p.name, slug }]);
+  }
   for (const [key, entries] of byLink) {
     let best = entries[0];
     for (const e of entries) if (slugMatch(e.name, e.slug) > slugMatch(best.name, best.slug)) best = e;
@@ -214,29 +239,32 @@ function buildSheet(opts: {
   repeats?: boolean;
 }): Sheet {
   const { id, name, about, raw, loadLinks, stepNames = {}, repeats = false } = opts;
-  const rawProblems = raw.steps.flatMap((st) => st.sections.flatMap((sec) => sec.problems));
-  const levelled = rawProblems.some((p) => p.rating != null || !!normDifficulty(p.difficulty));
-  const keys = assignKeys(id, raw, repeats);
+  // Problems number 1, 2, 3, … through the sheet.
+  const rawProblems = raw.steps
+    .flatMap((st) => st.sections.flatMap((sec) => sec.problems))
+    .map((ref, i) => resolve(ref, i + 1, raw));
+  const levelled = rawProblems.some((p) => p.rating != null || p.difficulty != null);
+  const keys = assignKeys(id, rawProblems, repeats);
+  let next = 0;
   const steps = raw.steps.map<Step>((st) => {
     const sections = st.sections.map((sec) => ({
       title: sec.title,
-      problems: sec.problems.map<Problem>((p) => {
-        const link = p.practice ? parseProblemLink(p.practice) : null;
-        const difficulty = normDifficulty(p.difficulty);
-        const rating = p.rating ?? null;
+      problems: sec.problems.map<Problem>(() => {
+        const { n, name, difficulty, rating, tags, practice } = rawProblems[next++];
+        const link = practice ? parseProblemLink(practice) : null;
         return {
-          key: keys.get(p.n)!,
+          key: keys.get(n)!,
           sheetId: id,
-          n: p.n,
-          name: p.name,
+          n,
+          name,
           difficulty,
           rating,
           band: bandOf(difficulty, rating, levelled),
-          tags: p.tags ?? [],
+          tags,
           step: st.n,
           section: sec.title,
           platform: link ? link.platform : null,
-          practice: p.practice,
+          practice,
         };
       }),
     }));
@@ -428,9 +456,32 @@ export function getSheet(id: string | undefined | null): Sheet {
 /** Every sheet entry, across sheets (a problem may appear more than once, once per sheet). */
 export const ALL_ENTRIES: Problem[] = SHEETS.flatMap((s) => s.problems);
 
-/** One entry per canonical problem: the first sheet that lists it represents it. */
+/** The problem at a position in data/problems.json, on its own rather than as a sheet's entry. */
+export function sharedProblem(at: number, n = 0): Problem {
+  const { name, difficulty, rating, tags, practice } = resolve(at, n, { levels: true, tags: true });
+  const link = parseProblemLink(practice!)!;
+  const band = difficulty || rating != null ? bandOf(difficulty, rating, true) : "";
+  return { key: link.key, sheetId: "", n, name, difficulty, rating, band, tags, step: 0, section: "", platform: link.platform, practice };
+}
+
+/** False for a problem that only company lists hold: it has no sheet, step or number to show. */
+export const onSheet = (p: Problem) => p.sheetId !== "";
+
+/** Where a problem lives in the app: its row on its sheet's map, or in the company list that asks it most. */
+export function problemHref(p: Problem): string {
+  return onSheet(p) ? `/?sheet=${p.sheetId}&step=${p.step}#p-${p.n}` : `/companies?find=${encodeURIComponent(p.key)}`;
+}
+
+/**
+ * One entry per canonical problem: the first sheet that lists it represents it. Problems only company
+ * lists hold come after every sheet's.
+ */
 export const PROBLEMS_BY_KEY = new Map<string, Problem>();
 for (const p of ALL_ENTRIES) if (!PROBLEMS_BY_KEY.has(p.key)) PROBLEMS_BY_KEY.set(p.key, p);
+ROWS.forEach(([practice], at) => {
+  const key = parseProblemLink(practice)?.key;
+  if (key && !PROBLEMS_BY_KEY.has(key)) PROBLEMS_BY_KEY.set(key, sharedProblem(at));
+});
 export const UNIQUE_PROBLEMS: Problem[] = [...PROBLEMS_BY_KEY.values()];
 
 /** Every sheet entry for each canonical problem (a sheet can list the same problem twice). */

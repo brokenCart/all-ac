@@ -15,6 +15,7 @@ import { askForSheetList } from "./Welcome";
 const NAV = [
   { href: "/", label: "map" },
   { href: "/problems", label: "problems" },
+  { href: "/companies", label: "companies" },
   { href: "/revise", label: "revise" },
   { href: "/log", label: "log" },
 ];

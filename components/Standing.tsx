@@ -99,7 +99,7 @@ export function Standing({ s, sheet, onReset }: { s: State; sheet: Sheet; onRese
           </dd>
           {dueElsewhere > 0 && (
             <dd className="kv-note">
-              <Link href="/revise">+{dueElsewhere} in other sheets</Link>
+              <Link href="/revise">+{dueElsewhere} elsewhere</Link>
             </dd>
           )}
         </div>

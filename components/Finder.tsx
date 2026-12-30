@@ -3,7 +3,7 @@
 import { useRouter } from "next/navigation";
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, Search, X } from "lucide-react";
-import { PROBLEMS_BY_KEY, SHEETS, UNIQUE_PROBLEMS, getSheet, levelLabel, levelTone, type Problem, type Sheet } from "@/lib/sheet";
+import { PROBLEMS_BY_KEY, SHEETS, UNIQUE_PROBLEMS, getSheet, levelLabel, levelTone, onSheet, problemHref, type Problem, type Sheet } from "@/lib/sheet";
 import { useActiveSheet } from "@/lib/useSheet";
 import { parseProblemLink, type ParsedLink } from "@/lib/platforms";
 import { addExtra, markSolved, useStore } from "@/lib/store";
@@ -25,8 +25,8 @@ function search(q: string, sheet: Sheet): Result[] {
   if (!query) return [];
   const link = linkIn(query);
   if (link) {
-    const onSheet = sheet.problems.find((p) => p.key === link.key) ?? PROBLEMS_BY_KEY.get(link.key);
-    return onSheet ? [{ kind: "problem", p: onSheet }] : [{ kind: "extra", link }];
+    const known = sheet.problems.find((p) => p.key === link.key) ?? PROBLEMS_BY_KEY.get(link.key);
+    return known ? [{ kind: "problem", p: known }] : [{ kind: "extra", link }];
   }
   const num = query.match(/^#?(\d{1,3})$/);
   const out: Problem[] = [];
@@ -124,10 +124,13 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
     setSaid({ id: ++saidSeq.current, text });
   }
 
-  /** Open the problem's step on the map, scrolled to and highlighted (switching sheet if it lives elsewhere). */
+  /**
+   * Open the problem's step on the map, scrolled to and highlighted (switching sheet if it lives
+   * elsewhere), or the company list that asks it most if it's on no sheet.
+   */
   function jump(p: Problem) {
-    router.push(`/?sheet=${p.sheetId}&step=${p.step}#p-${p.n}`, { scroll: false });
-    window.dispatchEvent(new CustomEvent(JUMP_EVENT, { detail: p.n }));
+    router.push(problemHref(p), { scroll: false });
+    if (onSheet(p)) window.dispatchEvent(new CustomEvent(JUMP_EVENT, { detail: p.n }));
     setOpen(false);
     setQ("");
     setSaid(null);
@@ -137,7 +140,8 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
   function solve(p: Problem) {
     const was = !!s.solved[p.key];
     markSolved(p.key);
-    announce(was ? `#${p.n} ${p.name} was already solved` : `Solved #${p.n} ${p.name}`);
+    const name = onSheet(p) ? `#${p.n} ${p.name}` : p.name;
+    announce(was ? `${name} was already solved` : `Solved ${name}`);
     if (linkMode) {
       setQ("");
       setOpen(false);
@@ -307,13 +311,19 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
                   onPointerMove={(e) => onRowPointerMove(e, i)}
                   onClick={() => commit(r)}
                 >
-                  <span className="finder-num">#{r.p.n}</span>
+                  <span className="finder-num">{onSheet(r.p) && `#${r.p.n}`}</span>
                   <span className="finder-name">
                     {r.p.name}
                     <span className="finder-sub">
-                      <span className="finder-sub-num">#{r.p.n} · </span>
-                      {SHEETS.length > 1 && <>{getSheet(r.p.sheetId).short} · </>}
-                      {getSheet(r.p.sheetId).steps[r.p.step - 1].short}
+                      {onSheet(r.p) ? (
+                        <>
+                          <span className="finder-sub-num">#{r.p.n} · </span>
+                          {SHEETS.length > 1 && <>{getSheet(r.p.sheetId).short} · </>}
+                          {getSheet(r.p.sheetId).steps[r.p.step - 1].short}
+                        </>
+                      ) : (
+                        "company lists"
+                      )}
                       {levelLabel(r.p) && (
                         <>
                           {" · "}

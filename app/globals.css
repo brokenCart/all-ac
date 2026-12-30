@@ -1469,6 +1469,36 @@ a.pname:hover {
 .lshape-row span[data-on] {
   background: var(--amber);
 }
+/* companies: the picker above the table, one dot field per company in even columns */
+.companies {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
+  gap: 0 28px;
+  margin-bottom: 18px;
+}
+.companies .overall-sheet {
+  width: calc(100% + 14px);
+  gap: 7px;
+  padding: 9px 14px;
+}
+.companies-name {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  max-width: 248px; /* the width of 50 dots, so the count ends where a full field does */
+}
+/* phones: two columns, each field wrapping, so the problems aren't a long scroll away */
+@media (max-width: 760px) {
+  .companies {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .companies-name {
+    gap: 8px;
+  }
+  .companies .pad-lead {
+    display: none; /* no room for "0002/2289" beside a name, and nothing lines up with it here */
+  }
+}
 .everywhere {
   font-size: 12px;
   color: var(--dim);
@@ -1625,14 +1655,14 @@ a.pname:hover {
     right: 0;
     bottom: 0;
     z-index: 25;
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
+    display: flex;
     gap: 0;
     padding-bottom: env(safe-area-inset-bottom);
     background: var(--bg);
     border-top: 1px solid var(--line-strong);
   }
   .topnav-link {
+    flex: 1 1 auto; /* tabs share the width by the length of their names */
     justify-content: center;
     gap: 6px;
     min-height: 52px;
