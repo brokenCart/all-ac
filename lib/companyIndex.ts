@@ -16,10 +16,14 @@ const COMPANY_INDEX: CompanyEntry[] = index;
 const squash = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 const words = (s: string) => s.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
 
+/** What people call a company when it isn't part of its name. */
+const NICKNAMES: Record<string, string> = { "American Express": "amex" };
+const namesOf = (name: string) => [name, NICKNAMES[name]].filter(Boolean);
+
 /** Whether a company answers to what was typed: any part of its name, for filtering the list of them. */
 export function companyMatches(name: string, query: string): boolean {
   const q = squash(query);
-  return q ? squash(name).includes(q) : !query.trim();
+  return q ? namesOf(name).some((n) => squash(n).includes(q)) : !query.trim();
 }
 
 export interface CompanyHit {
@@ -34,8 +38,9 @@ export interface CompanyHit {
 export function findCompanies(query: string, limit = 3): CompanyHit[] {
   const q = squash(query);
   if (q.length < 2) return [];
-  const hits = COMPANY_INDEX.filter((c) => squash(c.name).startsWith(q) || words(c.name).some((w) => w.startsWith(q)))
-    .map((company) => ({ company, rest: "", exact: squash(company.name) === q }))
+  const starts = (name: string) => squash(name).startsWith(q) || words(name).some((w) => w.startsWith(q));
+  const hits = COMPANY_INDEX.filter((c) => namesOf(c.name).some(starts))
+    .map((company) => ({ company, rest: "", exact: namesOf(company.name).some((n) => squash(n) === q) }))
     .sort((a, b) => Number(b.exact) - Number(a.exact));
   if (hits.length) return hits.slice(0, limit);
 
@@ -43,7 +48,7 @@ export function findCompanies(query: string, limit = 3): CompanyHit[] {
   const typed = query.trim().split(/\s+/);
   for (let n = typed.length - 1; n > 0; n--) {
     const named = squash(typed.slice(0, n).join(" "));
-    const company = COMPANY_INDEX.find((c) => squash(c.name) === named || (named.length > 3 && words(c.name)[0] === named));
+    const company = COMPANY_INDEX.find((c) => namesOf(c.name).some((n) => squash(n) === named) || (named.length > 3 && words(c.name)[0] === named));
     if (company) return [{ company, rest: typed.slice(n).join(" "), exact: true }];
   }
   return [];
