@@ -3,7 +3,7 @@
 import { memo, startTransition, useCallback, useEffect, useId, useRef, useState } from "react";
 import { Archive, BookOpen, Check, ChevronDown, ExternalLink, NotebookPen, Play, RotateCcw, X } from "lucide-react";
 import { ENTRIES_BY_KEY, articleHref, getSheet, levelLabel, levelTone, onSheet, type Links, type Problem } from "@/lib/sheet";
-import { useLinks } from "@/lib/links";
+import { useLinks, type LinkKinds } from "@/lib/links";
 import {
   cancelRevisit,
   daysUntil,
@@ -240,7 +240,7 @@ export function ProblemTable({
   const barRef = useRef<HTMLDivElement>(null);
   // The row whose note is open for editing; one at a time per table.
   const [noting, setNoting] = useState<string | null>(null);
-  const linksOf = useLinks([...new Set(groups.flatMap((g) => g.problems.map((p) => p.sheetId)))]);
+  const { of: linksOf, kinds } = useLinks([...new Set(groups.flatMap((g) => g.problems.map((p) => p.sheetId)))]);
 
   // Rows skip a redraw while their own props hold, so they get one click handler that never changes
   // and calls the current render's onBox.
@@ -364,7 +364,7 @@ export function ProblemTable({
 
   return (
     <>
-      <table className="ptable">
+      <table className="ptable" data-bare={kinds.none || undefined}>
         <thead>
           <tr>
             <th scope="col" className="c-status">
@@ -401,6 +401,7 @@ export function ProblemTable({
                     days={e?.revisit ? daysUntil(e.revisit.due, now) : 0}
                     note={noteOf(s, p.key)}
                     links={linksOf(p)}
+                    kinds={kinds}
                     askedBy={askedBy?.(p) ?? null}
                     picked={picked.has(p.key)}
                     highlighted={highlight === p.n}
@@ -448,6 +449,7 @@ const Row = memo(function Row({
   days,
   note,
   links: l,
+  kinds,
   askedBy,
   picked,
   highlighted,
@@ -464,6 +466,8 @@ const Row = memo(function Row({
   days: number;
   note: string;
   links: Links;
+  /** The link columns this table has; a kind none of its sheets offer gets no slot. */
+  kinds: LinkKinds;
   askedBy: string | null;
   picked: boolean;
   highlighted: boolean;
@@ -540,7 +544,6 @@ const Row = memo(function Row({
               <NotebookPen size={12} strokeWidth={1.75} aria-hidden />
             </button>
           )}
-          <AlsoIn p={p} askedBy={askedBy} />
           {showStep && (
             <span className="psub">
               {onSheet(p)
@@ -548,6 +551,7 @@ const Row = memo(function Row({
                 : "company lists"}
             </span>
           )}
+          <AlsoIn p={p} askedBy={askedBy} />
           {note && !noteOpen && (
             <NotePreview text={note} name={p.name} onClick={toggleNote} />
           )}
@@ -570,31 +574,37 @@ const Row = memo(function Row({
             <ExternalLink size={13} strokeWidth={1.75} aria-hidden />
             <span aria-hidden>{p.platform ?? "practice"}</span>
           </LinkSlot>
-          <LinkSlot
-            href={l.article}
-            label={`${l.articleRelated ? "Related page" : l.articleKind === "practice" ? "Editorial page" : "Article"} for ${p.name}`}
-            title={
-              l.articleRelated
-                ? "Related page (the original article is gone)"
-                : l.articleKind === "practice"
-                  ? "Editorial / problem page on takeUforward"
-                  : "Article"
-            }
-            text={l.articleKind === "practice" && !l.articleRelated ? "editorial" : "article"}
-          >
-            <BookOpen size={13} strokeWidth={1.75} aria-hidden />
-          </LinkSlot>
-          <LinkSlot
-            href={l.articleArchive}
-            label={`Internet Archive copy of the article for ${p.name}`}
-            title={l.article ? "Internet Archive copy of the article" : "Internet Archive copy of the article (gone from the original site)"}
-            text="archive"
-          >
-            <Archive size={13} strokeWidth={1.75} aria-hidden />
-          </LinkSlot>
-          <LinkSlot href={l.video} label={`Video for ${p.name}`} title="Video" text="video">
-            <Play size={13} strokeWidth={1.75} aria-hidden />
-          </LinkSlot>
+          {kinds.article && (
+            <LinkSlot
+              href={l.article}
+              label={`${l.articleRelated ? "Related page" : l.articleKind === "practice" ? "Editorial page" : "Article"} for ${p.name}`}
+              title={
+                l.articleRelated
+                  ? "Related page (the original article is gone)"
+                  : l.articleKind === "practice"
+                    ? "Editorial / problem page on takeUforward"
+                    : "Article"
+              }
+              text={l.articleKind === "practice" && !l.articleRelated ? "editorial" : "article"}
+            >
+              <BookOpen size={13} strokeWidth={1.75} aria-hidden />
+            </LinkSlot>
+          )}
+          {kinds.archive && (
+            <LinkSlot
+              href={l.articleArchive}
+              label={`Internet Archive copy of the article for ${p.name}`}
+              title={l.article ? "Internet Archive copy of the article" : "Internet Archive copy of the article (gone from the original site)"}
+              text="archive"
+            >
+              <Archive size={13} strokeWidth={1.75} aria-hidden />
+            </LinkSlot>
+          )}
+          {kinds.video && (
+            <LinkSlot href={l.video} label={`Video for ${p.name}`} title="Video" text="video">
+              <Play size={13} strokeWidth={1.75} aria-hidden />
+            </LinkSlot>
+          )}
         </td>
         <td className="c-rev">
           <RevisitCell p={p} e={entry} due={due} days={days} />
@@ -716,13 +726,12 @@ function AlsoIn({ p, askedBy }: { p: Problem; askedBy?: string | null }) {
   const others = (ENTRIES_BY_KEY.get(p.key) ?? []).filter((e) => e !== p);
   const here = others.filter((e) => e.sheetId === p.sheetId).map((e) => `#${e.n}`);
   const sheets = [...new Set(others.filter((e) => e.sheetId !== p.sheetId).map((e) => getSheet(e.sheetId).short))];
-  const parts = [...(askedBy ? [askedBy] : []), ...(here.length ? [`same as ${here.join(", ")}`] : []), ...(sheets.length ? [`also in ${sheets.join(", ")}`] : [])];
+  const parts = [...(askedBy ? [askedBy] : []), ...(here.length ? [`same as ${here.join(", ")}`] : []), ...(sheets.length ? [`${askedBy ? "" : "also "}in ${sheets.join(", ")}`] : [])];
   return parts.length ? <span className="psub">{parts.join(" · ")}</span> : null;
 }
 
 /**
- * One link in the links column. A missing link leaves an empty, hidden slot so the columns still line
- * up, rather than a dimmed icon that does nothing. On touch screens icons carry a short text label.
+ * One link in the links column. A link other rows have leaves a dash, so the columns still line up, rather than a dimmed icon that does nothing. On touch screens icons carry a short text label.
  */
 function LinkSlot({
   href,

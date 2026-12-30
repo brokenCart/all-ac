@@ -167,7 +167,7 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
 
         {step === 4 && (
           <>
-            {head("four views and a search box")}
+            {head("five views and a search box")}
             <p className="wel-lede">
               Everything sits in the top bar<span className="wel-phone">; on a phone the views move to the bottom</span>.
             </p>
@@ -179,6 +179,10 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
               <div>
                 <dt>problems</dt>
                 <dd>The whole sheet as a list. Filter by level, status, name, topic, note or number.</dd>
+              </div>
+              <div>
+                <dt>companies</dt>
+                <dd>What each company asks, most asked first. A tick there counts in your sheets too.</dd>
               </div>
               <div>
                 <dt>revise</dt>

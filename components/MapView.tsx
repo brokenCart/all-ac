@@ -183,7 +183,7 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
           </button>
           <p className="detail-meta">
             <span className="tnum">
-              {solvedHere} / {step.problems.length} solved
+              {solvedHere}/{step.problems.length} solved
             </span>
             {next ? (
               <>

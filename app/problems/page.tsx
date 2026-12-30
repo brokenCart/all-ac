@@ -43,7 +43,7 @@ function Problems({ params }: { params: Params }) {
         <h1 className="page-title">problems · {sheet.short}</h1>
         <p className="detail-meta tnum">
           showing {shown} of {sheet.total}
-          <span className="hint-kbd"> · ctrl/⌘ or shift+click to select several, then mark them at once</span>
+          <span className="hint-kbd"> · ctrl/⌘ or shift+click to select several</span>
         </p>
       </header>
       <ProblemFilters f={f} filtered={f.filtered || linkedOnly}>

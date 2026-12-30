@@ -5,7 +5,7 @@
  * the sheets it shows; until a sheet's file arrives its rows show only the practice link, and the
  * rest fill in when it lands. Each sheet is fetched once per page load.
  */
-import { useEffect, useSyncExternalStore } from "react";
+import { useEffect, useMemo, useSyncExternalStore } from "react";
 import { getSheet, NO_LINKS, type Links, type Problem, type RawLinks } from "./sheet";
 
 const loaded = new Map<string, Map<number, Links>>();
@@ -43,12 +43,30 @@ function subscribe(cb: () => void) {
   return () => listeners.delete(cb);
 }
 
+/** Which links, besides the practice one, the given sheets have on at least one problem. */
+export interface LinkKinds {
+  article: boolean;
+  archive: boolean;
+  video: boolean;
+  /** Every sheet has arrived and none has any: there is only the practice link to show. */
+  none: boolean;
+}
+
+function kindsIn(sheetIds: string[]): LinkKinds {
+  const all = sheetIds.flatMap((id) => [...(loaded.get(id)?.values() ?? [])]);
+  const article = all.some((l) => l.article);
+  const archive = all.some((l) => l.articleArchive);
+  const video = all.some((l) => l.video);
+  const here = sheetIds.every((id) => !id || loaded.has(id));
+  return { article, archive, video, none: here && !article && !archive && !video };
+}
+
 /**
- * Links for problems from the given sheets, loading any not yet here. Returns a lookup that gives
- * NO_LINKS (all empty) for a problem whose sheet hasn't arrived.
+ * Links for problems from the given sheets, loading any not yet here. `of` gives NO_LINKS (all empty)
+ * for a problem whose sheet hasn't arrived; `kinds` says which of them are worth a place in the table.
  */
-export function useLinks(sheetIds: string[]): (p: Problem) => Links {
-  useSyncExternalStore(
+export function useLinks(sheetIds: string[]): { of: (p: Problem) => Links; kinds: LinkKinds } {
+  const v = useSyncExternalStore(
     subscribe,
     () => version,
     () => 0,
@@ -57,5 +75,7 @@ export function useLinks(sheetIds: string[]): (p: Problem) => Links {
   useEffect(() => {
     for (const id of ids.split(",")) if (id) loadLinks(id);
   }, [ids]);
-  return (p) => loaded.get(p.sheetId)?.get(p.n) ?? NO_LINKS;
+  // eslint-disable-next-line react-hooks/exhaustive-deps -- `v` changes when a sheet's links arrive
+  const kinds = useMemo(() => kindsIn(ids.split(",")), [ids, v]);
+  return { of: (p) => loaded.get(p.sheetId)?.get(p.n) ?? NO_LINKS, kinds };
 }

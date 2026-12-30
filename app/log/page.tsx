@@ -167,7 +167,7 @@ export default function LogPage() {
           </h2>
           {hydrated && s.log.length === 0 && (
             <p className="empty">
-              {firstRun ? "No activity yet. Pick a sheet to start, or import a backup." : "No activity yet."}
+              {firstRun ? "No activity yet. Pick a sheet to start, or import a backup." : "No activity yet. Tick a problem on the map and it shows up here."}
             </p>
           )}
           {[...days.entries()].map(([k, evs]) => (

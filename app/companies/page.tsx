@@ -70,15 +70,16 @@ function Companies({ params }: { params: Params }) {
     <div className="page">
       <header className="page-head">
         <h1 className="page-title">companies · {company.short}</h1>
-        <p className="detail-meta">
-          LeetCode problems asked in interviews, most asked first. From{" "}
+        <p className="detail-meta tnum">
+          showing {shown.length} of {company.problems.length}, most asked first · from{" "}
           <a href={COMPANY_SOURCE} target="_blank" rel="noreferrer">
             liquidslr&apos;s lists
           </a>
-          , {updated.toLowerCase()}. Dots show each company&apos;s {STRIP} most asked.
+          , {updated.toLowerCase()}
         </p>
       </header>
       <CompanyPicker s={s} current={company} />
+      <p className="companies-key">each strip is that company&apos;s {STRIP} most asked, lit where you&apos;ve solved them</p>
       <ProblemFilters f={f} />
       <ProblemTable
         key={company.id}

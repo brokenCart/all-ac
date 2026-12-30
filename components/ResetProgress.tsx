@@ -61,8 +61,8 @@ export function ResetConfirm({
       <p id="reset-d" className="reset-d">
         {shared > 0 && <>{shared} of them are also in other sheets and will be unticked there too. </>}
         {sheet && <>Their revisits and log entries are deleted with them; notes stay. </>}
-        You can undo it for a few seconds afterwards{synced ? "; after that it's gone from this browser and your account" : ""}.
-        Export from the log page first to keep a copy.
+        You can undo it for a few seconds afterwards{synced ? "; after that it's gone from this browser and your account" : ""}.{" "}
+        {sheet ? "Export from the log page first to keep a copy." : "Export first to keep a copy."}
       </p>
       <div className="reset-actions">
         <button type="button" className="btn" autoFocus onClick={cancel}>
