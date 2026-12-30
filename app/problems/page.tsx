@@ -5,7 +5,9 @@ import { Suspense } from "react";
 import { useActiveSheet } from "@/lib/useSheet";
 import { useStore } from "@/lib/store";
 import { ProblemFilters, useProblemFilters, type Params } from "@/components/ProblemFilters";
+import { Pager, paginate, rangeText } from "@/components/Pager";
 import { ProblemTable } from "@/components/ProblemTable";
+import { SheetBar } from "@/components/SheetBar";
 
 const NO_PARAMS = new URLSearchParams();
 
@@ -35,42 +37,48 @@ function Problems({ params }: { params: Params }) {
     title: `step ${String(st.n).padStart(2, "0")} · ${st.short}`,
     problems: st.problems.filter((p) => (!linkedOnly || p.practice) && f.matches(p, s, now)),
   }));
-  const shown = groups.reduce((n, g) => n + g.problems.length, 0);
+  const list = paginate(groups, f.page);
 
   return (
-    <div className="page">
-      <header className="page-head">
-        <h1 className="page-title">problems · {sheet.short}</h1>
-        <p className="detail-meta tnum">
-          showing {shown} of {sheet.total}
-          <span className="hint-kbd"> · ctrl/⌘ or shift+click to select several</span>
-        </p>
-      </header>
-      <ProblemFilters f={f} filtered={f.filtered || linkedOnly}>
-        {hasUnlinked && (
-          <label className="check">
-            <input
-              type="checkbox"
-              checked={linkedOnly}
-              onChange={(e) => f.setParam({ linked: e.target.checked ? "1" : null })}
-            />
-            has practice link
-          </label>
-        )}
-      </ProblemFilters>
-      <ProblemTable
-        groups={groups}
-        s={s}
-        showStep={false}
-        emptyText={
-          <>
-            No problems match these filters.{" "}
-            <button type="button" className="link-btn" onClick={f.clear}>
-              clear filters
-            </button>
-          </>
-        }
-      />
-    </div>
+    <>
+      <SheetBar />
+      <div className="page">
+        <header className="page-head">
+          <h1 className="page-title">problems · {sheet.short}</h1>
+          <p className="detail-meta tnum">
+            {rangeText(list, sheet.total, f.filtered || linkedOnly)}
+            <span className="hint-kbd"> · ctrl/⌘ or shift+click to select several</span>
+          </p>
+        </header>
+        <ProblemFilters f={f} filtered={f.filtered || linkedOnly}>
+          {hasUnlinked && (
+            <label className="check">
+              <input
+                type="checkbox"
+                checked={linkedOnly}
+                onChange={(e) => f.setParam({ linked: e.target.checked ? "1" : null })}
+              />
+              has practice link
+            </label>
+          )}
+        </ProblemFilters>
+        <div id="list" className="paged" tabIndex={-1} role="region" aria-label={`Problems in ${sheet.name}`}>
+          <ProblemTable
+            groups={list.groups}
+            s={s}
+            showStep={false}
+            emptyText={
+              <>
+                No problems match these filters.{" "}
+                <button type="button" className="link-btn" onClick={f.clear}>
+                  clear filters
+                </button>
+              </>
+            }
+          />
+        </div>
+        <Pager page={list.page} pages={list.pages} href={f.pageHref} listId="list" />
+      </div>
+    </>
   );
 }

@@ -5,8 +5,8 @@ import { ArrowLeft, ArrowRight, Check, NotebookPen, RotateCcw } from "lucide-rea
 import { ENTRIES_BY_KEY, SHEETS, SHEETS_BY_KEY, UNIQUE_PROBLEMS, getSheet, levelLabel, pad, type Problem } from "@/lib/sheet";
 import { NOTE_MAX, REVISIT_DAYS } from "@/lib/store";
 import { accountsEnabled } from "@/lib/sync";
+import { Marks } from "./Marks";
 import { NotePreview } from "./ProblemTable";
-import { SheetShape } from "./SheetShape";
 
 /**
  * The first-run tutorial: what all-AC is, three hands-on sandboxes (tick once, revisit, notes), a map of the
@@ -147,14 +147,14 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
               <ul>
                 {SHEETS.map((sh) => (
                   <li key={sh.id}>
-                    <SheetShape sheet={sh} />
+                    <Marks total={sh.total} />
                     <span className="wel-shape-name">{sh.short}</span>
                     <span className="faint tnum">{sh.total}</span>
                   </li>
                 ))}
               </ul>
               <figcaption className="faint">
-                Each sheet as the map draws it: a row per step, a dot per problem. Problems link to{" "}
+                A square is 100 problems, a bar 10 and a dot 1. They light up as you solve. Problems link to{" "}
                 {PLATFORMS.slice(0, -1).join(", ")} and {PLATFORMS.at(-1)}.
               </figcaption>
             </figure>
@@ -167,18 +167,17 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
 
         {step === 4 && (
           <>
-            {head("five views and a search box")}
+            {head("four views and a search box")}
             <p className="wel-lede">
               Everything sits in the top bar<span className="wel-phone">; on a phone the views move to the bottom</span>.
             </p>
             <dl className="wel-tour">
               <div>
-                <dt>map</dt>
-                <dd>Your sheet as dots, a row per step. Open a row to tick its problems.</dd>
-              </div>
-              <div>
-                <dt>problems</dt>
-                <dd>The whole sheet as a list. Filter by level, status, name, topic, note or number.</dd>
+                <dt>sheets</dt>
+                <dd>
+                  The sheet you&apos;re on, as a map (a row per step) or a list of problems you can filter. Switch
+                  sheets any time: your solves carry over.
+                </dd>
               </div>
               <div>
                 <dt>companies</dt>
@@ -200,10 +199,6 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
                   Find a problem by name or number, or paste a problem link to log a solve from outside your
                   sheets.
                 </dd>
-              </div>
-              <div>
-                <dt>sheet</dt>
-                <dd>Switch sheets any time. Your solves carry over.</dd>
               </div>
             </dl>
             <p className="wel-aside">
@@ -245,7 +240,7 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
 
 type Head = (title: string) => React.ReactNode;
 
-/** Sandbox: one tick on a problem that two sheets share lights its dot in both. */
+/** Sandbox: one tick on a problem that two sheets share lights a mark in both. */
 function TickOnce({ head }: { head: Head }) {
   const [done, setDone] = useState(false);
   const p = DEDUPE[0];
@@ -285,16 +280,7 @@ function TickOnce({ head }: { head: Head }) {
                 <span className="wel-map-step">
                   <span className="faint tnum">{pad(st.n, 2)}</span> {st.short}
                 </span>
-                <span className="map-dots" aria-hidden>
-                  {st.problems.map((q) => (
-                    <span
-                      key={q.n}
-                      className="dot"
-                      data-s={done && q.key === e.key ? "solved" : undefined}
-                      data-new={done && q.key === e.key ? true : undefined}
-                    />
-                  ))}
-                </span>
+                <Marks solved={lit} total={st.problems.length} fresh={done} />
                 <span className="map-count tnum">
                   {lit}/{st.problems.length}
                 </span>
@@ -454,14 +440,14 @@ function Notes({ head }: { head: Head }) {
   );
 }
 
-/** The sheet list that ends the tutorial: each sheet's shape, what it is, and its size. */
+/** The sheet list that ends the tutorial: each sheet's marks, what it is, and its size. */
 export function SheetChoice({ onPick }: { onPick: (id: string) => void }) {
   return (
     <ul className="first-list">
       {SHEETS.map((sh) => (
         <li key={sh.id}>
           <button type="button" className="first-row" onClick={() => onPick(sh.id)}>
-            <SheetShape sheet={sh} />
+            <Marks total={sh.total} />
             <span className="first-text">
               <span className="first-name">{sh.short}</span>
               <span className="first-about">{sh.about}</span>

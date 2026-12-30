@@ -166,14 +166,14 @@ components:
 
 **Creative North Star: "The Lit Field"**
 
-Every problem is one square dot, and solving it switches the dot on. Standing in a sheet is read from the light in the field, not from a percentage or a progress bar: a step that is done glows as a solid amber row, and a step with gaps shows them as dark holes. The rest of the interface exists to get the user to that field, let them light one more dot, and get out of the way.
+Problems are counted in square marks (a dot is one, a bar ten, a square a hundred), and solving one lights its mark. Standing in a sheet is read from the light in the field, not from a percentage or a progress bar: a step that is done glows as a solid amber row, and a step with gaps shows them as dark holes. The rest of the interface exists to get the user to that field, let them light one more dot, and get out of the way.
 
 The mood is quiet, terse and nocturnal. It is used late, between problems, with LeetCode or Codeforces open in the next window, so the ground is a warm near-black and nothing moves unless the user just did something. Copy is lowercase and clipped like terminal rows; labels say what a control does and stop. One amber lamp carries every meaning that matters (solved, selected, act here), and everything else stays in bone and ash so that the lamp keeps its meaning.
 
 It rejects the category default of a grid of rounded cards with progress bars and percentage rings, the endless accordion of steps, and the bright SaaS dashboard. It also rejects terminal costume for its own sake: monospace is here because the content is data (counts, numbers, problem rows), not to look technical.
 
 **Key Characteristics:**
-- A field of 7px square dots, one per problem, one row per step, as the signature surface.
+- Counting marks (square 100, bar 10, dot 1) that light as problems are solved, one row per step, as the signature surface.
 - A single accent: Verdict Amber means solved, selected or "act here", and nothing else.
 - A pixel display face for counts and headings, and a quiet mono for data rows.
 - Zero radius, 1px hairlines, and depth from tone rather than shadow.
@@ -252,12 +252,15 @@ The interface is flat. Depth comes from tone: Night Ground, then Ember Panel, th
 
 All corners are square (0 radius), to match the dot field and the pixel type. Edges are 1px hairlines, Hairline for row rules and Hairline Strong for control borders. A full border marks a control or a panel; there are no single-side accent bars.
 
-The square dot is the recurring form: the 7px map dot, the 3px dot in each sheet's miniature, the 4px cells of the 3×3 logo mark (eight lit, the ninth still to do), the 8px cells of the loader that light one at a time, and the 7px sync-status dot. A revise-due dot is an amber outline (1.5px inset) rather than a fill.
+The square dot is the recurring form: the counting marks (4px dot, 4×16px bar, 16px square), the 7px dot of the tutorial's steps and days, the 4px cells of the 3×3 logo mark (eight lit, the ninth still to do), the 8px cells of the loader that light one at a time, and the 7px sync-status dot. A revise-due dot is an amber outline (1.5px inset) rather than a fill.
 
 ## Components
 
-### Dot Map (signature)
-The whole sheet at once: one button per step showing a zero-padded index, step name, a wrapping row of 7px dots and a solved/total count. Unlit dots are Dot Off, solved dots are Verdict Amber and due dots are amber outlines. Hovering a row tints it Ember Panel and lifts unlit dots to Dot Hover; the selected row is Ember Tint with an amber `>` before its name; a complete step's count turns amber. A dot lit during the session flashes from 2.6× scale and pale gold back to rest (700ms, exponential ease-out).
+### Step Map (signature)
+The whole sheet at once: one button per step showing a zero-padded index, step name, the step's problems as counting marks and a solved/total count. Solved marks come first, then due ones, then what's left. Hovering a row tints it Ember Panel and lifts unlit marks to Dot Hover; the selected row is Ember Tint with an amber `>` before its name; a complete step's count turns amber. When a problem is solved, its row's last lit mark flashes from 2.6× scale and pale gold back to rest (700ms, exponential ease-out).
+
+### Counting Marks
+How every list of problems is drawn, from a 7-problem step to Google's 2,289: a 16px square is 100 problems, a 4×16px bar is 10 and a 4px dot is 1 (dots stack three high). Solved marks are Verdict Amber, due ones an amber outline, the rest Dot Off, and together they add up to the exact counts beside them. They say how many are solved, not which. Used by the step map, the companies list, the log's sheets and the tutorial; a key goes with them on the map and companies pages.
 
 ### Buttons
 Square, transparent and outlined in Hairline Strong, with 6px 12px padding and an optional 13px Lucide icon. On hover the border and text turn amber; pressing fills Ember Tint. Danger buttons use Error Flare text. When disabled they drop to Ash Off with a Hairline border and a not-allowed cursor. Focus shows a 1px amber outline, offset 2px.
@@ -275,7 +278,11 @@ An 18px square with a Control Edge border. When solved it fills amber with a Nig
 Transparent, square fields with a Control Edge border, Bone Dim placeholder and an amber caret. The border turns amber while focused. The finder input sits inside a bordered box with a search icon and a `/` key hint, which is hidden on touch.
 
 ### Navigation
-Lowercase text links in Bone Dim that turn Bone on hover. The active view is amber with a `>` prompt drawn in the link's padding, so the other links never shift. The revise link carries an amber count badge (pixel type, zero-padded). Under 760px the links become a bottom tab bar of four equal tabs; the active tab is amber with a 2px amber line on the bar's top edge instead of the `>`. Before a sheet is picked, sheet views show Ash Off and are inert.
+Lowercase text links in Bone Dim that turn Bone on hover. The top bar holds where problems come from (sheets, companies), then, past a Hairline Strong rule, the views over everything solved (revise, log). What is open within sheets or companies sits in the row below: the sheet picker with map and problems, or the way back to all companies. The active view is amber with a `>` prompt drawn in the link's padding, so the other links never shift. The revise link carries an amber count badge (pixel type, zero-padded). Under 760px the top-bar links become a bottom tab bar of four tabs; the active tab is amber with a 2px amber line on the bar's top edge instead of the `>`. Before a sheet is picked, sheet views show Ash Off and are inert.
+
+### Pager
+Lists of problems run 50 to a page: previous, page numbers and next, centred under the table in UI text. The open page is amber on Ember Tint with a Hairline Strong border; past seven pages the middle ones fold into "…". Under 760px previous and next are arrows only.
+
 
 ### Popovers
 The sheet picker, finder results and account panel: Ember Panel with a Hairline Strong border and the popover lift. Rows are separated by Hairlines, the active option is Ember Tint, and a footer gives the keyboard hints in Small text.
@@ -294,7 +301,7 @@ Uppercase Label headers over a Hairline Strong rule, with rows on Hairline rules
 - **Do** set counts and headings in Departure Mono and data rows in Geist Mono 13px, with tabular figures on every number in a column.
 - **Do** write labels lowercase and terse; the only uppercase is the 11px tracked Label style.
 - **Do** keep readable text at Bone Faint (#837c6f) or brighter, and use Ash Off (#5f594e) only for disabled controls.
-- **Do** show standing as lit dots in the field; a new view that summarizes progress should use dots, not a bar.
+- **Do** show standing as counting marks (square 100, bar 10, dot 1), lit where solved; a new view that summarizes progress should use them, not a progress bar or percentage.
 - **Do** give floating panels the one popover shadow (`0 16px 40px rgb(0 0 0 / 0.55)`) and keep everything in the page flat.
 
 ### Don't:

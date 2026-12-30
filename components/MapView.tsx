@@ -168,7 +168,7 @@ function MapViewInner({ params }: { params: Pick<URLSearchParams, "get"> }) {
       )}
       {!anySolved && !said && (
         <p className="onboard">
-          Each dot is one problem. Tick it in the table below when you solve it, or press <kbd>/</kbd> to search.
+          A dot is one problem and a bar is ten. Tick a problem in the table below when you solve it, or press <kbd>/</kbd> to search.
         </p>
       )}
       <DotMap sheet={sheet} s={s} selected={selected} onSelect={select} />

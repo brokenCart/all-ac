@@ -1,20 +1,21 @@
 "use client";
 
-import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
+import { ArrowLeft } from "lucide-react";
 import { askedBy, COMPANIES, COMPANY_DATE, COMPANY_SOURCE, type Company } from "@/lib/companies";
 import { useStore, type State } from "@/lib/store";
 import type { Problem } from "@/lib/sheet";
 import { Padded } from "@/components/Padded";
+import { Marks, MarksKey } from "@/components/Marks";
+import { pageOf, Pager, paginate, rangeText } from "@/components/Pager";
 import { ProblemFilters, useProblemFilters, type Params } from "@/components/ProblemFilters";
 import { ProblemTable } from "@/components/ProblemTable";
 
 const LEVELS = ["easy", "medium", "hard"].map((id) => ({ id, label: id }));
 const NO_PARAMS = new URLSearchParams();
 const updated = new Intl.DateTimeFormat("en-GB", { month: "long", year: "numeric", timeZone: "UTC" }).format(COMPANY_DATE);
-
-/** A company's strip of dots stands for this many of its most asked problems: its whole list can run to thousands. */
-const STRIP = 50;
 
 /** How many other companies a row names before counting the rest. */
 const NAMED = 2;
@@ -33,15 +34,95 @@ function CompaniesWithParams() {
 }
 
 /**
- * One company's problems, most asked first (?c=<id>), with the same filters as the problems page. ?find=<key>,
- * from search and the log, opens the company that asks that problem most, scrolled to its row.
+ * Every company, or one company's problems (?c=<id>). ?find=<key>, from search and the log, opens the
+ * company that asks that problem most, at its row.
  */
 function Companies({ params }: { params: Params }) {
   const s = useStore();
   const find = params.get("find");
   const found = find ? askedBy(find)[0] : undefined;
-  const company = found ?? COMPANIES.find((c) => c.id === params.get("c")) ?? COMPANIES[0];
+  const company = found ?? COMPANIES.find((c) => c.id === params.get("c"));
+  if (!company) return <CompanyList s={s} />;
   const highlight = found?.problems.find((p) => p.key === find)?.n ?? null;
+  return <CompanyProblems key={company.id} s={s} company={company} params={params} highlight={highlight} />;
+}
+
+const levelTotals = (problems: Problem[]) => LEVELS.map(({ id }) => problems.filter((p) => p.band === id).length);
+
+/** The companies, each with its list as marks (how long, how much is solved) and its levels. */
+function CompanyList({ s }: { s: State }) {
+  const width = String(Math.max(...COMPANIES.map((c) => c.problems.length))).length;
+  return (
+    <div className="page">
+      <header className="page-head">
+        <h1 className="page-title">companies</h1>
+        <p className="detail-meta">
+          what each one asks on leetcode, from{" "}
+          <a href={COMPANY_SOURCE} target="_blank" rel="noreferrer">
+            liquidslr&apos;s lists
+          </a>
+          , {updated.toLowerCase()}
+        </p>
+        <MarksKey />
+      </header>
+      <div className="co-row co-head label" aria-hidden>
+        <span>company</span>
+        <span>problems</span>
+        {LEVELS.map((l) => (
+          <span key={l.id} className="co-level">
+            {l.label}
+          </span>
+        ))}
+        <span className="co-count">solved</span>
+      </div>
+      <ul className="co-list" aria-label="Companies">
+        {COMPANIES.map((c) => {
+          const n = c.problems.filter((p) => s.solved[p.key]).length;
+          const levels = levelTotals(c.problems);
+          return (
+            <li key={c.id}>
+              <Link
+                href={`/companies?c=${c.id}`}
+                className="co-row"
+                aria-label={`${c.name}: ${n} of ${c.problems.length} solved. ${LEVELS.map((l, i) => `${levels[i]} ${l.label}`).join(", ")}`}
+              >
+                <span className="co-name">{c.short}</span>
+                <Marks solved={n} total={c.problems.length} />
+                {LEVELS.map((l, i) => (
+                  <span key={l.id} className={`co-level tnum d-${l.id}`}>
+                    {levels[i]}
+                  </span>
+                ))}
+                <span className="co-count tnum">
+                  <span className={n ? "amber" : "dim"}>
+                    <Padded n={n} width={width} />
+                  </span>
+                  <span className="dim">/{c.problems.length}</span>
+                  <span className="co-fill" aria-hidden>
+                    {"\u2007".repeat(width - String(c.problems.length).length)}
+                  </span>
+                </span>
+              </Link>
+            </li>
+          );
+        })}
+      </ul>
+    </div>
+  );
+}
+
+/** One company's problems, most asked first, with the same filters and pages as the problems page. */
+function CompanyProblems({
+  s,
+  company,
+  params,
+  highlight,
+}: {
+  s: State;
+  company: Company;
+  params: Params;
+  highlight: number | null;
+}) {
   const f = useProblemFilters(params, LEVELS, { c: company.id, find: null });
 
   useEffect(() => {
@@ -52,10 +133,16 @@ function Companies({ params }: { params: Params }) {
       behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
     });
     el?.querySelector<HTMLButtonElement>(".tick")?.focus({ preventScroll: true });
-  }, [find, highlight]);
+  }, [highlight]);
 
   const now = Date.now();
-  const shown = company.problems.filter((p) => f.matches(p, s, now));
+  const matching = company.problems.filter((p) => f.matches(p, s, now));
+  const at = highlight === null ? -1 : matching.findIndex((p) => p.n === highlight);
+  const list = paginate([{ title: "", problems: matching }], at >= 0 ? pageOf(at) : f.page);
+
+  const solved = company.problems.filter((p) => s.solved[p.key]);
+  const solvedBy = levelTotals(solved);
+  const totals = levelTotals(company.problems);
 
   const others = (p: Problem) => {
     const names = askedBy(p.key)
@@ -67,75 +154,54 @@ function Companies({ params }: { params: Params }) {
   };
 
   return (
-    <div className="page">
-      <header className="page-head">
-        <h1 className="page-title">companies · {company.short}</h1>
-        <p className="detail-meta tnum">
-          showing {shown.length} of {company.problems.length}, most asked first · from{" "}
-          <a href={COMPANY_SOURCE} target="_blank" rel="noreferrer">
-            liquidslr&apos;s lists
-          </a>
-          , {updated.toLowerCase()}
-        </p>
-      </header>
-      <CompanyPicker s={s} current={company} />
-      <p className="companies-key">each strip is that company&apos;s {STRIP} most asked, lit where you&apos;ve solved them</p>
-      <ProblemFilters f={f} />
-      <ProblemTable
-        key={company.id}
-        groups={[{ title: "", problems: shown }]}
-        s={s}
-        highlight={highlight}
-        askedBy={others}
-        emptyText={
-          <>
-            No problems match these filters.{" "}
-            <button type="button" className="link-btn" onClick={f.clear}>
-              clear filters
-            </button>
-          </>
-        }
-      />
-    </div>
-  );
-}
-
-/** Every company with its count and a strip of dots, one per problem with the most asked first, lit where solved. */
-function CompanyPicker({ s, current }: { s: State; current: Company }) {
-  const router = useRouter();
-  return (
-    <ul className="companies" aria-label="Companies">
-      {COMPANIES.map((c) => {
-        const n = c.problems.filter((p) => s.solved[p.key]).length;
-        const isCurrent = c === current;
-        return (
-          <li key={c.id}>
-            <button
-              type="button"
-              className="overall-sheet"
-              data-current={isCurrent || undefined}
-              aria-pressed={isCurrent}
-              aria-label={`${c.name}: ${n} of ${c.problems.length} solved`}
-              onClick={() => router.replace(`/companies?c=${c.id}`, { scroll: false })}
-            >
-              <span className="companies-name">
-                <span className="overall-name">{c.short}</span>
-                <span className="tnum">
-                  <span className={n ? "amber" : "dim"}>
-                    <Padded n={n} width={String(c.problems.length).length} />
-                  </span>
-                  <span className="dim">/{c.problems.length}</span>
-                </span>
-              </span>
-              <span className="lshape-row" aria-hidden>
-                {c.problems.slice(0, STRIP).map((p) => (
-                  <span key={p.key} data-on={s.solved[p.key] ? "" : undefined} />
-                ))}
-              </span>
-            </button>
-          </li>
-        );
-      })}
-    </ul>
+    <>
+      <div className="subbar">
+        <Link href="/companies" className="subnav-link subnav-back">
+          <ArrowLeft size={13} strokeWidth={1.75} aria-hidden /> all companies
+        </Link>
+      </div>
+      <div className="page">
+        <header className="page-head">
+          <h1 className="page-title">{company.short}</h1>
+          <p className="detail-meta tnum">most asked first · {rangeText(list, company.problems.length, f.filtered)}</p>
+        </header>
+        <dl className="standing-kv co-standing">
+          <div>
+            <dt className="label">solved</dt>
+            <dd className={`kv-num ${solved.length ? "amber" : "dim"}`}>
+              <Padded n={solved.length} width={String(company.problems.length).length} />
+              <span className="kv-of">/{company.problems.length}</span>
+            </dd>
+          </div>
+          {LEVELS.map((l, i) => (
+            <div key={l.id}>
+              <dt className="label">{l.label}</dt>
+              <dd className={`kv-num d-${l.id}`}>
+                <Padded n={solvedBy[i]} width={String(totals[i]).length} />
+                <span className="kv-of">/{totals[i]}</span>
+              </dd>
+            </div>
+          ))}
+        </dl>
+        <ProblemFilters f={f} />
+        <div id="list" className="paged" tabIndex={-1} role="region" aria-label={`Problems ${company.name} asks`}>
+          <ProblemTable
+            groups={list.groups}
+            s={s}
+            highlight={highlight}
+            askedBy={others}
+            emptyText={
+              <>
+                No problems match these filters.{" "}
+                <button type="button" className="link-btn" onClick={f.clear}>
+                  clear filters
+                </button>
+              </>
+            }
+          />
+        </div>
+        <Pager page={list.page} pages={list.pages} href={f.pageHref} listId="list" />
+      </div>
+    </>
   );
 }

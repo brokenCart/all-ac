@@ -41,14 +41,14 @@ Problems are the unit, sheets are views. One problem that appears in several she
 - Per-problem state: unsolved / solved / needs revision; optional note; solved date.
 - Filter by sheet, platform, topic, difficulty, status; search by name.
 - Ships ten curated sheets: Striver A2Z (472 problems), NeetCode 150 (150 problems), Love Babbar 450 (448 problems), CSES Problem Set (400 problems), CP-31 (372 problems), AtCoder Educational DP Contest (26 tasks), Codeforces EDU ITMO Academy (143 problems), A2OJ Ladders (11 Codeforces rating ladders of 100, 554 distinct problems), Codeforces EDU Community (58 problems), and A2OJ Extra (11 ladders of 200, 763 distinct problems).
-- Companies page: every LeetCode problem 16 companies ask, most asked first (all hire engineers in India), from a public list dated June 2025. Companies are a view over the same problems, not sheets: a tick there counts in every sheet and company that lists the problem.
+- Companies page: 16 companies (all hire engineers in India), each opening every LeetCode problem it asks, most asked first, from a public list dated June 2025. Companies are a view over the same problems, not sheets: a tick there counts in every sheet and company that lists the problem.
 - Built to grow (user-confirmed direction, 2026-12-13): more sheets and more trackers will be added over time. Sheets register in `lib/sheet.ts` from JSON files in `data/sheets/`; progress is keyed by canonical problem so new sheets inherit existing solves. What "trackers" covers beyond sheets (e.g. platform profiles, contest ratings, custom lists) is undecided.
 
 ## Brand Commitments
 
 - Binding visual reference supplied by the user: a dark terminal-style mood board (black ground, warm off-white pixel/monospace type, single amber accent, terse lowercase terminal rows, dotted particle field). Attachment: `/home/yatharth/.t3/userdata/attachments/c2192df2-16c5-4007-8e5e-99bde4885360-9b25db62-9761-4388-9f0c-e363d03429df.png`.
 - Name: **all-AC** (user-chosen 2026-12-13, restyled from "all ac" the same day): lowercase "all", hyphen, capital "AC", set in the pixel face. "AC" is the judge verdict for a fully accepted solution: the name is the goal state.
-- Mark: a 3×3 field of the map's square dots, eight lit amber and the last one unlit (`components/LogoMark`, `app/icon.svg`). It sits left of the wordmark; it is not used alone except as the favicon.
+- Mark: a 3×3 field of square dots, eight lit amber and the last one unlit (`components/LogoMark`, `app/icon.svg`). It sits left of the wordmark; it is not used alone except as the favicon.
 
 ## Evidence on Hand
 

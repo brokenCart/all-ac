@@ -1,6 +1,6 @@
 /**
- * all-AC mark: a 3×3 field of the map's square dots, eight lit, the last one still to do.
- * Drawn on the same 1:2 dot-to-gap rhythm as the dot map. Decorative; the wordmark carries the name.
+ * all-AC mark: a 3×3 field of square dots, eight lit, the last one still to do.
+ * Drawn on the same 1:2 dot-to-gap rhythm as the tutorial's steps. Decorative; the wordmark carries the name.
  */
 const CELLS = [0, 1, 2, 3, 4, 5, 6, 7, 8];
 

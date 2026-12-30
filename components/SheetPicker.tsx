@@ -6,7 +6,6 @@ import { Check, ChevronDown, X } from "lucide-react";
 import { SHEETS, type Sheet } from "@/lib/sheet";
 import { setActiveSheet, useStore } from "@/lib/store";
 import { useActiveSheet } from "@/lib/useSheet";
-import { useFirstRun } from "./FirstSheet";
 
 function matches(sh: Sheet, q: string) {
   const hay = `${sh.name} ${sh.short} ${sh.id} ${sh.about} ${sh.platforms.join(" ")}`.toLowerCase();
@@ -25,11 +24,10 @@ function scrollIntoList(list: HTMLElement | null, row: HTMLElement | null) {
   else if (rr.bottom > lr.bottom) list.scrollTop += rr.bottom - lr.bottom;
 }
 
-/** Top-bar sheet switcher: a button that opens a searchable list of sheets with your progress in each. */
+/** The sheet switcher on the sheet pages: a button that opens a searchable list of sheets with your progress in each. */
 export function SheetPicker() {
   const s = useStore();
   const current = useActiveSheet();
-  const unpicked = useFirstRun();
   const router = useRouter();
   const path = usePathname();
   const [open, setOpen] = useState(false);
@@ -86,7 +84,10 @@ export function SheetPicker() {
   function pick(sh: Sheet | undefined) {
     if (!sh) return;
     setActiveSheet(sh.id);
-    if (path === "/") router.replace("/", { scroll: false }); // drop the old sheet's ?step
+    // drop what belonged to the old sheet: the map's ?step, the problems page's ?page
+    const params = new URLSearchParams(path === "/" ? "" : window.location.search);
+    params.delete("page");
+    router.replace(params.size ? `${path}?${params}` : path, { scroll: false });
     close();
   }
 
@@ -108,14 +109,8 @@ export function SheetPicker() {
           }
         }}
       >
-        {unpicked ? (
-          <span className="picker-current">pick a sheet</span>
-        ) : (
-          <>
-            <span className="dim">sheet</span>
-            <span className="picker-current">{current.short}</span>
-          </>
-        )}
+        <span className="dim">sheet</span>
+        <span className="picker-current">{current.short}</span>
         <ChevronDown size={14} strokeWidth={1.75} aria-hidden className="picker-chev" />
       </button>
       {open && (
@@ -188,7 +183,7 @@ export function SheetPicker() {
           <ul ref={listRef} id={listId} role="listbox" aria-label="Sheets" className="picker-list">
             {results.length === 0 && <li className="finder-empty">No sheet matches “{q.trim()}”.</li>}
             {results.map((sh, i) => {
-              const isCurrent = !unpicked && sh.id === current.id;
+              const isCurrent = sh.id === current.id;
               const solved = solvedIn(sh);
               return (
                 <li

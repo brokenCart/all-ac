@@ -17,9 +17,12 @@ const DIM = "#948d80";
 const AMBER = "#f2a516";
 const DOT_OFF = "#3d3830";
 
-/** Lit dots per row, out of ROW: a sheet part-way through, as the map draws it. */
-const LIT = [35, 32, 24, 19, 11, 4];
-const ROW = 35;
+/** Solved, out of how many: lists part-way through, in the app's counting marks (components/Marks). */
+const ROWS = [
+  [876, 1276],
+  [545, 1368],
+  [158, 1276],
+];
 
 function Dots({ count, lit, dot, gap }: { count: number; lit: number; dot: number; gap: number }) {
   return (
@@ -27,6 +30,25 @@ function Dots({ count, lit, dot, gap }: { count: number; lit: number; dot: numbe
       {Array.from({ length: count }, (_, i) => (
         <div key={i} style={{ width: dot, height: dot, background: i < lit ? AMBER : DOT_OFF }} />
       ))}
+    </div>
+  );
+}
+
+/** The app's marks, bigger: a square is 100, a bar 10, a dot 1. */
+function Count({ n, color }: { n: number; color: string }) {
+  const mark = (key: string, width: number, height: number) => <div key={key} style={{ width, height, background: color }} />;
+  const ones = Array.from({ length: Math.ceil((n % 10) / 3) }, (_, c) => Math.min(3, (n % 10) - c * 3));
+  return (
+    <div style={{ display: "flex", gap: 9 }}>
+      {Array.from({ length: Math.floor(n / 100) }, (_, i) => mark(`h${i}`, 48, 48))}
+      {Array.from({ length: Math.floor((n % 100) / 10) }, (_, i) => mark(`t${i}`, 12, 48))}
+      <div style={{ display: "flex", gap: 6 }}>
+        {ones.map((count, c) => (
+          <div key={c} style={{ display: "flex", flexDirection: "column", gap: 6 }}>
+            {Array.from({ length: count }, (_, i) => mark(`o${i}`, 12, 12))}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
@@ -63,9 +85,12 @@ export default async function Image() {
           </div>
           <div style={{ fontSize: 33, lineHeight: 1.2, color: DIM }}>tick once, counts everywhere</div>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
-          {LIT.map((lit, i) => (
-            <Dots key={i} count={ROW} lit={lit} dot={20} gap={10} />
+        <div style={{ display: "flex", flexDirection: "column", gap: 20 }}>
+          {ROWS.map(([solved, total]) => (
+            <div key={total} style={{ display: "flex", gap: 30 }}>
+              <Count n={solved} color={AMBER} />
+              <Count n={total - solved} color={DOT_OFF} />
+            </div>
           ))}
         </div>
       </div>

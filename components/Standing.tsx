@@ -4,6 +4,7 @@ import Link from "next/link";
 import { RotateCcw } from "lucide-react";
 import { UNIQUE_PROBLEMS, type Sheet } from "@/lib/sheet";
 import { isDue, type State } from "@/lib/store";
+import { MarksKey } from "./Marks";
 import { uniqueSolved } from "./Overall";
 import { Padded } from "./Padded";
 
@@ -116,20 +117,7 @@ export function Standing({ s, sheet, onReset }: { s: State; sheet: Sheet; onRese
           </div>
         )}
       </dl>
-      <ul className="legend" aria-label="Map legend">
-        <li>
-          <span className="dot" data-s="solved" aria-hidden />
-          solved
-        </li>
-        <li>
-          <span className="dot" data-s="due" aria-hidden />
-          revise due
-        </li>
-        <li>
-          <span className="dot" aria-hidden />
-          to do
-        </li>
-      </ul>
+      <MarksKey due hundreds={sheet.steps.some((st) => st.problems.length >= 100)} />
     </section>
   );
 }

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { ChevronDown } from "lucide-react";
+import { ChevronDown, UserRound } from "lucide-react";
 import { GithubMark, GoogleMark } from "./BrandIcons";
 import {
   PROVIDERS,
@@ -107,6 +107,7 @@ export function Account() {
           setOpen((o) => !o);
         }}
       >
+        <UserRound size={14} strokeWidth={1.75} aria-hidden className="account-icon" />
         {user ? (
           <>
             <span className="sync-dot" data-status={acc.status} aria-hidden />

@@ -194,7 +194,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={showList && results[active] ? `${listId}-${active}` : undefined}
-          placeholder={disabled ? "pick a sheet first" : narrow ? "find or paste a link" : "find or log a problem"}
+          placeholder={disabled ? "pick a sheet first" : narrow ? "find or paste link" : "find or log a problem"}
           disabled={disabled}
           value={q}
           onChange={(e) => {

@@ -58,7 +58,7 @@ npm run build
   - Typography: `Departure Mono` (`--font-pixel`) for counts, headings, and labels; `Geist Mono` (`--font-mono`, 13px) for problem rows and body copy. Use tabular figures (`tnum`) and zero-padded side-by-side counts (`components/Padded.tsx`).
   - Copy: lowercase and terse; uppercase is reserved for the 11px tracked label style.
   - Color roles: Verdict Amber (`--amber`, `#f2a516`) only for solved, selected, or active action; Easy Green (`--easy`, `#8f9e6a`), Medium Rust (`--medium`, `#ea7043`) and Hard Red (`--hard`, `#d6505a`) only for difficulty; readable text at `--faint` (`#837c6f`) or brighter (`--off` is for disabled controls only).
-  - Icons & visuals: Lucide icons at 12–14px with `strokeWidth={1.75}` (no emoji or unicode glyphs as icons). Show progress as lit dot fields, never progress bars, percentage rings, or rounded card grids. No decorative animations.
+  - Icons & visuals: Lucide icons at 12–14px with `strokeWidth={1.75}` (no emoji or unicode glyphs as icons). Show progress as counting marks (`components/Marks.tsx`: square 100, bar 10, dot 1, lit where solved), never progress bars, percentage rings, or rounded card grids. No decorative animations.
 
 <!-- BEGIN:nextjs-agent-rules -->
 

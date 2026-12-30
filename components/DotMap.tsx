@@ -1,11 +1,13 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { levelLabel, type Sheet } from "@/lib/sheet";
+import type { Sheet } from "@/lib/sheet";
 import { isDue, type State } from "@/lib/store";
+import { Marks } from "./Marks";
 
 const FLASH_MS = 750;
 
+/** The sheet as a row per step, each step's problems counted in marks. */
 export function DotMap({
   sheet,
   s,
@@ -15,9 +17,9 @@ export function DotMap({
   sheet: Sheet;
   s: State;
   selected: number;
-  onSelect: (step: number, problem?: number) => void;
+  onSelect: (step: number) => void;
 }) {
-  // Track only keys solved during this session's recent tick so switching sheets never re-flashes old dots.
+  // Track only keys solved during this session's recent tick so switching sheets never re-flashes old marks.
   const prevSolved = useRef<Set<string> | null>(null);
   const [fresh, setFresh] = useState<Set<string>>(() => new Set());
   const rowRefs = useRef<(HTMLButtonElement | null)[]>([]);
@@ -58,9 +60,10 @@ export function DotMap({
   }
 
   return (
-    <section className="map" aria-label="Every problem in the sheet, one row per step">
+    <section className="map" aria-label="The sheet, one row per step">
       {sheet.steps.map((st, idx) => {
         const solvedCount = st.problems.filter((p) => s.solved[p.key]).length;
+        const due = st.problems.filter((p) => isDue(s.solved[p.key], now)).length;
         const complete = solvedCount === st.problems.length;
         return (
           <button
@@ -71,33 +74,19 @@ export function DotMap({
             type="button"
             className="map-row"
             aria-pressed={selected === st.n}
-            aria-label={`Step ${st.n}, ${st.short}: ${solvedCount} of ${st.problems.length} solved`}
+            aria-label={`Step ${st.n}, ${st.short}: ${solvedCount} of ${st.problems.length} solved${due ? `, ${due} due for revision` : ""}`}
             data-complete={complete || undefined}
             onKeyDown={(e) => onRowKeyDown(e, idx)}
-            onClick={(e) => {
-              const n = (e.target as HTMLElement).dataset?.n;
-              onSelect(st.n, n ? Number(n) : undefined);
-            }}
+            onClick={() => onSelect(st.n)}
           >
             <span className="map-k">{String(st.n).padStart(2, "0")}</span>
             <span className="map-name">{st.short}</span>
-            <span className="map-dots" aria-hidden>
-              {st.problems.map((p) => {
-                const e = s.solved[p.key];
-                const state = isDue(e, now) ? "due" : e ? "solved" : undefined;
-                const isFresh = !!e && fresh.has(p.key);
-                return (
-                  <span
-                    key={`${p.sheetId}:${p.n}`}
-                    className="dot"
-                    data-s={state}
-                    data-new={isFresh || undefined}
-                    data-n={p.n}
-                    title={`#${p.n} ${p.name}${levelLabel(p) ? ` · ${levelLabel(p)}` : ""}`}
-                  />
-                );
-              })}
-            </span>
+            <Marks
+              solved={solvedCount}
+              due={due}
+              total={st.problems.length}
+              fresh={st.problems.some((p) => s.solved[p.key] && fresh.has(p.key))}
+            />
             <span className="map-count tnum">
               {solvedCount}/{st.problems.length}
             </span>

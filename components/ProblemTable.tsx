@@ -28,6 +28,8 @@ import { useReturnFocus } from "./ResetProgress";
 export interface Group {
   title: string;
   problems: Problem[];
+  /** All of the group's problems, for its solved count, when `problems` is one page of them. */
+  all?: Problem[];
 }
 
 /**
@@ -35,7 +37,7 @@ export interface Group {
  * first rows go up at once and the rest follow a batch per frame, at low priority so a tap or a
  * keystroke never waits on them. Enough for a tall phone screen and then some.
  */
-const FIRST_ROWS = 40;
+const FIRST_ROWS = 50; // a whole page of a paged list (Pager)
 const ROWS_PER_BATCH = 120;
 
 /** A table taking a selection tells the others to drop theirs, so only one selection bar shows. */
@@ -385,7 +387,7 @@ export function ProblemTable({
                   <th scope="rowgroup" colSpan={6}>
                     {g.title.toLowerCase()}
                     <span className="group-count">
-                      {g.problems.filter((p) => s.solved[p.key]).length}/{g.problems.length}
+                      {(g.all ?? g.problems).filter((p) => s.solved[p.key]).length}/{(g.all ?? g.problems).length}
                     </span>
                   </th>
                 </tr>

@@ -163,7 +163,7 @@ kbd {
   z-index: 20;
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.5vw, 40px);
+  gap: clamp(14px, 1.6vw, 24px);
   padding: 14px var(--gutter);
   background: var(--bg);
   border-bottom: 1px solid var(--line);
@@ -181,11 +181,36 @@ kbd {
   flex: none;
   display: block;
 }
-.topnav {
+.topnav,
+.subnav {
   display: flex;
   gap: 4px;
 }
-.topnav-link {
+/* between where problems come from and the views over all of them */
+.topnav-rule {
+  width: 1px;
+  height: 18px;
+  align-self: center;
+  margin: 0 8px;
+  background: var(--line-strong);
+}
+/* the row under the top bar: what's open within sheets or companies */
+.subbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 9px var(--gutter);
+  border-bottom: 1px solid var(--line);
+}
+.subnav {
+  flex: none;
+}
+.subnav-back {
+  margin-left: -12px;
+}
+.topnav-link,
+.subnav-link {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -195,13 +220,16 @@ kbd {
   text-decoration: none;
   transition: color 150ms var(--ease), background-color 150ms var(--ease);
 }
-.topnav-link:hover {
+.topnav-link:hover,
+.subnav-link:hover {
   color: var(--ink);
 }
-.topnav-link[aria-current="page"] {
+.topnav-link[aria-current="page"],
+.subnav-link[aria-current="page"] {
   color: var(--amber);
 }
-.topnav-link[aria-current="page"]::before {
+.topnav-link[aria-current="page"]::before,
+.subnav-link[aria-current="page"]::before {
   /* sits in the link's left padding, so marking a view active doesn't nudge the others */
   content: ">";
   position: absolute;
@@ -215,8 +243,7 @@ kbd {
 }
 .picker {
   position: relative;
-  margin-left: auto;
-  min-width: 0; /* a long sheet or account name is cut short before the bar runs out of room */
+  min-width: 0; /* a long sheet or account name is cut short before its bar runs out of room */
 }
 .picker .picker-button {
   max-width: 100%;
@@ -340,8 +367,9 @@ kbd {
 /* ── finder ──────────────────────────────────────────── */
 .finder {
   position: relative;
-  flex: 0 99999 340px; /* gives up its room before the sheet name is cut */
-  min-width: 210px;
+  flex: 0 99999 340px; /* gives up its room before an account name is cut */
+  margin-left: auto;
+  min-width: 180px;
   width: 340px;
 }
 .input-clear {
@@ -642,8 +670,7 @@ main {
 .kv-note a:hover {
   color: var(--ink);
 }
-.standing-kv .label,
-.legend {
+.standing-kv .label {
   white-space: nowrap;
 }
 .standing-kv .label a {
@@ -675,19 +702,6 @@ main {
 .today {
   font-size: 12px;
   color: var(--dim);
-}
-.legend {
-  margin-left: auto;
-  display: flex;
-  gap: 18px;
-  font-size: 11px;
-  color: var(--dim);
-  padding-bottom: 8px;
-}
-.legend li {
-  display: flex;
-  align-items: center;
-  gap: 7px;
 }
 .onboard {
   margin: 0 var(--gutter) 10px;
@@ -726,9 +740,6 @@ main {
   background: var(--tint);
   color: var(--ink);
 }
-.map-row[aria-pressed="true"] .dot:not([data-s]) {
-  background: var(--dot-hover);
-}
 .map-row[aria-pressed="true"] .map-name::before {
   content: "> ";
   color: var(--amber);
@@ -749,11 +760,8 @@ main {
 .map-count {
   text-align: right;
 }
-.map-dots {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 3px;
-  padding: 7px 0;
+.map-row .marks {
+  padding: 4px 16px 4px 0;
 }
 .dot {
   display: inline-block;
@@ -761,15 +769,6 @@ main {
   height: 7px;
   background: var(--dot-off);
   flex: none;
-}
-.map-row:hover .dot:not([data-s]) {
-  background: var(--dot-hover);
-}
-@media (hover: hover) {
-  .map-dots .dot:hover {
-    outline: 1px solid var(--ink);
-    outline-offset: 1px;
-  }
 }
 .dot[data-s="solved"] {
   background: var(--amber);
@@ -1450,7 +1449,7 @@ a.btn {
 .overall-sheet {
   display: grid;
   gap: 8px;
-  align-content: end; /* names line up under shapes of different heights */
+  align-content: end; /* names line up when some marks wrap */
   height: 100%;
   padding: 12px 14px;
   margin-left: -14px;
@@ -1463,9 +1462,6 @@ a.btn {
 }
 .overall-sheet:hover {
   background: var(--panel);
-}
-.overall-sheet:hover .lshape-row span:not([data-on]) {
-  background: var(--dot-hover);
 }
 .overall-name {
   color: var(--ink);
@@ -1480,63 +1476,211 @@ a.btn {
 .overall-sheet[data-current] .overall-name::before {
   content: "> ";
 }
-.lshape {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  margin-bottom: 4px;
+.overall-sheet .marks {
+  padding: 0;
 }
-/* a step longer than 60 dots wraps; the steps then sit further apart so each still reads as one */
-.lshape[data-wrap] {
-  gap: 5px;
+/* companies: a map with a company per row */
+.co-row {
+  display: grid;
+  grid-template-columns: 180px minmax(0, 1fr) repeat(3, 72px) 128px;
+  align-items: center;
+  padding: 0 8px;
+  margin: 0 -8px;
 }
-.lshape-row {
+.co-head {
+  margin-top: 16px;
+  padding-bottom: 6px;
+  border-bottom: 1px solid var(--line-strong);
+}
+.co-list .co-row {
+  min-height: 38px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  transition: background-color 150ms var(--ease);
+}
+.co-list .co-row:hover {
+  background: var(--panel);
+}
+.co-row:hover .mark:not([data-s]),
+.map-row:hover .mark:not([data-s]),
+.map-row[aria-pressed="true"] .mark:not([data-s]),
+.overall-sheet:hover .mark:not([data-s]),
+.first-row:hover .mark:not([data-s]) {
+  background: var(--dot-hover);
+}
+.co-name {
+  font: 400 14px/1.3 var(--font-pixel);
+}
+.co-row:hover .co-name {
+  color: var(--amber);
+}
+.co-level,
+.co-count {
+  text-align: right;
+}
+.co-list .co-level,
+.co-list .co-count {
+  font-size: 12px;
+}
+.co-standing {
+  margin: 18px 0 14px;
+}
+/* counting marks for lists too long for a dot each: square 100, bar 10, dot 1 */
+.marks {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px;
-  max-width: 300px;
+  gap: 4px 12px;
+  padding: 8px 16px 8px 0;
 }
-.lshape-row span {
-  width: 3px;
-  height: 3px;
+.marks-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 3px;
+}
+.marks-ones {
+  display: grid;
+  grid-auto-flow: column;
+  grid-template-rows: repeat(3, 4px);
+  gap: 2px;
+}
+.mark {
+  flex: none;
+  width: 4px;
+  height: 4px;
   background: var(--dot-off);
 }
-.lshape-row span[data-on] {
+.mark[data-of="10"] {
+  height: 16px;
+}
+.mark[data-of="100"] {
+  width: 16px;
+  height: 16px;
+}
+.mark[data-s="solved"] {
   background: var(--amber);
 }
-/* companies: the picker above the table, one dot field per company in even columns */
-.companies {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(262px, 1fr));
-  gap: 0 28px;
+.mark[data-s="due"] {
+  background: transparent;
+  box-shadow: inset 0 0 0 1px var(--amber);
 }
-.companies-key {
-  margin: 6px 0 18px;
-  font-size: 11px;
-  color: var(--faint);
+.mark[data-new] {
+  animation: light 700ms var(--ease);
 }
-.companies .overall-sheet {
-  align-content: start;
-  width: calc(100% + 14px);
-  gap: 7px;
-  padding: 9px 14px;
-}
-.companies-name {
+.marks-key {
   display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  max-width: 248px; /* the width of 50 dots, so the count ends where a full field does */
+  gap: 18px;
+  margin-left: auto;
+  font-size: 11px;
+  color: var(--dim);
+  white-space: nowrap;
 }
-/* phones: two columns, each field wrapping, so the problems aren't a long scroll away */
+.marks-key li {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+/* a list with pages: where turning one lands */
+.paged {
+  outline: 0;
+  scroll-margin-top: 8px;
+}
+.pager {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px;
+  margin-top: 22px;
+}
+.pager-link,
+.pager-gap {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  min-width: 34px;
+  min-height: 34px;
+  padding: 0 6px;
+  color: var(--dim);
+  font-size: 12px;
+}
+.pager-link {
+  border: 1px solid transparent;
+  text-decoration: none;
+  transition: color 150ms var(--ease), border-color 150ms var(--ease);
+}
+.pager-link:hover {
+  color: var(--ink);
+  border-color: var(--line-strong);
+}
+.pager-link[aria-current="page"] {
+  background: var(--tint);
+  border-color: var(--line-strong);
+  color: var(--amber);
+}
+.pager-link[aria-disabled="true"] {
+  color: var(--off);
+  border-color: transparent;
+}
+.pager-step {
+  padding: 0 10px;
+}
+.pager-step:last-child {
+  flex-direction: row-reverse;
+}
+@media (max-width: 1100px) {
+  .co-row {
+    grid-template-columns: 160px minmax(0, 1fr) 128px;
+  }
+  .co-level {
+    display: none;
+  }
+}
 @media (max-width: 760px) {
-  .companies {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .co-head {
+    display: none;
   }
-  .companies-name {
-    gap: 8px;
+  .co-list {
+    margin-top: 12px;
+    border-top: 1px solid var(--line);
   }
-  .companies .pad-lead {
-    display: none; /* no room for "0002/2289" beside a name, and nothing lines up with it here */
+  .co-row {
+    grid-template-columns: 1fr auto;
+    padding: 8px;
+  }
+  .co-row .marks {
+    grid-column: 1 / -1;
+    grid-row: 2;
+    padding: 6px 0 4px;
+  }
+  .marks-key {
+    margin-left: 0;
+  }
+  .co-count .pad-lead,
+  .co-count .co-fill,
+  .co-standing .pad-lead {
+    display: none; /* no column to keep here, and four counts to fit in a row */
+  }
+  .co-standing {
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .pager {
+    gap: 0;
+  }
+  .pager-link,
+  .pager-gap {
+    min-width: 36px;
+    min-height: 40px;
+  }
+  .pager-step {
+    padding: 0 6px;
+  }
+  .pager-word {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }
 .everywhere {
@@ -1640,22 +1784,18 @@ a.btn {
 }
 
 /* ── responsive ──────────────────────────────────────── */
-@media (max-width: 1100px) {
+@media (max-width: 960px) {
   .topbar {
     flex-wrap: wrap;
     gap: 12px 24px;
   }
-  .picker {
-    margin-left: 0;
-  }
-  .finder {
-    margin-left: auto;
-  }
+}
+@media (max-width: 1100px) {
   .standing {
     flex-wrap: wrap;
     gap: 20px 40px;
   }
-  .legend {
+  .standing .marks-key {
     margin-left: 0;
     flex-basis: 100%;
   }
@@ -1666,42 +1806,8 @@ a.btn {
     position: static;
   }
 }
-/* five views, a sheet and an account only just share a row here: tighten it rather than break it in two */
-@media (min-width: 1101px) and (max-width: 1359px) {
-  .topbar {
-    gap: 14px;
-  }
-  .topnav {
-    gap: 2px;
-  }
-  .topnav-link {
-    padding: 6px 9px;
-  }
-  .topnav-link[aria-current="page"]::before {
-    left: -1px;
-  }
-  .finder {
-    min-width: 180px;
-  }
-  .finder-kbd {
-    display: none;
-  }
-  /* the button's "sheet" is still read out */
-  .picker-button > .dim {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-  .topbar > .shortcuts,
-  .topbar > .account {
-    flex: none;
-    margin-left: 0;
-  }
-}
 /* one-row top bar: the table header stays in view below it while a long list scrolls */
-@media (min-width: 1101px) {
+@media (min-width: 961px) {
   .ptable thead th {
     position: sticky;
     top: 67px;
@@ -1715,8 +1821,9 @@ a.btn {
     --gutter: 16px;
   }
   .topbar {
-    /* two rows tall here and it scrolls away; the views live in the bottom tab bar */
-    row-gap: 10px;
+    /* it scrolls away here; the views live in the bottom tab bar */
+    flex-wrap: nowrap;
+    gap: 10px;
     position: relative;
     padding-top: 12px;
     padding-bottom: 12px;
@@ -1763,17 +1870,11 @@ a.btn {
   body:has(input:focus) .topnav {
     visibility: hidden;
   }
-  /* sheet + account share the last row: sheet fills it, account sits flush right */
-  .picker {
-    order: 4;
-    flex: 1 1 160px; /* too wide to squeeze in beside the nav, so it starts the row */
-    min-width: 0;
+  .topnav-rule {
+    display: none; /* four equal tabs */
   }
-  .picker:not(.account) .picker-button {
-    width: 100%;
-  }
-  .picker-button .picker-chev {
-    margin-left: auto;
+  .subbar {
+    padding-block: 8px;
   }
   /* the number moves into the sub line, so the name gets the row's width */
   .finder-row {
@@ -1791,9 +1892,8 @@ a.btn {
   }
   .finder {
     width: auto;
-    flex: 1 1 180px; /* wide enough that the sheet button can't join this row */
+    flex: 1 1 0;
     min-width: 0;
-    max-width: 260px;
   }
   .big-count {
     font-size: 55px;
@@ -1809,7 +1909,7 @@ a.btn {
     grid-template-columns: 28px 1fr auto;
     padding-top: 6px;
   }
-  .map-dots {
+  .map-row .marks {
     grid-column: 1 / -1;
     grid-row: 2;
     padding: 6px 0 8px;
@@ -2000,44 +2100,6 @@ html[data-booting] .site-foot {
   color: var(--amber);
 }
 
-/* a sheet's dot map in miniature; on hover its dots light row by row */
-.shape,
-.shape-step {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-}
-.shape[data-wrap] {
-  gap: 5px;
-}
-.shape-row {
-  position: relative;
-  height: 3px;
-  width: calc(var(--n) * 5px - 2px);
-  background: repeating-linear-gradient(90deg, var(--dot-off) 0 3px, transparent 3px 5px);
-}
-.shape-row::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: repeating-linear-gradient(90deg, var(--amber) 0 3px, transparent 3px 5px);
-  opacity: 0;
-  transition: opacity 160ms var(--ease);
-}
-.first-row:hover .shape-row::after,
-.first-row:focus-visible .shape-row::after {
-  opacity: 1;
-  transition-delay: calc(var(--i) * 22ms);
-}
-@media (prefers-reduced-motion: reduce) {
-  .shape-row::after {
-    transition: none;
-  }
-  .first-row:hover .shape-row::after,
-  .first-row:focus-visible .shape-row::after {
-    transition-delay: 0ms;
-  }
-}
 @media (max-width: 760px) {
   .first {
     padding-top: 28px;
@@ -2047,7 +2109,7 @@ html[data-booting] .site-foot {
     gap: 14px 16px;
     padding: 18px 16px;
   }
-  .first-row .shape {
+  .first-row .marks {
     grid-column: 1 / -1;
   }
 }
@@ -2166,9 +2228,8 @@ html[data-booting] .site-foot {
   gap: 8px;
   justify-items: start;
 }
-.wel-shapes .shape {
-  max-width: 100%;
-  overflow: hidden;
+.wel-shapes .marks {
+  padding: 0;
 }
 .wel-shape-name {
   font: 400 14px/1.3 var(--font-pixel);
@@ -2338,9 +2399,6 @@ html[data-booting] .site-foot {
   .wel-shapes ul {
     gap: 22px 28px;
   }
-  .wel-shapes .shape {
-    max-width: calc(100vw - 32px);
-  }
   .wel-map-row {
     grid-template-columns: 1fr auto;
     gap: 4px 12px;
@@ -2350,7 +2408,7 @@ html[data-booting] .site-foot {
     grid-column: 1 / -1;
     grid-row: 2;
   }
-  .wel-map-row .map-dots {
+  .wel-map-row .marks {
     grid-column: 1 / -1;
     grid-row: 3;
   }
@@ -2389,7 +2447,7 @@ html[data-booting] .site-foot {
 /* ── keyboard shortcuts ──────────────────────────────── */
 .shortcuts {
   position: relative;
-  margin-left: -16px;
+  flex: none;
 }
 .shortcuts-button {
   justify-content: center;
@@ -2446,17 +2504,14 @@ html[data-booting] .site-foot {
     display: none;
   }
 }
-@media (max-width: 1100px) {
-  .shortcuts {
-    margin-left: 0;
-  }
-}
 
 /* ── account ─────────────────────────────────────────── */
 .account {
   flex: none;
   max-width: 160px;
-  margin-left: -16px;
+}
+.account-icon {
+  display: none;
 }
 .account-pop {
   left: auto;
@@ -2516,22 +2571,25 @@ html[data-booting] .site-foot {
 .sync-dot[data-status="error"] {
   background: var(--err);
 }
-@media (max-width: 1100px) {
-  .account {
-    margin-left: 0;
-  }
-}
 @media (max-width: 760px) {
   .account {
-    order: 5;
     position: static;
-    flex: 0 1 auto;
-    min-width: 0;
-    max-width: 40%; /* with the sheet's 160px start, both always fit on one row */
-    margin-left: -16px;
+  }
+  /* an icon here, so brand, search and account share one row; the words are still read out */
+  .account-icon {
+    display: block;
   }
   .account .picker-button {
-    max-width: 100%;
+    padding: 11px;
+  }
+  .account .picker-chev {
+    display: none;
+  }
+  .account .picker-current {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    clip-path: inset(50%);
   }
   .account-pop {
     top: 100%;

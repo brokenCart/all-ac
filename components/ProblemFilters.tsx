@@ -19,8 +19,9 @@ export type Params = Pick<ReturnType<typeof useSearchParams>, "get" | "toString"
 
 /**
  * A problem table's filters: text, level and status. They live in the address (?q=&level=&status=),
- * so leaving the page and coming back, reloading or sharing the link keeps them. `pinned` params are
- * written along with every change and survive clearing (the companies page's company).
+ * so leaving the page and coming back, reloading or sharing the link keeps them. So does the page of the
+ * list (?page=), which goes back to the first when a filter changes. `pinned` params are written
+ * along with every change and survive clearing (the companies page's company).
  */
 export function useProblemFilters(params: Params, bands: Pick<Band, "id" | "label">[], pinned: Record<string, string | null> = {}) {
   const router = useRouter();
@@ -39,14 +40,16 @@ export function useProblemFilters(params: Params, bands: Pick<Band, "id" | "labe
   const statusParam = params.get("status");
   const status: Status = STATUSES.some(([id]) => id === statusParam) ? (statusParam as Status) : "all";
 
-  function go(next: URLSearchParams, patch: Record<string, string | null>) {
-    for (const [k, v] of Object.entries({ ...pinned, ...patch })) {
+  function hrefOf(next: URLSearchParams, patch: Record<string, string | null>): string {
+    for (const [k, v] of Object.entries({ page: null, ...pinned, ...patch })) {
       if (v === null) next.delete(k);
       else next.set(k, v);
     }
     const qs = next.toString();
-    router.replace(qs ? `${path}?${qs}` : path, { scroll: false });
+    return qs ? `${path}?${qs}` : path;
   }
+  const go = (next: URLSearchParams, patch: Record<string, string | null>) =>
+    router.replace(hrefOf(next, patch), { scroll: false });
   const setParam = (patch: Record<string, string | null>) => go(new URLSearchParams(params.toString()), patch);
 
   const terms = q.toLowerCase().split(/\s+/).filter(Boolean);
@@ -55,6 +58,8 @@ export function useProblemFilters(params: Params, bands: Pick<Band, "id" | "labe
     band,
     status,
     bands,
+    page: Math.max(1, Math.floor(Number(params.get("page"))) || 1),
+    pageHref: (n: number) => hrefOf(new URLSearchParams(params.toString()), { page: n > 1 ? String(n) : null }),
     filtered: terms.length > 0 || band !== "all" || status !== "all",
     setParam,
     setQ(v: string) {

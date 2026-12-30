@@ -2,22 +2,25 @@
 
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
+import { Fragment } from "react";
 import { UNIQUE_PROBLEMS } from "@/lib/sheet";
 import { isDue, useStore } from "@/lib/store";
 import { Account } from "./Account";
 import { Finder } from "./Finder";
 import { SHEETLESS_PATHS, useFirstRun } from "./FirstSheet";
-import { SheetPicker } from "./SheetPicker";
 import { Shortcuts } from "./Shortcuts";
 import { LogoMark } from "./Logo";
 import { askForSheetList } from "./Welcome";
 
+/**
+ * First the two places problems come from, then, past a rule, the views over everything you've solved.
+ * A sheet's own views (map, problems) are in the row below, with the sheet picker (SheetBar).
+ */
 const NAV = [
-  { href: "/", label: "map" },
-  { href: "/problems", label: "problems" },
-  { href: "/companies", label: "companies" },
-  { href: "/revise", label: "revise" },
-  { href: "/log", label: "log" },
+  { href: "/", label: "sheets", paths: ["/", "/problems"] },
+  { href: "/companies", label: "companies", paths: ["/companies"] },
+  { href: "/revise", label: "revise", paths: ["/revise"], split: true },
+  { href: "/log", label: "log", paths: ["/log"] },
 ];
 
 export function TopBar() {
@@ -42,38 +45,43 @@ export function TopBar() {
       </Link>
       <nav className="topnav" aria-label="Views">
         {NAV.map((n) => {
-          const active = n.href === "/" ? path === "/" : path.startsWith(n.href);
+          const active = n.paths.includes(path);
+          const rule = n.split && <span className="topnav-rule" aria-hidden />;
           if (firstRun && !SHEETLESS_PATHS.includes(n.href))
             return (
-              <button
-                key={n.href}
-                type="button"
-                className="topnav-link"
-                aria-disabled="true"
-                aria-label={`${n.label}: pick a sheet first`}
-                title="Pick a sheet first"
-                onClick={askForSheet}
-              >
-                {n.label}
-              </button>
+              <Fragment key={n.href}>
+                {rule}
+                <button
+                  type="button"
+                  className="topnav-link"
+                  aria-disabled="true"
+                  aria-label={`${n.label}: pick a sheet first`}
+                  title="Pick a sheet first"
+                  onClick={askForSheet}
+                >
+                  {n.label}
+                </button>
+              </Fragment>
             );
           return (
-            <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} className="topnav-link">
-              {n.label}
-              {n.href === "/revise" && due > 0 && (
-                <span
-                  className="topnav-count"
-                  aria-label={`${due} due across all sheets`}
-                  title={`${due} revisits due across all your sheets`}
-                >
-                  {String(due).padStart(2, "0")}
-                </span>
-              )}
-            </Link>
+            <Fragment key={n.href}>
+              {rule}
+              <Link href={n.href} aria-current={active ? "page" : undefined} className="topnav-link">
+                {n.label}
+                {n.href === "/revise" && due > 0 && (
+                  <span
+                    className="topnav-count"
+                    aria-label={`${due} due across all sheets`}
+                    title={`${due} revisits due across all your sheets`}
+                  >
+                    {String(due).padStart(2, "0")}
+                  </span>
+                )}
+              </Link>
+            </Fragment>
           );
         })}
       </nav>
-      <SheetPicker />
       <Finder disabled={firstRun} />
       <Shortcuts />
       <Account />

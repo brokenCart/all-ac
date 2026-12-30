@@ -184,14 +184,14 @@ Don't:
 - Don't use Easy Green (#8f9e6a), Medium Rust (#ea7043) or Hard Red (#d6505a) for anything except difficulty.
 - Don't round corners or put a colored bar down one side of a box.
 - Don't use emoji or unicode glyphs as icons; icons are Lucide at 12 to 14px with a 1.75 stroke.
-- Don't animate for decoration; motion happens only when the user changes something (a dot lighting up, a chevron turning, a loader filling).
+- Don't animate for decoration; motion happens only when the user changes something (a mark lighting up, a chevron turning, a loader filling).
 Do:
 - Do keep Verdict Amber (#f2a516) for solved, selected and "act here" only.
 - Do use square corners everywhere (0 radius) and 1px hairlines (#26221c, #3a352c) for structure; edges of controls you act on (tick, inputs) use Control Edge (#6b6458, 3:1).
 - Do set counts and headings in Departure Mono and data rows in Geist Mono 13px, with tabular figures on every number in a column.
 - Do write labels lowercase and terse; the only uppercase is the 11px tracked Label style.
 - Do keep readable text at Bone Faint (#837c6f) or brighter, and use Ash Off (#5f594e) only for disabled controls.
-- Do show standing as lit dots in the field; a new view that summarizes progress should use dots, not a bar.
+- Do show standing as counting marks (square 100, bar 10, dot 1), lit where solved; a new view that summarizes progress should use them, not a progress bar or percentage.
 - (+1 more)
-Components (18): Dot Map (signature), Buttons, Chips, Segmented Filters, Tick, Inputs, Navigation, Popovers, Footer, Problem Table, Dot Map Row, Button, Danger Button, Due Chip, Revisit Offer, Segmented Filter, Finder Input, Top Nav
+Components (18): Step Map (signature), Buttons, Chips, Segmented Filters, Tick, Inputs, Navigation, Popovers, Footer, Problem Table, Dot Map Row, Button, Danger Button, Due Chip, Revisit Offer, Segmented Filter, Finder Input, Top Nav
 Full: .impeccable/design-full.md (read a section when you need its detail)
