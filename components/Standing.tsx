@@ -48,7 +48,7 @@ export function Standing({ s, sheet, onReset }: { s: State; sheet: Sheet; onRese
   return (
     <section className="standing" aria-label="Where you stand">
       <div className="standing-main">
-        <h1 className="label">solved · {sheet.short}</h1>
+        <h2 className="label">solved</h2>
         <p className="big-count">
           <Padded n={total} width={String(sheet.total).length} />
           <span className="big-of">/{sheet.total}</span>

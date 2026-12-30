@@ -181,8 +181,7 @@ kbd {
   flex: none;
   display: block;
 }
-.topnav,
-.subnav {
+.topnav {
   display: flex;
   gap: 4px;
 }
@@ -194,23 +193,7 @@ kbd {
   margin: 0 8px;
   background: var(--line-strong);
 }
-/* the row under the top bar: what's open within sheets or companies */
-.subbar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  min-height: 54px;
-  padding: 9px var(--gutter);
-  border-bottom: 1px solid var(--line);
-}
-.subnav {
-  flex: none;
-}
-.subnav-back {
-  margin-left: -12px;
-}
-.topnav-link,
-.subnav-link {
+.topnav-link {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -220,16 +203,13 @@ kbd {
   text-decoration: none;
   transition: color 150ms var(--ease), background-color 150ms var(--ease);
 }
-.topnav-link:hover,
-.subnav-link:hover {
+.topnav-link:hover {
   color: var(--ink);
 }
-.topnav-link[aria-current="page"],
-.subnav-link[aria-current="page"] {
+.topnav-link[aria-current="page"] {
   color: var(--amber);
 }
-.topnav-link[aria-current="page"]::before,
-.subnav-link[aria-current="page"]::before {
+.topnav-link[aria-current="page"]::before {
   /* sits in the link's left padding, so marking a view active doesn't nudge the others */
   content: ">";
   position: absolute;
@@ -286,7 +266,37 @@ kbd {
 .picker-button[aria-expanded="true"] .picker-chev {
   transform: rotate(180deg);
 }
+/* the sheet pages' title: the name, and a boxed chevron that says it opens */
+.picker-title {
+  gap: 12px;
+  padding: 0;
+  border: 0;
+  font: 400 22px/1.2 var(--font-pixel);
+  text-align: left;
+}
+.picker-title .picker-current {
+  transition: color 150ms var(--ease);
+}
+.picker-title:hover .picker-current {
+  color: var(--amber);
+}
+.picker-box {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border: 1px solid var(--line-strong);
+  transition: border-color 150ms var(--ease);
+}
+.picker-title:hover .picker-box {
+  border-color: var(--dim);
+}
+.picker-title[aria-expanded="true"] .picker-box {
+  border-color: var(--amber);
+}
+/* the menu hangs from a heading: back to body type */
 .picker-pop {
+  font: 400 13px/1.55 var(--font-mono);
   position: absolute;
   top: calc(100% + 6px);
   left: 0;
@@ -629,7 +639,7 @@ main {
   flex-wrap: wrap; /* the legend drops to its own line before anything in the strip breaks */
   align-items: flex-end;
   gap: 16px 56px;
-  padding: 28px var(--gutter) 18px;
+  padding: 16px var(--gutter) 18px;
 }
 .big-count {
   font: 400 77px/0.9 var(--font-pixel);
@@ -812,6 +822,25 @@ main {
 .detail-meta a {
   color: var(--ink);
 }
+.sheet-head {
+  align-items: center;
+}
+.crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 12px;
+}
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--dim);
+  text-decoration: none;
+  transition: color 150ms var(--ease);
+}
+.crumbs a:hover {
+  color: var(--ink);
+}
 .detail-full {
   color: var(--faint);
   font-size: 11px;
@@ -839,7 +868,8 @@ main {
 .to-map:hover {
   color: var(--ink);
 }
-.seg button {
+.seg button,
+.seg a {
   background: none;
   border: 0;
   border-right: 1px solid var(--line);
@@ -849,13 +879,21 @@ main {
   cursor: pointer;
   transition: color 150ms var(--ease), background-color 150ms var(--ease);
 }
-.seg button:last-child {
+.seg button:last-child,
+.seg a:last-child {
   border-right: 0;
 }
-.seg button:hover {
+.seg button:hover,
+.seg a:hover {
   color: var(--ink);
 }
-.seg button[aria-pressed="true"] {
+.seg a {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+}
+.seg button[aria-pressed="true"],
+.seg a[aria-current="page"] {
   background: var(--tint);
   color: var(--amber);
 }
@@ -1873,9 +1911,6 @@ a.btn {
   .topnav-rule {
     display: none; /* four equal tabs */
   }
-  .subbar {
-    padding-block: 8px;
-  }
   /* the number moves into the sub line, so the name gets the row's width */
   .finder-row {
     grid-template-columns: 1fr auto;
@@ -1989,7 +2024,7 @@ a.btn {
     padding-inline: 6px;
   }
   /* the pen keeps to the row's right edge, so a long name never pushes it onto a line of its own */
-  .ptable .c-name {
+  .ptable tr:not(.group-row) .c-name {
     position: relative;
     padding-right: 36px;
   }
@@ -2972,6 +3007,7 @@ html[data-booting] .boot-loader {
     inset: -11px;
   }
   .seg button,
+  .seg a,
   .check {
     min-height: 36px;
   }

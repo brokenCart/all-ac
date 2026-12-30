@@ -24,7 +24,7 @@ function scrollIntoList(list: HTMLElement | null, row: HTMLElement | null) {
   else if (rr.bottom > lr.bottom) list.scrollTop += rr.bottom - lr.bottom;
 }
 
-/** The sheet switcher on the sheet pages: a button that opens a searchable list of sheets with your progress in each. */
+/** The sheet switcher, as the sheet pages' title: a button that opens a searchable list of sheets with your progress in each. */
 export function SheetPicker() {
   const s = useStore();
   const current = useActiveSheet();
@@ -98,7 +98,7 @@ export function SheetPicker() {
       <button
         ref={buttonRef}
         type="button"
-        className="sheet-chip picker-button"
+        className="picker-button picker-title"
         aria-haspopup="dialog"
         aria-expanded={open}
         onClick={(e) => (open ? close() : show(e.detail === 0))}
@@ -109,9 +109,11 @@ export function SheetPicker() {
           }
         }}
       >
-        <span className="dim">sheet</span>
         <span className="picker-current">{current.short}</span>
-        <ChevronDown size={14} strokeWidth={1.75} aria-hidden className="picker-chev" />
+        <span className="sr-only">, switch sheet</span>
+        <span className="picker-box" aria-hidden>
+          <ChevronDown size={14} strokeWidth={1.75} className="picker-chev" />
+        </span>
       </button>
       {open && (
         <div className="picker-pop" role="dialog" aria-label="Switch sheet">

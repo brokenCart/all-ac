@@ -154,54 +154,52 @@ function CompanyProblems({
   };
 
   return (
-    <>
-      <div className="subbar">
-        <Link href="/companies" className="subnav-link subnav-back">
-          <ArrowLeft size={13} strokeWidth={1.75} aria-hidden /> all companies
-        </Link>
-      </div>
-      <div className="page">
-        <header className="page-head">
-          <h1 className="page-title">{company.short}</h1>
-          <p className="detail-meta tnum">most asked first · {rangeText(list, company.problems.length, f.filtered)}</p>
-        </header>
-        <dl className="standing-kv co-standing">
-          <div>
-            <dt className="label">solved</dt>
-            <dd className={`kv-num ${solved.length ? "amber" : "dim"}`}>
-              <Padded n={solved.length} width={String(company.problems.length).length} />
-              <span className="kv-of">/{company.problems.length}</span>
+    <div className="page">
+      <header className="page-head">
+        <h1 className="page-title crumbs">
+          <Link href="/companies">
+            <ArrowLeft size={14} strokeWidth={1.75} aria-hidden /> companies
+          </Link>
+          <span className="faint">/</span> {company.short}
+        </h1>
+        <p className="detail-meta tnum">most asked first · {rangeText(list, company.problems.length, f.filtered)}</p>
+      </header>
+      <dl className="standing-kv co-standing">
+        <div>
+          <dt className="label">solved</dt>
+          <dd className={`kv-num ${solved.length ? "amber" : "dim"}`}>
+            <Padded n={solved.length} width={String(company.problems.length).length} />
+            <span className="kv-of">/{company.problems.length}</span>
+          </dd>
+        </div>
+        {LEVELS.map((l, i) => (
+          <div key={l.id}>
+            <dt className="label">{l.label}</dt>
+            <dd className={`kv-num d-${l.id}`}>
+              <Padded n={solvedBy[i]} width={String(totals[i]).length} />
+              <span className="kv-of">/{totals[i]}</span>
             </dd>
           </div>
-          {LEVELS.map((l, i) => (
-            <div key={l.id}>
-              <dt className="label">{l.label}</dt>
-              <dd className={`kv-num d-${l.id}`}>
-                <Padded n={solvedBy[i]} width={String(totals[i]).length} />
-                <span className="kv-of">/{totals[i]}</span>
-              </dd>
-            </div>
-          ))}
-        </dl>
-        <ProblemFilters f={f} />
-        <div id="list" className="paged" tabIndex={-1} role="region" aria-label={`Problems ${company.name} asks`}>
-          <ProblemTable
-            groups={list.groups}
-            s={s}
-            highlight={highlight}
-            askedBy={others}
-            emptyText={
-              <>
-                No problems match these filters.{" "}
-                <button type="button" className="link-btn" onClick={f.clear}>
-                  clear filters
-                </button>
-              </>
-            }
-          />
-        </div>
-        <Pager page={list.page} pages={list.pages} href={f.pageHref} listId="list" />
+        ))}
+      </dl>
+      <ProblemFilters f={f} />
+      <div id="list" className="paged" tabIndex={-1} role="region" aria-label={`Problems ${company.name} asks`}>
+        <ProblemTable
+          groups={list.groups}
+          s={s}
+          highlight={highlight}
+          askedBy={others}
+          emptyText={
+            <>
+              No problems match these filters.{" "}
+              <button type="button" className="link-btn" onClick={f.clear}>
+                clear filters
+              </button>
+            </>
+          }
+        />
       </div>
-    </>
+      <Pager page={list.page} pages={list.pages} href={f.pageHref} listId="list" />
+    </div>
   );
 }

@@ -30,7 +30,7 @@ function groups(mod: string): { title: string; rows: Row[] }[] {
     {
       title: "sheet menu",
       rows: [
-        { keys: [["↓"]], what: "open from the sheet button" },
+        { keys: [["↓"]], what: "open from the sheet's name" },
         { keys: [["↑"], ["↓"]], what: "choose a sheet" },
         { keys: [["enter"]], what: "switch to it" },
       ],

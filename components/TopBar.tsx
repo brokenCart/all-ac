@@ -14,7 +14,7 @@ import { askForSheetList } from "./Welcome";
 
 /**
  * First the two places problems come from, then, past a rule, the views over everything you've solved.
- * A sheet's own views (map, problems) are in the row below, with the sheet picker (SheetBar).
+ * A sheet's own views (map, problems) are in its heading, with the sheet picker (SheetHead).
  */
 const NAV = [
   { href: "/", label: "sheets", paths: ["/", "/problems"] },

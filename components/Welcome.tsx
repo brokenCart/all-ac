@@ -212,7 +212,7 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
           <>
             {head("which sheet are you working through?")}
             <p className="wel-lede">
-              You can switch later from the sheet menu, and replay this tutorial from the link in the footer.
+              You can switch later by pressing the sheet's name, and replay this tutorial from the link in the footer.
             </p>
             <SheetChoice onPick={onPick} />
           </>

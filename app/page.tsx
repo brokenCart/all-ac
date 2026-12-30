@@ -1,10 +1,12 @@
 import { MapView } from "@/components/MapView";
-import { SheetBar } from "@/components/SheetBar";
+import { SheetHead } from "@/components/SheetHead";
 
 export default function Home() {
   return (
     <>
-      <SheetBar />
+      <div className="page">
+        <SheetHead />
+      </div>
       <MapView />
     </>
   );
