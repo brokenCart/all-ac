@@ -7,7 +7,7 @@ Each company gets its whole all-time list, most asked first; the source's shorte
 empty for most companies.
 
 To add a company, append its folder name to COMPANIES, rebuild, and run scripts/split-sheets.mjs. If
-the source's readme gives a newer date, update UPDATED too.
+the source has newer commits, update UPDATED too.
 """
 import csv
 import io
@@ -20,8 +20,8 @@ from concurrent.futures import ThreadPoolExecutor
 
 REPO = "https://github.com/liquidslr/leetcode-company-wise-problems"
 RAW = "https://raw.githubusercontent.com/liquidslr/leetcode-company-wise-problems/main/{}/5.%20All.csv"
-# The date the source's readme gives for its lists.
-UPDATED = "2025-06-01"
+# When the source last changed its lists (the last commit to its "5. All.csv" files; its readme's date is old).
+UPDATED = "2026-12-20"
 
 # The source's folder names, in the order the page shows them. All hire software engineers in India.
 COMPANIES = [
@@ -33,14 +33,35 @@ COMPANIES = [
     "LinkedIn",
     "Adobe",
     "Salesforce",
+    "Oracle",
     "Atlassian",
     "Nvidia",
+    "Visa",
+    "Snowflake",
+    "PayPal",
+    "Cisco",
+    "eBay",
+    "Nutanix",
+    "Expedia",
+    "ServiceNow",
+    "Intuit",
+    "Qualcomm",
+    "Samsung",
+    "Rubrik",
+    "Databricks",
     "Stripe",
     "Goldman Sachs",
+    "Morgan Stanley",
     "DE Shaw",
+    "Zoho",
     "Flipkart",
     "Walmart Labs",
     "PhonePe",
+    "Sprinklr",
+    "Media.net",
+    "Meesho",
+    "Zomato",
+    "Swiggy",
 ]
 
 

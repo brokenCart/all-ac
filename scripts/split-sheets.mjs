@@ -10,6 +10,8 @@
  *                                problem tables show them, so each sheet's file loads on demand.
  *   data/companies/core.json     each company's problems, most asked first, as references into
  *                                problems.json. Loaded by the companies page only.
+ *   data/companies/index.json    each company's name and how many problems it asks, for search.
+ *                                Bundled with the app.
  *
  * Sheets overlap, so storing a problem per sheet repeated its name, tags and link in each. A problem
  * two sheets name or level differently is a reference with the differences: [position, {name, …}].
@@ -118,6 +120,10 @@ putJson(join(data, "companies", "core.json"), {
     problems: c.problems.map((p) => position.get(p.practice)),
   })),
 });
+putJson(
+  join(data, "companies", "index.json"),
+  companies.companies.map((c) => ({ id: c.id, name: c.name, count: c.problems.length })),
+);
 
 if (stale.length) {
   console.error(`Out of date (run node scripts/split-sheets.mjs):\n  ${stale.join("\n  ")}`);

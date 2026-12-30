@@ -77,7 +77,7 @@ current links from GeeksforGeeks' page for the same sheet.
 `scripts/check-articles.py` checks Striver A2Z article links and saves Internet Archive copies.
 
 The companies page is built from [liquidslr's company-wise lists](https://github.com/liquidslr/leetcode-company-wise-problems)
-(dated June 2025): `python3 -I scripts/build-companies.py data/companies/lists.json`. To add a company,
+(last updated December 2026): `python3 -I scripts/build-companies.py data/companies/lists.json`. To add a company,
 add its folder name to `COMPANIES` in that script and rebuild.
 
 The app doesn't import these files directly. `node scripts/split-sheets.mjs` (run by `npm run dev`
@@ -87,6 +87,7 @@ and `npm run build`) turns them into:
 - `data/sheets/core/`: each sheet as references into it, bundled with every page
 - `data/sheets/links/`: article, archive and video links, loaded one sheet at a time when a problem table needs them
 - `data/companies/core.json`: each company's problems as references, loaded by the companies page
+- `data/companies/index.json`: each company's name and problem count, for search
 
 Commit these along with the source file you changed.
 

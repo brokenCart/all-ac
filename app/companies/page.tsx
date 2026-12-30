@@ -1,16 +1,17 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
+import { useRouter, useSearchParams } from "next/navigation";
 import { Suspense, useEffect } from "react";
 import { ArrowLeft } from "lucide-react";
 import { askedBy, COMPANIES, COMPANY_DATE, COMPANY_SOURCE, type Company } from "@/lib/companies";
+import { companyMatches } from "@/lib/companyIndex";
 import { useStore, type State } from "@/lib/store";
 import type { Problem } from "@/lib/sheet";
 import { Padded } from "@/components/Padded";
 import { Marks, MarksKey } from "@/components/Marks";
 import { pageOf, Pager, paginate, rangeText } from "@/components/Pager";
-import { ProblemFilters, useProblemFilters, type Params } from "@/components/ProblemFilters";
+import { FilterField, ProblemFilters, useProblemFilters, useUrlText, type Params } from "@/components/ProblemFilters";
 import { ProblemTable } from "@/components/ProblemTable";
 
 const LEVELS = ["easy", "medium", "hard"].map((id) => ({ id, label: id }));
@@ -42,15 +43,25 @@ function Companies({ params }: { params: Params }) {
   const find = params.get("find");
   const found = find ? askedBy(find)[0] : undefined;
   const company = found ?? COMPANIES.find((c) => c.id === params.get("c"));
-  if (!company) return <CompanyList s={s} />;
+  if (!company) return <CompanyList s={s} params={params} />;
   const highlight = found?.problems.find((p) => p.key === find)?.n ?? null;
   return <CompanyProblems key={company.id} s={s} company={company} params={params} highlight={highlight} />;
 }
 
 const levelTotals = (problems: Problem[]) => LEVELS.map(({ id }) => problems.filter((p) => p.band === id).length);
 
-/** The companies, each with its list as marks (how long, how much is solved) and its levels. */
-function CompanyList({ s }: { s: State }) {
+/**
+ * The companies, each with its list as marks (how long, how much is solved) and its levels. The text
+ * filter lives in the address (?q=); Enter opens the first match.
+ */
+function CompanyList({ s, params }: { s: State; params: Params }) {
+  const router = useRouter();
+  const [q, setQState] = useUrlText(params.get("q") ?? "");
+  const setQ = (v: string) => {
+    setQState(v);
+    router.replace(v.trim() ? `/companies?${new URLSearchParams({ q: v })}` : "/companies", { scroll: false });
+  };
+  const shown = COMPANIES.filter((c) => companyMatches(c.name, q));
   const width = String(Math.max(...COMPANIES.map((c) => c.problems.length))).length;
   return (
     <div className="page">
@@ -65,7 +76,27 @@ function CompanyList({ s }: { s: State }) {
         </p>
         <MarksKey />
       </header>
-      <div className="co-row co-head label" aria-hidden>
+      <div className="filters" role="search">
+        <FilterField
+          label="Find a company"
+          placeholder="find a company"
+          value={q}
+          onChange={setQ}
+          onEnter={() => q.trim() && shown[0] && router.push(`/companies?c=${shown[0].id}`)}
+        />
+        <p className="detail-meta" role="status">
+          {q.trim() && `${shown.length} of ${COMPANIES.length}`}
+        </p>
+      </div>
+      {shown.length === 0 && (
+        <p className="co-none">
+          No company matches “{q.trim()}”.{" "}
+          <button type="button" className="link-btn" onClick={() => setQ("")}>
+            show all
+          </button>
+        </p>
+      )}
+      <div className="co-row co-head label" aria-hidden hidden={!shown.length}>
         <span>company</span>
         <span>problems</span>
         {LEVELS.map((l) => (
@@ -76,7 +107,7 @@ function CompanyList({ s }: { s: State }) {
         <span className="co-count">solved</span>
       </div>
       <ul className="co-list" aria-label="Companies">
-        {COMPANIES.map((c) => {
+        {shown.map((c) => {
           const n = c.problems.filter((p) => s.solved[p.key]).length;
           const levels = levelTotals(c.problems);
           return (

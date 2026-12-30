@@ -5,10 +5,16 @@ import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { ArrowRight, Check, Search, X } from "lucide-react";
 import { PROBLEMS_BY_KEY, SHEETS, UNIQUE_PROBLEMS, getSheet, levelLabel, levelTone, onSheet, problemHref, type Problem, type Sheet } from "@/lib/sheet";
 import { useActiveSheet } from "@/lib/useSheet";
+import { findCompanies, type CompanyHit } from "@/lib/companyIndex";
 import { parseProblemLink, type ParsedLink } from "@/lib/platforms";
 import { addExtra, markSolved, useStore } from "@/lib/store";
 
-type Result = { kind: "problem"; p: Problem } | { kind: "extra"; link: ParsedLink };
+type Result =
+  | { kind: "problem"; p: Problem }
+  | { kind: "extra"; link: ParsedLink }
+  | { kind: "company"; hit: CompanyHit };
+
+const MAX_RESULTS = 8;
 
 /** Fired when search opens a problem, so the map can highlight it even without a URL change. */
 export const JUMP_EVENT = "all-ac:jump";
@@ -34,11 +40,13 @@ function search(q: string, sheet: Sheet): Result[] {
     const p = sheet.byNumber.get(Number(num[1]));
     if (p) out.push(p);
   }
+  const companies = findCompanies(query);
+  const room = MAX_RESULTS - companies.length;
   const terms = query.toLowerCase().split(/\s+/);
   // Active sheet first, then problems that only live in other sheets.
   const seen = new Set(out.map((p) => p.key));
   for (const p of [...sheet.problems, ...UNIQUE_PROBLEMS]) {
-    if (out.length >= 8) break;
+    if (out.length >= room) break;
     if (seen.has(p.key)) continue;
     const hay = `${p.name} ${p.section} ${p.tags.join(" ")}`.toLowerCase();
     if (terms.every((t) => hay.includes(t))) {
@@ -46,7 +54,10 @@ function search(q: string, sheet: Sheet): Result[] {
       seen.add(p.key);
     }
   }
-  return out.map((p) => ({ kind: "problem", p }));
+  const problems = out.map((p): Result => ({ kind: "problem", p }));
+  const named = companies.map((hit): Result => ({ kind: "company", hit }));
+  // "linked" is more likely the start of "linked list" than of linkedin, so a guess goes last.
+  return companies[0]?.exact ? [...named, ...problems] : [...problems, ...named];
 }
 
 function scrollIntoList(list: HTMLElement | null, row: HTMLElement | null) {
@@ -77,7 +88,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
   const [narrow, setNarrow] = useState(false);
   useEffect(() => {
     if (/Mac|iPhone|iPad/.test(navigator.platform)) setMod("⌘");
-    const mq = window.matchMedia("(max-width: 760px)");
+    const mq = window.matchMedia("(max-width: 1099px)");
     const sync = () => setNarrow(mq.matches);
     sync();
     mq.addEventListener("change", sync);
@@ -137,6 +148,15 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
     inputRef.current?.blur();
   }
 
+  /** Open a company's list, filtered by whatever was typed after its name. */
+  function openCompany({ company, rest }: CompanyHit) {
+    router.push(`/companies?${new URLSearchParams({ c: company.id, ...(rest && { q: rest }) })}`);
+    setOpen(false);
+    setQ("");
+    setSaid(null);
+    inputRef.current?.blur();
+  }
+
   function solve(p: Problem) {
     const was = !!s.solved[p.key];
     markSolved(p.key);
@@ -154,7 +174,9 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
    */
   function commit(r: Result | undefined, mods: { mark?: boolean; open?: boolean } = {}) {
     if (!r) return;
-    if (r.kind === "problem") {
+    if (r.kind === "company") {
+      openCompany(r.hit);
+    } else if (r.kind === "problem") {
       if (linkMode ? !mods.open : mods.mark) solve(r.p);
       else jump(r.p);
     } else {
@@ -186,7 +208,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
     <div className="finder" ref={wrapRef}>
       <label className="finder-box">
         <Search size={14} strokeWidth={1.75} aria-hidden className="finder-icon" />
-        <span className="sr-only">Find or log a problem</span>
+        <span className="sr-only">Find a problem or company, or log a problem</span>
         <input
           ref={inputRef}
           role="combobox"
@@ -194,7 +216,7 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
           aria-controls={listId}
           aria-autocomplete="list"
           aria-activedescendant={showList && results[active] ? `${listId}-${active}` : undefined}
-          placeholder={disabled ? "pick a sheet first" : narrow ? "find or paste link" : "find or log a problem"}
+          placeholder={disabled ? "pick a sheet first" : narrow ? "problem or company" : "problem, company or link"}
           disabled={disabled}
           value={q}
           onChange={(e) => {
@@ -259,14 +281,42 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
       </label>
       {showList && (
         <div className="finder-pop">
-          <ul ref={listRef} id={listId} role="listbox" aria-label="Matching problems" className="finder-list">
+          <ul ref={listRef} id={listId} role="listbox" aria-label="Matches" className="finder-list">
             {results.length === 0 && (
               <li className="finder-empty">
-                No match for “{q.trim()}”. Search by name or #number, or paste a problem link.
+                No match for “{q.trim()}”. Search by name, #number or company, or paste a problem link.
               </li>
             )}
             {results.map((r, i) => {
               const id = `${listId}-${i}`;
+              if (r.kind === "company") {
+                const { company, rest } = r.hit;
+                return (
+                  <li
+                    key={`company:${company.id}`}
+                    id={id}
+                    role="option"
+                    aria-selected={i === active}
+                    className="finder-row"
+                    onPointerMove={(e) => onRowPointerMove(e, i)}
+                    onClick={() => commit(r)}
+                  >
+                    <span className="finder-num">company</span>
+                    <span className="finder-name">
+                      {company.name}
+                      <span className="finder-sub">
+                        <span className="finder-sub-num">company · </span>
+                        {rest ? `its problems matching “${rest}”` : `${company.count} problems`}
+                      </span>
+                    </span>
+                    <span className="finder-act">
+                      <span className="finder-go" aria-hidden>
+                        open <ArrowRight size={13} strokeWidth={1.75} />
+                      </span>
+                    </span>
+                  </li>
+                );
+              }
               if (r.kind === "extra") {
                 const logged = s.extras.some((e) => e.key === r.link.key);
                 return (
@@ -366,9 +416,11 @@ export function Finder({ disabled = false }: { disabled?: boolean }) {
               <span>
                 {results[active]?.kind === "extra"
                   ? "enter log solve"
-                  : linkMode
-                    ? "enter mark solved · shift+enter open"
-                    : `enter open · ${mod}+enter mark solved`}
+                  : results[active]?.kind === "company"
+                    ? "enter open"
+                    : linkMode
+                      ? "enter mark solved · shift+enter open"
+                      : `enter open · ${mod}+enter mark solved`}
               </span>
               <span>↑↓ move · esc close</span>
             </div>

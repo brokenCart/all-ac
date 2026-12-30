@@ -17,6 +17,17 @@ const STATUSES: [Status, string][] = [
 
 export type Params = Pick<ReturnType<typeof useSearchParams>, "get" | "toString">;
 
+/** Text that updates on every keystroke, so it is held here and mirrored to the URL. */
+export function useUrlText(urlQ: string) {
+  const [q, setQ] = useState(urlQ);
+  const [prevUrlQ, setPrevUrlQ] = useState(urlQ);
+  if (urlQ !== prevUrlQ) {
+    setPrevUrlQ(urlQ);
+    if (urlQ !== q && urlQ !== q.trim()) setQ(urlQ);
+  }
+  return [q, setQ] as const;
+}
+
 /**
  * A problem table's filters: text, level and status. They live in the address (?q=&level=&status=),
  * so leaving the page and coming back, reloading or sharing the link keeps them. So does the page of the
@@ -26,14 +37,7 @@ export type Params = Pick<ReturnType<typeof useSearchParams>, "get" | "toString"
 export function useProblemFilters(params: Params, bands: Pick<Band, "id" | "label">[], pinned: Record<string, string | null> = {}) {
   const router = useRouter();
   const path = usePathname();
-  // The text filter updates on every keystroke, so it is held here and mirrored to the URL.
-  const urlQ = params.get("q") ?? "";
-  const [q, setQState] = useState(urlQ);
-  const [prevUrlQ, setPrevUrlQ] = useState(urlQ);
-  if (urlQ !== prevUrlQ) {
-    setPrevUrlQ(urlQ);
-    if (urlQ !== q && urlQ !== q.trim()) setQState(urlQ);
-  }
+  const [q, setQState] = useUrlText(params.get("q") ?? "");
 
   const bandParam = params.get("level") ?? "all";
   const band = bands.some((b) => b.id === bandParam) ? bandParam : "all";
@@ -84,6 +88,54 @@ export function useProblemFilters(params: Params, bands: Pick<Band, "id" | "labe
   };
 }
 
+/** A text filter with a clear button; Escape clears it, then leaves it. */
+export function FilterField({
+  label,
+  placeholder,
+  value,
+  onChange,
+  onEnter,
+}: {
+  label: string;
+  placeholder: string;
+  value: string;
+  onChange: (v: string) => void;
+  onEnter?: () => void;
+}) {
+  const inputRef = useRef<HTMLInputElement>(null);
+  return (
+    <label className="field">
+      <span className="sr-only">{label}</span>
+      <input
+        ref={inputRef}
+        value={value}
+        onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => {
+          if (e.key === "Enter") onEnter?.();
+          else if (e.key === "Escape") {
+            if (value) onChange("");
+            else inputRef.current?.blur();
+          }
+        }}
+        placeholder={placeholder}
+      />
+      {value && (
+        <button
+          type="button"
+          className="input-clear"
+          aria-label={`Clear: ${label.toLowerCase()}`}
+          onClick={() => {
+            onChange("");
+            inputRef.current?.focus();
+          }}
+        >
+          <X size={13} strokeWidth={1.75} aria-hidden />
+        </button>
+      )}
+    </label>
+  );
+}
+
 export function ProblemFilters({
   f,
   filtered = f.filtered,
@@ -94,37 +146,14 @@ export function ProblemFilters({
   filtered?: boolean;
   children?: React.ReactNode;
 }) {
-  const inputRef = useRef<HTMLInputElement>(null);
   return (
     <div className="filters" role="search">
-      <label className="field">
-        <span className="sr-only">Filter by name or number</span>
-        <input
-          ref={inputRef}
-          value={f.q}
-          onChange={(e) => f.setQ(e.target.value)}
-          onKeyDown={(e) => {
-            if (e.key === "Escape") {
-              if (f.q) f.setQ("");
-              else inputRef.current?.blur();
-            }
-          }}
-          placeholder="filter by name, topic, note or #number"
-        />
-        {f.q && (
-          <button
-            type="button"
-            className="input-clear"
-            aria-label="Clear filter text"
-            onClick={() => {
-              f.setQ("");
-              inputRef.current?.focus();
-            }}
-          >
-            <X size={13} strokeWidth={1.75} aria-hidden />
-          </button>
-        )}
-      </label>
+      <FilterField
+        label="Filter by name or number"
+        placeholder="filter by name, topic, note or #number"
+        value={f.q}
+        onChange={f.setQ}
+      />
       {f.bands.length > 0 && (
         <div className="seg" role="group" aria-label="Level">
           {[{ id: "all", label: "all" }, ...f.bands].map((b) => (

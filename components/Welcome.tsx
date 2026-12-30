@@ -196,7 +196,7 @@ export function Welcome({ onPick }: { onPick: (id: string) => void }) {
                   <kbd>/</kbd> search
                 </dt>
                 <dd>
-                  Find a problem by name or number, or paste a problem link to log a solve from outside your
+                  Find a problem by name or number, or a company, or paste a problem link to log a solve from outside your
                   sheets.
                 </dd>
               </div>

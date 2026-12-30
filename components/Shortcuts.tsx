@@ -11,7 +11,7 @@ function groups(mod: string): { title: string; rows: Row[] }[] {
     {
       title: "anywhere",
       rows: [
-        { keys: [["/"]], what: "search problems" },
+        { keys: [["/"]], what: "search problems and companies" },
         { keys: [[mod, "z"]], what: "undo the last change" },
         { keys: [["esc"]], what: "close a menu or dismiss" },
         { keys: [["?"]], what: "show these shortcuts" },

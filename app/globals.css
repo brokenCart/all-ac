@@ -422,6 +422,9 @@ kbd {
   outline: 0;
   padding: 8px 0;
 }
+.finder-box input:placeholder-shown {
+  text-overflow: ellipsis;
+}
 .finder-box input::placeholder {
   color: var(--dim);
 }
@@ -1525,6 +1528,16 @@ a.btn {
   padding: 0 8px;
   margin: 0 -8px;
 }
+.co-head[hidden] {
+  display: none;
+}
+.filters .detail-meta:empty {
+  display: none;
+}
+.co-none {
+  padding: 24px 0;
+  color: var(--dim);
+}
 .co-head {
   margin-top: 16px;
   padding-bottom: 6px;
@@ -1823,6 +1836,14 @@ a.btn {
 
 /* ── responsive ──────────────────────────────────────── */
 @media (max-width: 960px) {
+  /* results hang from the bar: the box sits too far left to hold them */
+  .finder {
+    position: static;
+  }
+  .finder-pop,
+  .finder-said {
+    right: var(--gutter);
+  }
   .topbar {
     flex-wrap: wrap;
     gap: 12px 24px;
@@ -1929,6 +1950,13 @@ a.btn {
     width: auto;
     flex: 1 1 0;
     min-width: 0;
+  }
+  .finder-pop,
+  .finder-said {
+    left: var(--gutter);
+    right: var(--gutter);
+    width: auto;
+    max-width: none;
   }
   .big-count {
     font-size: 55px;
