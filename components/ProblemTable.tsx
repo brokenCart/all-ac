@@ -218,6 +218,7 @@ export function ProblemTable({
   highlight,
   showStep = false,
   askedBy,
+  tags = false,
   emptyText,
 }: {
   groups: Group[];
@@ -226,6 +227,8 @@ export function ProblemTable({
   showStep?: boolean;
   /** The other companies that ask a problem, for the companies page. */
   askedBy?: (p: Problem) => string | null;
+  /** Whether rows name their problem's topics, or the topic to name first: the one the list is filtered by. */
+  tags?: boolean | string;
   emptyText: React.ReactNode;
 }) {
   const now = Date.now();
@@ -405,6 +408,7 @@ export function ProblemTable({
                     links={linksOf(p)}
                     kinds={kinds}
                     askedBy={askedBy?.(p) ?? null}
+                    tags={tags}
                     picked={picked.has(p.key)}
                     highlighted={highlight === p.n}
                     noteOpen={noting === rowId(p)}
@@ -453,6 +457,7 @@ const Row = memo(function Row({
   links: l,
   kinds,
   askedBy,
+  tags,
   picked,
   highlighted,
   noteOpen,
@@ -471,6 +476,7 @@ const Row = memo(function Row({
   /** The link columns this table has; a kind none of its sheets offer gets no slot. */
   kinds: LinkKinds;
   askedBy: string | null;
+  tags: boolean | string;
   picked: boolean;
   highlighted: boolean;
   noteOpen: boolean;
@@ -553,6 +559,7 @@ const Row = memo(function Row({
                 : "company lists"}
             </span>
           )}
+          {tags && <Tags of={p} first={tags} />}
           <AlsoIn p={p} askedBy={askedBy} />
           {note && !noteOpen && (
             <NotePreview text={note} name={p.name} onClick={toggleNote} />
@@ -720,6 +727,27 @@ function NoteEditor({ id, p, initial, onClose }: { id: string; p: Problem; initi
         </button>
       </div>
     </div>
+  );
+}
+
+/** How many topics a row names before counting the rest. */
+const TAGS_NAMED = 3;
+
+/** A problem's topics, in one line under its name. */
+function Tags({ of: p, first }: { of: Problem; first: boolean | string }) {
+  if (!p.tags.length) return null;
+  const tags = [...p.tags].sort((a, b) => Number(b === first) - Number(a === first));
+  const rest = tags.slice(TAGS_NAMED);
+  return (
+    <span className="psub ptags" title={rest.length ? tags.join(", ").toLowerCase() : undefined}>
+      {tags.slice(0, TAGS_NAMED).map((t, i) => (
+        <span key={t}>
+          {i > 0 && " · "}
+          <span data-on={t === first || undefined}>{t.toLowerCase()}</span>
+        </span>
+      ))}
+      {rest.length > 0 && ` +${rest.length}`}
+    </span>
   );
 }
 

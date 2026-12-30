@@ -41,7 +41,7 @@ Problems are the unit, sheets are views. One problem that appears in several she
 - Per-problem state: unsolved / solved / needs revision; optional note; solved date.
 - Filter by sheet, platform, topic, difficulty, status; search by name or company.
 - Ships ten curated sheets: Striver A2Z (472 problems), NeetCode 150 (150 problems), Love Babbar 450 (448 problems), CSES Problem Set (400 problems), CP-31 (372 problems), AtCoder Educational DP Contest (26 tasks), Codeforces EDU ITMO Academy (143 problems), A2OJ Ladders (11 Codeforces rating ladders of 100, 554 distinct problems), Codeforces EDU Community (58 problems), and A2OJ Extra (11 ladders of 200, 763 distinct problems).
-- Companies page: 42 companies (all hire engineers in India), each opening every LeetCode problem it asks, most asked first, from a public list last updated December 2026. Companies are a view over the same problems, not sheets: a tick there counts in every sheet and company that lists the problem.
+- Companies page: 42 companies (all hire engineers in India), each opening every LeetCode problem it asks, most asked first, from a public list last updated December 2026. Its topics are tags: a row of them filters the list, and each problem names its own. Companies are a view over the same problems, not sheets: a tick there counts in every sheet and company that lists the problem.
 - Built to grow (user-confirmed direction, 2026-12-13): more sheets and more trackers will be added over time. Sheets register in `lib/sheet.ts` from JSON files in `data/sheets/`; progress is keyed by canonical problem so new sheets inherit existing solves. What "trackers" covers beyond sheets (e.g. platform profiles, contest ratings, custom lists) is undecided.
 
 ## Brand Commitments

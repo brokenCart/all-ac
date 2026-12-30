@@ -268,6 +268,8 @@ Square, transparent and outlined in Hairline Strong, with 6px 12px padding and a
 ### Chips
 Smaller outlined buttons (3px 9px, 12px text) for per-row actions. The "revisit" offer is borderless and Bone Faint until its row is hovered on a pointer device (always outlined on touch). "Mark revised" is the due variant: amber outline and text, filling solid amber with Night Ground text on hover. A scheduled revisit shows as borderless "in 3d 1/3".
 
+A company's topics are chips too: name, then a Small count that follows the other filters. The open one has an amber border and text on Ember Tint. Twelve show (six on phones), and "all N topics" opens the rest in a short scrolling box.
+
 ### Segmented Filters
 Joined, square buttons in a Hairline frame with Hairline dividers. The on segment is Ember Tint with amber text, and the focus ring sits inside the segment.
 

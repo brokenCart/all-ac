@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
-import { Suspense, useEffect } from "react";
+import { Suspense, useEffect, useMemo } from "react";
 import { ArrowLeft } from "lucide-react";
 import { askedBy, COMPANIES, COMPANY_DATE, COMPANY_SOURCE, type Company } from "@/lib/companies";
 import { companyMatches } from "@/lib/companyIndex";
@@ -13,6 +13,7 @@ import { Marks, MarksKey } from "@/components/Marks";
 import { pageOf, Pager, paginate, rangeText } from "@/components/Pager";
 import { FilterField, ProblemFilters, useProblemFilters, useUrlText, type Params } from "@/components/ProblemFilters";
 import { ProblemTable } from "@/components/ProblemTable";
+import { TopicFilter, topicsOf } from "@/components/TopicFilter";
 
 const LEVELS = ["easy", "medium", "hard"].map((id) => ({ id, label: id }));
 const NO_PARAMS = new URLSearchParams();
@@ -142,7 +143,10 @@ function CompanyList({ s, params }: { s: State; params: Params }) {
   );
 }
 
-/** One company's problems, most asked first, with the same filters and pages as the problems page. */
+/**
+ * One company's problems, most asked first, with the same filters and pages as the problems page, and
+ * their topics as tags (?tag=).
+ */
 function CompanyProblems({
   s,
   company,
@@ -155,6 +159,9 @@ function CompanyProblems({
   highlight: number | null;
 }) {
   const f = useProblemFilters(params, LEVELS, { c: company.id, find: null });
+  const topics = useMemo(() => topicsOf(company.problems), [company]);
+  const topic = topics.find((t) => t.id === params.get("tag"));
+  const filtered = f.filtered || !!topic;
 
   useEffect(() => {
     if (highlight === null) return;
@@ -167,7 +174,8 @@ function CompanyProblems({
   }, [highlight]);
 
   const now = Date.now();
-  const matching = company.problems.filter((p) => f.matches(p, s, now));
+  const ofAnyTopic = company.problems.filter((p) => f.matches(p, s, now));
+  const matching = topic ? ofAnyTopic.filter((p) => p.tags.includes(topic.name)) : ofAnyTopic;
   const at = highlight === null ? -1 : matching.findIndex((p) => p.n === highlight);
   const list = paginate([{ title: "", problems: matching }], at >= 0 ? pageOf(at) : f.page);
 
@@ -193,7 +201,7 @@ function CompanyProblems({
           </Link>
           <span className="faint">/</span> {company.short}
         </h1>
-        <p className="detail-meta tnum">most asked first · {rangeText(list, company.problems.length, f.filtered)}</p>
+        <p className="detail-meta tnum">most asked first · {rangeText(list, company.problems.length, filtered)}</p>
       </header>
       <dl className="standing-kv co-standing">
         <div>
@@ -213,13 +221,15 @@ function CompanyProblems({
           </div>
         ))}
       </dl>
-      <ProblemFilters f={f} />
+      <ProblemFilters f={f} filtered={filtered} />
+      <TopicFilter topics={topics} problems={ofAnyTopic} open={topic} onOpen={(id) => f.setParam({ tag: id })} />
       <div id="list" className="paged" tabIndex={-1} role="region" aria-label={`Problems ${company.name} asks`}>
         <ProblemTable
           groups={list.groups}
           s={s}
           highlight={highlight}
           askedBy={others}
+          tags={topic?.name ?? true}
           emptyText={
             <>
               No problems match these filters.{" "}

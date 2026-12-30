@@ -1576,6 +1576,59 @@ a.btn {
 .co-standing {
   margin: 18px 0 14px;
 }
+/* a company's topics: tags that filter its list */
+.topics {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding: 6px 0 10px;
+}
+.topics[data-all] {
+  max-height: min(320px, 45vh);
+  overflow: auto;
+  padding-bottom: 0;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.topic[data-none] {
+  color: var(--faint);
+}
+.topic[aria-pressed="true"] {
+  border-color: var(--amber);
+  background: var(--tint);
+  color: var(--amber);
+}
+.topic[aria-pressed="true"] .chip-meta {
+  color: inherit;
+}
+.topics-all {
+  padding: 3px 9px;
+  font-size: 12px;
+}
+/* the open list scrolls under the button that folds it */
+.topics[data-all] .topics-all {
+  position: sticky;
+  bottom: 0;
+  flex: 1 0 100%;
+  justify-content: flex-start;
+  padding-block: 7px;
+  background: var(--bg);
+}
+/* few enough to show at once, except on phones */
+.topics-all[data-few] {
+  display: none;
+}
+@media (max-width: 760px) {
+  .topics:not([data-all]) .topic:nth-of-type(n + 7):not([aria-pressed="true"]) {
+    display: none;
+  }
+  .topics-all[data-few] {
+    display: inline-flex;
+  }
+}
+.ptags [data-on] {
+  color: var(--amber);
+}
 /* counting marks for lists too long for a dot each: square 100, bar 10, dot 1 */
 .marks {
   display: flex;
